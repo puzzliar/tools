@@ -162,15 +162,21 @@ const DEFAULT_RULES_CONFIG = {
 };
 let rulesConfig = { ...DEFAULT_RULES_CONFIG },
   barsHidden = [],
-  barsLocked = [];
+  barsLocked = [],
+  // 横線番号 → 永久ロックされたラウンド
+  lockTurns = {};
 // アミダの縦線の本数。奇数人参加では空席が1席加わるため、人数 N ではなく席数を使う
 function seatCount() {
   return players.length || N;
 }
+// 不可視線（番号0）を除いた盤面。場所決めの図にはこれを使う
+function placeBars() {
+  return Array(seatCount() * barsPerSector).fill(!0);
+}
 // 開始時の盤面。不可視線（番号0）は最外周＝最終行に配置し、有効化されるまで false
 function makeInitBars() {
   const e = seatCount(),
-    t = Array(e * barsPerSector).fill(!0),
+    t = placeBars(),
     n = Array(e).fill(!1);
   return rulesConfig.hiddenLines ? (isLegacyHidden() ? n.concat(t) : t.concat(n)) : t;
 }
@@ -180,14 +186,15 @@ function isLegacyHidden() {
 }
 // 0番の横線が、turn ラウンド終了時点までに一度でも有効化されたか
 function zeroActivated(e, turn) {
-  for (let t = 1; t <= (turn || 0); t++) if (turnSnapshots[t] && turnSnapshots[t][e]) return !0;
+  for (let t = 1; t <= turn; t++) if (turnSnapshots[t] && turnSnapshots[t][e]) return !0;
   return !1;
 }
 function isHidden(e) {
   return barsHidden && barsHidden.includes(e);
 }
-function isLocked(e) {
-  return barsLocked && barsLocked.includes(e);
+// turn ラウンド終了時点で永久ロックされているか（ログに記録がない横線は、最初からロック扱い）
+function isLockedAt(e, turn) {
+  return barsLocked.includes(e) && (lockTurns[e] || 0) <= turn;
 }
 document.addEventListener("DOMContentLoaded", async () => {
   (await _AUTH.init(),
@@ -287,45 +294,69 @@ async function sbFetch(e, t = {}) {
     );
   }
 }
+// セッション本体と集計ログをまとめて取得する（見つからなければ null）
+async function fetchSessionData(id) {
+  const [e, t] = await Promise.all([
+    sbFetch("amida_sessions?id=eq." + id + "&select=*"),
+    sbFetch(
+      "amida_period_logs?session_id=eq." +
+        id +
+        "&select=period,bars_after,barChanges:results->barChanges&order=period.asc",
+    ),
+  ]);
+  return e && e.length ? { row: e[0], logs: t || [] } : null;
+}
+// 取得した内容を画面の状態に反映する（初回読み込みと再読み込みで共通）
+function applySessionData({ row, logs }) {
+  const n = row.meta || {},
+    num = (e, t) => ("number" == typeof e ? e : t),
+    list = (e) => (Array.isArray(e) ? [...e] : []);
+  session = row;
+  N = row.player_count;
+  players = (row.players || []).map((e, t) => ({ ...e, alpha: e.alpha || ALPHA[t], origIdx: e.origIdx ?? t }));
+  finalBars = list(row.bars);
+  barsPerSector = n.barsPerSector || (seatCount() > 0 && Math.round(finalBars.length / seatCount())) || 6;
+  totalTurns = n.totalTurns || 5;
+  turnMinutes = n.turnMinutes || 10;
+  minusCardCount = num(n.minusCardCount, 3);
+  plusCardCount = num(n.plusCardCount, 1);
+  chips = Array.isArray(n.chips) ? n.chips : Array(seatCount()).fill(0);
+  chipHold = list(n.chipHold);
+  chipsConfirmed = "boolean" == typeof n.chipsConfirmed ? n.chipsConfirmed : chips.some((e) => e > 0);
+  placeHistory = list(n.placeHistory);
+  rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {});
+  barsHidden = list(n.barsHidden);
+  barsLocked = list(n.barsLocked);
+  initBars = makeInitBars();
+  applyPeriodLogs(logs);
+}
+// 集計ログから、各ラウンド終了時点の盤面と、横線が永久ロックされたラウンドを組み立てる
+function applyPeriodLogs(logs) {
+  lockTurns = {};
+  turnSnapshots = { 0: [...initBars] };
+  logs.forEach((e) => {
+    // 以前の不具合で短く保存された盤面は、開始時の状態で補う
+    e.bars_after && (turnSnapshots[e.period] = [...e.bars_after, ...initBars.slice(e.bars_after.length)]);
+    (e.barChanges || []).forEach((t) => {
+      String(t.action).startsWith("永久ロック") && (lockTurns[t.num - 1] = e.period);
+    });
+  });
+  for (let e = 0; e <= totalTurns; e++) {
+    turnSnapshots[e] = turnSnapshots[e] || [...turnSnapshots[e - 1]];
+    barsLocked.forEach((t) => isLockedAt(t, e) && (turnSnapshots[e][t] = !1));
+  }
+}
 async function reloadSessionLatest() {
-  if (session && session.id)
-    try {
-      const e = document.getElementById("reloadIndicator");
-      e && e.classList.add("show");
-      const t = await sbFetch("amida_sessions?id=eq." + session.id + "&select=*");
-      if (t && t.length) {
-        const e = t[0];
-        session = e;
-        const n = e.meta || {};
-        ((players = (e.players || []).map((e, t) => {
-          const n = { ...e };
-          return (n.alpha || (n.alpha = ALPHA[t]), void 0 === n.origIdx && (n.origIdx = t), n);
-        })),
-          (finalBars = [...e.bars]),
-          (chips = Array.isArray(n.chips) ? n.chips : chips),
-          (chipHold = Array.isArray(n.chipHold) ? n.chipHold : chipHold),
-          (chipsConfirmed = "boolean" == typeof n.chipsConfirmed ? n.chipsConfirmed : chipsConfirmed),
-          (placeHistory = Array.isArray(n.placeHistory) ? n.placeHistory : []),
-          (rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {})),
-          (barsHidden = Array.isArray(n.barsHidden) ? [...n.barsHidden] : []),
-          (barsLocked = Array.isArray(n.barsLocked) ? [...n.barsLocked] : []));
-        const i = await sbFetch(
-          "amida_period_logs?session_id=eq." + e.id + "&select=period,bars_after&order=period.asc",
-        );
-        ((initBars = makeInitBars()),
-          (turnSnapshots = {}),
-          (turnSnapshots[0] = [...initBars]),
-          i.forEach((e) => {
-            e.bars_after && (turnSnapshots[e.period] = [...e.bars_after]);
-          }));
-        for (let e = 1; e <= totalTurns; e++)
-          turnSnapshots[e] || (turnSnapshots[e] = [...(turnSnapshots[e - 1] || initBars)]);
-      }
-      e && setTimeout(() => e.classList.remove("show"), 400);
-    } catch (e) {
-      const t = document.getElementById("reloadIndicator");
-      t && t.classList.remove("show");
-    }
+  if (!session || !session.id) return;
+  const e = document.getElementById("reloadIndicator");
+  e && e.classList.add("show");
+  try {
+    const t = await fetchSessionData(session.id);
+    t && applySessionData(t);
+    e && setTimeout(() => e.classList.remove("show"), 400);
+  } catch (t) {
+    e && e.classList.remove("show");
+  }
 }
 function setSbBadge(e) {
   const t = document.getElementById("sbStatusBadge");
@@ -398,44 +429,11 @@ async function loadSelectedSession() {
 async function loadSession(e) {
   document.getElementById("loadingOverlay").style.display = "flex";
   try {
-    const t = await sbFetch("amida_sessions?id=eq." + e + "&select=*");
-    if (!t || !t.length) throw new Error("セッションが見つかりません");
-    session = t[0];
-    const n = session.meta || {};
-    if ((session.player_count || 0) > ALPHA.length)
+    const t = await fetchSessionData(e);
+    if (!t) throw new Error("セッションが見つかりません");
+    if ((t.row.player_count || 0) > ALPHA.length)
       throw new Error(`プレイヤー数が上限（${ALPHA.length}人）を超えています`);
-    ((N = session.player_count),
-      (players = (session.players || []).map((e, t) => {
-        const n = { ...e };
-        return (n.alpha || (n.alpha = ALPHA[t]), void 0 === n.origIdx && (n.origIdx = t), n);
-      })),
-      (finalBars = [...(session.bars || [])]),
-      (barsPerSector = n.barsPerSector || (seatCount() > 0 ? Math.round((session.bars || []).length / seatCount()) : 6) || 6),
-      (totalTurns = n.totalTurns || 5),
-      (turnMinutes = n.turnMinutes || 10),
-      (minusCardCount = "number" == typeof n.minusCardCount ? n.minusCardCount : 3),
-      (plusCardCount = "number" == typeof n.plusCardCount ? n.plusCardCount : 1),
-      (chips = Array.isArray(n.chips) ? n.chips : Array(seatCount()).fill(0)),
-      (chipHold = Array.isArray(n.chipHold) ? n.chipHold : []),
-      (chipsConfirmed =
-        "boolean" == typeof n.chipsConfirmed
-          ? n.chipsConfirmed
-          : Array.isArray(n.chips) && n.chips.some((e) => e > 0)),
-      (placeHistory = Array.isArray(n.placeHistory) ? n.placeHistory : []),
-      (rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {})),
-      (barsHidden = Array.isArray(n.barsHidden) ? [...n.barsHidden] : []),
-      (barsLocked = Array.isArray(n.barsLocked) ? [...n.barsLocked] : []));
-    initBars = makeInitBars();
-    const s = await sbFetch(
-      "amida_period_logs?session_id=eq." + e + "&select=period,bars_after&order=period.asc",
-    );
-    ((turnSnapshots = {}),
-      (turnSnapshots[0] = [...initBars]),
-      s.forEach((e) => {
-        e.bars_after && (turnSnapshots[e.period] = [...e.bars_after]);
-      }));
-    for (let e = 1; e <= totalTurns; e++)
-      turnSnapshots[e] || (turnSnapshots[e] = [...(turnSnapshots[e - 1] || initBars)]);
+    applySessionData(t);
     ((timerMax = 60 * turnMinutes),
       (timerSec = timerMax),
       buildSlides(),
@@ -570,7 +568,6 @@ function traceRouteStatic(e, t, n) {
   for (const e of s) {
     if (!e.alive) continue;
     if (isHidden(e.idx)) continue;
-    if (isLocked(e.idx)) continue;
     let t;
     if (e.sector === r) t = (r + 1) % n;
     else {
@@ -620,6 +617,9 @@ function computeFinalHighlight(e, t) {
     }),
     { bars: a, spokes: r, minLen: s, survivors: o }
   );
+}
+function amidaWrap(label, svg) {
+  return `<div class="amida-wrap">\n<div class="amida-turn-label">${label}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${svg}</svg>\n</div>\n</div>`;
 }
 function buildPlaceAmidaSVG(e, t, n, i, s, a) {
   rulesConfig.hidePlaceResults && ((t = {}), (n = {}), (s = new Set()), (a = !1));
@@ -697,7 +697,7 @@ function buildPlaceAmidaSVG(e, t, n, i, s, a) {
   }
   return ((u += '<circle cx="0" cy="0" r="8" fill="#ff5a58"/>'), u);
 }
-// turn: この盤面が何ラウンド終了時点のものか（0番の横線を出してよいかの判定に使う）
+// turn: この盤面が何ラウンド終了時点のものか（0番の横線とロックの表示判定に使う。-1 は説明用の例）
 function buildAmidaSVG(e, t, turn) {
   const n = seatCount(),
     barColor = t && t.dim ? "#7a3230" : "#ff5a58",
@@ -786,7 +786,7 @@ function buildAmidaSVG(e, t, turn) {
     _bg[t] = [y, g, b, $, w, k, S, M];
     // 0番の横線は、プラスカードで有効化されるまで（ロック表示も含めて）一切描かない
     if (isHidden(t) || ("0" === M.slice(1) && !e && !zeroActivated(t, turn)));
-    else if (isLocked(t))
+    else if (isLockedAt(t, turn))
       ((x += `<line x1="${y.toFixed(1)}" y1="${g.toFixed(1)}" x2="${b.toFixed(1)}" y2="${$.toFixed(1)}" stroke="#a01818" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>`),
         (x += `<line x1="${y.toFixed(1)}" y1="${g.toFixed(1)}" x2="${b.toFixed(1)}" y2="${$.toFixed(1)}" stroke="#0a0a08" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.9"/>`),
         (x += `<text x="${w.toFixed(1)}" y="${(k - 12).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" style="pointer-events:none">🔒</text>`),
@@ -1239,7 +1239,7 @@ let _finalExampleCache = null;
 function finalExample(rankCount) {
   const n = seatCount(),
     init = makeInitBars(),
-    key = [n, init.length, rankCount, players.map((e) => (isPhantom(e) ? 1 : 0)).join("")].join("/");
+    key = [n, init.length, isLegacyHidden(), rankCount, players.map((e) => (isPhantom(e) ? 1 : 0)).join("")].join("/");
   if (_finalExampleCache && _finalExampleCache.key === key) return _finalExampleCache;
   let best = null;
   for (let seed = 1; seed <= 400; seed++) {
@@ -1257,43 +1257,35 @@ function finalExample(rankCount) {
   return (_finalExampleCache = best);
 }
 function renderFinalExample(rankCount) {
-  // 進行中のロック・可視化の状態が例の盤面に混ざらないようにする
-  const saved = [barsLocked, barsHidden];
-  barsLocked = [];
-  barsHidden = [];
-  try {
-    const n = seatCount(),
-      ex = finalExample(rankCount),
-      union = (k) => new Set(ex.ranked.flatMap((e) => [...e.route[k]])),
-      hl = {
-        dim: !0,
-        bars: union("bars"),
-        spokes: union("spokes"),
-        survivors: ex.ranked.map((e, t) => ({
-          playerIdx: e.idx,
-          bars: e.route.bars,
-          spokes: e.route.spokes,
-          color: RANK_COLORS[t],
-        })),
-      },
-      badges = ex.ranked
-        .map((e, t) => {
-          const a = ((e.idx * (360 / n) - 90) * Math.PI) / 180,
-            x = 312 * Math.cos(a),
-            y = 312 * Math.sin(a) + (Math.sin(a) > 0.01 ? 40 : -40);
-          return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-36" y="-19" width="72" height="38" rx="19" fill="${RANK_COLORS[t]}"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#14110b">${t + 1}位</text></g>`;
-        })
-        .join(""),
-      list = ex.ranked
-        .map(
-          (e, t) =>
-            `<div class="surv-row" style="--c:${RANK_COLORS[t]}"><span class="surv-rank">${t + 1}位</span><span class="surv-seat">${ALPHA[e.idx]}</span><span class="surv-len">残り横線 <b>${e.route.bars.size}</b>本</span></div>`,
-        )
-        .join("");
-    return `<div class="surv-wrap"><svg class="surv-board" viewBox="-400 -385 800 770" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(ex.bars, hl)}${badges}</svg><div class="surv-list"><div class="surv-cap">最終結果のイメージ</div>${list}</div></div>`;
-  } finally {
-    [barsLocked, barsHidden] = saved;
-  }
+  const n = seatCount(),
+    ex = finalExample(rankCount),
+    union = (k) => new Set(ex.ranked.flatMap((e) => [...e.route[k]])),
+    hl = {
+      dim: !0,
+      bars: union("bars"),
+      spokes: union("spokes"),
+      survivors: ex.ranked.map((e, t) => ({
+        playerIdx: e.idx,
+        bars: e.route.bars,
+        spokes: e.route.spokes,
+        color: RANK_COLORS[t],
+      })),
+    },
+    badges = ex.ranked
+      .map((e, t) => {
+        const a = ((e.idx * (360 / n) - 90) * Math.PI) / 180,
+          x = 312 * Math.cos(a),
+          y = 312 * Math.sin(a) + (Math.sin(a) > 0.01 ? 40 : -40);
+        return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-36" y="-19" width="72" height="38" rx="19" fill="${RANK_COLORS[t]}"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#14110b">${t + 1}位</text></g>`;
+      })
+      .join(""),
+    list = ex.ranked
+      .map(
+        (e, t) =>
+          `<div class="surv-row" style="--c:${RANK_COLORS[t]}"><span class="surv-rank">${t + 1}位</span><span class="surv-seat">${ALPHA[e.idx]}</span><span class="surv-len">残り横線 <b>${e.route.bars.size}</b>本</span></div>`,
+      )
+      .join("");
+  return `<div class="surv-wrap"><svg class="surv-board" viewBox="-400 -385 800 770" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(ex.bars, hl, -1)}${badges}</svg><div class="surv-list"><div class="surv-cap">最終結果のイメージ</div>${list}</div></div>`;
 }
 function renderPrizeShare() {
   const n = N || 6,
@@ -1633,14 +1625,14 @@ function renderSlide() {
     case "place-init": {
       const i = e.round || 1;
       ((n.style.background = "var(--bg0)"), (t.style.padding = "0"));
-      const s = Array(seatCount() * barsPerSector).fill(!0);
+      const s = placeBars();
       let a = {};
       if (i > 1) {
         const e = placeHistory.find((e) => e.round === i - 1);
         e && (a = e.fixed || {});
       }
       const r = buildPlaceAmidaSVG(s, a, a, {}, new Set(), !1);
-      t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">場所決め — ラウンド ${i} 投票前</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${r}</svg>\n</div>\n</div>`;
+      t.innerHTML = amidaWrap(`場所決め — ラウンド ${i} 投票前`, r);
       break;
     }
     case "place-timer": {
@@ -1660,7 +1652,7 @@ function renderSlide() {
         const e = placeHistory.find((e) => e.round === i - 1);
         e && (r = e.fixed || {});
       }
-      const o = buildPlaceAmidaSVG(Array(seatCount() * barsPerSector).fill(!0), r, r, {}, new Set(), !1);
+      const o = buildPlaceAmidaSVG(placeBars(), r, r, {}, new Set(), !1);
       ((t.innerHTML = `<div class="ts-amida-wrap">\n<div class="ts-amida-top">\n<div class="ts-round-row">\n<span class="ts-round-label">場所決め ラウンド</span>\n<span class="ts-num">${i}</span>\n<span class="ts-of">/ 3</span>\n</div>\n<div class="ts-timer-row">\n<button class="ts-adj-btn" id="timerMinus" onclick="event.stopPropagation();adjustTimer(-60)">−1:00</button>\n<div class="ts-timer" id="centerTimer" onclick="event.stopPropagation();toggleTurnTimer()">${String(a).padStart(2, "0")}:00</div>\n<button class="ts-adj-btn" id="timerPlus" onclick="event.stopPropagation();adjustTimer(60)">+1:00</button>\n</div>\n</div>\n<div class="ts-amida-bottom">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${o}</svg>\n</div>\n</div>`),
         updateAdjBtnDisabled());
       break;
@@ -1689,8 +1681,8 @@ function renderSlide() {
         const e = placeHistory.find((e) => e.round === i - 1);
         (e && (s = e.fixed || {}), (a = `ラウンド ${i} — 発表前（前ラウンドの結果）`));
       }
-      const r = buildPlaceAmidaSVG(Array(seatCount() * barsPerSector).fill(!0), s, s, {}, new Set(), !1);
-      t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">場所決め — ${a}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${r}</svg>\n</div>\n</div>`;
+      const r = buildPlaceAmidaSVG(placeBars(), s, s, {}, new Set(), !1);
+      t.innerHTML = amidaWrap(`場所決め — ${a}`, r);
       break;
     }
     case "place-round": {
@@ -1707,14 +1699,13 @@ function renderSlide() {
           t && (d[t] = d[t] || []).push(Number(e));
         });
       });
-      const c = buildPlaceAmidaSVG(Array(seatCount() * barsPerSector).fill(!0), i.fixed || {}, r, d, o, s);
-      t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">場所決め — ${a}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${c}</svg>\n</div>\n</div>`;
+      const c = buildPlaceAmidaSVG(placeBars(), i.fixed || {}, r, d, o, s);
+      t.innerHTML = amidaWrap(`場所決め — ${a}`, c);
       break;
     }
     case "place-amida": {
       ((n.style.background = "var(--bg0)"), (t.style.padding = "0"));
-      const e = Array(seatCount() * barsPerSector).fill(!0);
-      t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">場所決め確定 — 本戦開始前</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(e)}</svg>\n</div>\n</div>`;
+      t.innerHTML = amidaWrap("場所決め確定 — 本戦開始前", buildAmidaSVG(initBars, null, 0));
       break;
     }
     case "eyecatch":
@@ -1737,16 +1728,11 @@ function renderSlide() {
         (timerSec = timerMax),
         resetTimerAnnouncements(),
         stopSpeech());
-      const i = turnSnapshots[e.turn - 1] || Array(seatCount() * barsPerSector).fill(!0);
+      const i = turnSnapshots[e.turn - 1] || initBars;
       ((t.innerHTML = `<div class="ts-amida-wrap">\n<div class="ts-amida-top">\n<div class="ts-round-row">\n<span class="ts-round-label">ROUND</span>\n<span class="ts-num">${e.turn}</span>\n<span class="ts-of">/ ${totalTurns}</span>\n</div>\n<div class="ts-timer-row">\n<button class="ts-adj-btn" id="timerMinus" onclick="event.stopPropagation();adjustTimer(-60)">−1:00</button>\n<div class="ts-timer" id="centerTimer" onclick="event.stopPropagation();toggleTurnTimer()">${String(turnMinutes).padStart(2, "0")}:00</div>\n<button class="ts-adj-btn" id="timerPlus" onclick="event.stopPropagation();adjustTimer(60)">+1:00</button>\n</div>\n</div>\n<div class="ts-amida-bottom">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(i, null, e.turn - 1)}</svg>\n</div>\n</div>`),
         updateAdjBtnDisabled());
       break;
     }
-    case "amida":
-      n.style.background = "var(--bg0)";
-      ((t.style.padding = "0"),
-        (t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">ラウンド ${e.turn} 投票前</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(e.bars, null, e.turn - 1)}</svg>\n</div>\n</div>`));
-      break;
     case "tallying":
       ((n.style.background = "var(--bg0)"),
         (t.style.padding = "0 20px"),
@@ -1760,7 +1746,7 @@ function renderSlide() {
     case "amida-before-result":
       ((n.style.background = "var(--bg0)"),
         (t.style.padding = "0"),
-        (t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">ラウンド ${e.turn} 投票前</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(e.bars, null, e.turn - 1)}</svg>\n</div>\n</div>`));
+        (t.innerHTML = amidaWrap(`ラウンド ${e.turn} 投票前`, buildAmidaSVG(e.bars, null, e.turn - 1))));
       break;
     case "amida-result": {
       n.style.background = "var(--bg0)";
@@ -1768,7 +1754,7 @@ function renderSlide() {
       const i = e.turn === totalTurns,
         s = i ? computeFinalHighlight(e.bars, seatCount()) : null,
         a = i ? ' <span style="color:var(--gold);font-weight:700">— 最終生存者ルート</span>' : "";
-      t.innerHTML = `<div class="amida-wrap">\n<div class="amida-turn-label">ラウンド ${e.turn} 集計後${a}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="-420 -420 840 840" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(e.bars, s, e.turn)}</svg>\n</div>\n</div>`;
+      t.innerHTML = amidaWrap(`ラウンド ${e.turn} 集計後${a}`, buildAmidaSVG(e.bars, s, e.turn));
       break;
     }
     case "final-tally":
