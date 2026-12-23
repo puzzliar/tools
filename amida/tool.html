@@ -234,6 +234,21 @@ function addPhantomIfNeeded() {
     e >= 3 &&
     players.push({ alpha: ALPHA[e], name: "(空席)", medals: 0, origIdx: -1, isPhantom: !0 });
 }
+// 開始時の盤面。席数は空席を含む。不可視線（番号0）は最外周＝最終行に置き、有効化されるまで false
+function buildInitBars(seats, rows, hiddenLines) {
+  const e = Array(seats * rows).fill(!0);
+  return hiddenLines ? e.concat(Array(seats).fill(!1)) : e;
+}
+function makeInitBars() {
+  const e = players.length,
+    t = buildInitBars(e, barsPerSector, rulesConfig.hiddenLines);
+  // v7.3 より前のセッションは、不可視線が最内周（先頭行）に入っている
+  return rulesConfig.hiddenLines && barsHidden.some((t) => t < e) ? t.reverse() : t;
+}
+// 以前の不具合で短く保存された盤面を、開始時の状態で本来の長さまで補う
+function padBars(e) {
+  return [...e, ...makeInitBars().slice(e.length)];
+}
 let barsHistory = {},
   periodLogs = {},
   medals = [],
@@ -247,12 +262,7 @@ let barsHistory = {},
   minusCardCount = 3,
   plusCardCount = 1,
   lostRight = {},
-  opLog = [],
-  timerSec = 600,
-  timerMax = 600,
-  timerRunning = !1,
-  timerInt = null,
-  medalMoveLog = [];
+  opLog = [];
 const DEFAULT_RULES_CONFIG = {
   ruleVersion: "old",
   prizeMode: "A",
@@ -275,9 +285,6 @@ function isHidden(e) {
 }
 function isLocked(e) {
   return barsLocked && barsLocked.includes(e);
-}
-function isTraversable(e, t) {
-  return !!t[e] && !isHidden(e) && !isLocked(e);
 }
 function _labelForBar(e, t) {
   // ナンバリングは外側が小さい: 最外周=0（不可視線あり時）/ 1、内側にいくほど大きい番号
@@ -491,9 +498,7 @@ async function createSession() {
       placeReVoteOnce: "new" === d,
       hidePlaceResults: !1,
     },
-    p = Array(l * (n + (c.hiddenLines ? 1 : 0))).fill(!0);
-  // 不可視線（番号0）は最外周＝最終行に配置する
-  if (c.hiddenLines) for (let e = l * n; e < l * (n + 1); e++) p[e] = !1;
+    p = buildInitBars(l, n, c.hiddenLines);
   const u = {
     barsPerSector: n,
     totalTurns: r,
@@ -559,14 +564,8 @@ async function selectSession(e) {
     players.forEach((e, t) => {
       e.alpha || (e.alpha = ALPHA[t]);
     }));
-  const r = players.some(isPhantom);
   addPhantomIfNeeded();
-  const a = !r && players.some(isPhantom);
-  if (((bars = [...t.bars]), a)) {
-    const e = barsPerSector,
-      t = players.length * e;
-    for (; bars.length < t;) bars.push(!0);
-  }
+  bars = padBars(t.bars);
   // チップは meta から復元する（リロード・再接続で確定済みチップが消えないように）
   ((medals = players.map((e) => e.medals)),
     (chips =
@@ -578,9 +577,8 @@ async function selectSession(e) {
         ? n.chipHold.map((e) => (Array.isArray(e) ? [0, 1, 2].map((t) => parseInt(e[t]) || 0) : [0, 0, 0]))
         : players.map(() => [0, 0, 0])),
     (chipsConfirmed = !!n.chipsConfirmed));
-  const s = t.player_count * (n.barsPerSector || barsPerSector);
   if (
-    ((barsHistory = { 0: Array(s).fill(!0) }),
+    ((barsHistory = { 0: makeInitBars() }),
     (periodLogs = {}),
     (_manualBarLogs = {}),
     (_amidaViewTurn = null),
@@ -597,7 +595,7 @@ async function selectSession(e) {
         )
       ).forEach((e) => {
         if (
-          (Array.isArray(e.bars_after) && (barsHistory[e.period] = [...e.bars_after]),
+          (Array.isArray(e.bars_after) && (barsHistory[e.period] = padBars(e.bars_after)),
           e.results &&
             ((periodLogs[e.period] = {
               flow: e.results.flow || !1,
@@ -640,7 +638,6 @@ async function selectSession(e) {
   ((period = 1),
     (document.getElementById("sessionName").textContent = t.label),
     addLog("info", `セッション選択: ${t.label} (${players.length}人)`),
-    syncSetupUI(),
     restorePlaceVoteFromMeta(n),
     renderSetup(),
     renderVote(),
@@ -648,16 +645,6 @@ async function selectSession(e) {
     renderResult(),
     renderTurnPager(),
     loadSessions());
-}
-function syncSetupUI() {
-  const e = document.getElementById("playerCount"),
-    t = document.getElementById("barsPerSector"),
-    n = document.getElementById("turnCount"),
-    r = document.getElementById("turnMinutes");
-  (e && (e.value = players.length),
-    t && (t.value = barsPerSector),
-    n && (n.value = totalTurns),
-    r && (r.value = turnMinutes));
 }
 async function saveSession() {
   if (curSession)
@@ -759,40 +746,6 @@ function finishSession(e) {
     (loadSessions(), addLog("ok", "セッション終了"));
   });
 }
-function initPlayers() {
-  if (!curSession) return void alert("先にセッションを選択してください");
-  const e = Math.min(15, Math.max(3, parseInt(document.getElementById("playerCount").value) || 6)),
-    t = Math.max(1, parseInt(document.getElementById("barsPerSector").value) || 6),
-    n = Math.max(1, parseInt(document.getElementById("turnCount").value) || 5),
-    r = Math.max(1, parseInt(document.getElementById("turnMinutes").value) || 10);
-  ((barsPerSector = t),
-    (totalTurns = n),
-    (turnMinutes = r),
-    (players = Array.from({ length: e }, (t, n) => ({
-      alpha: ALPHA[n],
-      name: "プレイヤー" + (n + 1),
-      medals: e,
-    }))),
-    addPhantomIfNeeded());
-  const a = players.length;
-  ((medals = players.map((t) => (isPhantom(t) ? 0 : e))),
-    (chips = Array(a).fill(0)),
-    (chipHold = Array.from({ length: a }, () => [0, 0, 0])),
-    (chipsConfirmed = !1),
-    (bars = Array(a * t).fill(!0)),
-    (barsHistory = { 0: [...bars] }),
-    (periodLogs = {}),
-    (period = 1),
-    (lostRight = {}),
-    players.some(isPhantom) &&
-      addLog("info", `PHANTOM: 奇数(${e}人)のためファントム空席を ${ALPHA[e]} に追加 → 合計 ${a} 席`),
-    renderSetup(),
-    renderVote(),
-    renderAmida(),
-    renderResult(),
-    renderTurnPager(),
-    initPlaceVote());
-}
 function renderSetup() {
   if (!curSession || !players.length)
     return (
@@ -843,7 +796,7 @@ function renderVote() {
     }).join("");
   function s(t, r, s) {
     const o = e ? "disabled" : "";
-    return `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${r}</div>\n      <div style="display:flex;gap:2px;align-items:center">\n        <select id="${t}_alpha" ${o}${e ? "" : ` onchange="syncVIAlpha('${t}')"`} style="flex:1;min-width:0;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">${s ? "―" : "未"}</option>${n}\n        </select>\n        <select id="${t}_num" ${o}${e ? "" : ` onchange="syncVINum('${t}')"`} style="width:36px;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">-</option>${a}\n        </select>\n      </div>\n    </div>`;
+    return `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${r}</div>\n      <div style="display:flex;gap:2px;align-items:center">\n        <select id="${t}_alpha" ${o} style="flex:1;min-width:0;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">${s ? "―" : "未"}</option>${n}\n        </select>\n        <select id="${t}_num" ${o} style="width:36px;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">-</option>${a}\n        </select>\n      </div>\n    </div>`;
   }
   const o = e
       ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み・保存済み</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
@@ -929,8 +882,6 @@ async function unlockVote() {
     }
   (renderVote(), renderAmida(), renderTurnPager(), renderResult());
 }
-function syncVIAlpha(e) {}
-function syncVINum(e) {}
 function barLabelToIdx(e, t, n) {
   // 表示番号（外側=小）から物理行（内側=行0）へ変換
   const r = ALPHA.indexOf(e),
@@ -1481,7 +1432,7 @@ function traceRouteStatic(e, t, n) {
 function viewTurn(e) {
   ((_amidaViewTurn = e),
     renderAmidaWithBars(
-      barsHistory[e] || (0 === e ? Array(players.length * barsPerSector).fill(!0) : bars),
+      barsHistory[e] || bars,
       e,
     ),
     renderTurnPager());
@@ -1754,56 +1705,6 @@ function toggleBar(e) {
     renderResult(),
     renderTurnPager());
 }
-function renderMedalTab() {
-  players.length && renderMedalStatus();
-}
-function renderMedalStatus() {
-  document.getElementById("medalStatus").innerHTML = players
-    .map((e, t) =>
-      isPhantom(e)
-        ? ""
-        : `<div class="medal-chip">\n      <div class="mc-alpha">${e.alpha || String(t + 1)}</div>\n      <div class="mc-count">${medals[t]}</div>\n      <div class="mc-name">${e.name}</div>\n    </div>`,
-    )
-    .join("");
-}
-async function recordMedal() {
-  const e = document.getElementById("mFrom").value,
-    t = parseInt(document.getElementById("mTo").value),
-    n = parseInt(document.getElementById("mAmt").value) || 1,
-    r = document.getElementById("mNote").value;
-  ("" !== e && (medals[parseInt(e)] -= n), (medals[t] += n));
-  const a = `${"" === e ? "外部" : players[parseInt(e)].name} → ${players[t].name} ${n}枚 ${r ? "(" + r + ")" : ""}`;
-  if (
-    (addLog("ok", "メダル: " + a),
-    medalMoveLog.unshift({ t: ts(), msg: a }),
-    (document.getElementById("medalHistory").innerHTML = medalMoveLog
-      .map(
-        (e) =>
-          `<div class="log-row"><span class="log-time">${e.t}</span><span class="log-info">${e.msg}</span></div>`,
-      )
-      .join("")),
-    sbOK && curSession && !curSession.id.startsWith("local_"))
-  ) {
-    setSbStatus("busy");
-    try {
-      (await sbFetch("amida_medal_logs", {
-        method: "POST",
-        body: JSON.stringify({
-          session_id: curSession.id,
-          period: period,
-          from_idx: "" === e ? null : parseInt(e),
-          to_idx: t,
-          amount: n,
-          note: r,
-        }),
-      }),
-        setSbStatus("ok"));
-    } catch (e) {
-      (setSbStatus("err"), addLog("err", e.message));
-    }
-  }
-  (renderMedalStatus(), renderResult());
-}
 // 最終生存者の順位（ルート数の少ない順、同率はAに近い始点を優先）
 function survivorRanking() {
   const e = barsHistory[totalTurns] || bars,
@@ -1927,43 +1828,6 @@ function renderResult() {
   let i = `\n    <div class="metrics">\n      <div class="metric"><div class="metric-label">残横線</div><div class="metric-value" style="color:var(--red)">${r}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">永久ロック</div><div class="metric-value" style="color:#ff8e8e">${s}</div><div class="metric-sub">🔒</div></div>\n      <div class="metric"><div class="metric-label">不可視線</div><div class="metric-value" style="color:var(--text2)">${a}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">確定</div><div class="metric-value" style="font-size:16px">${chipsConfirmed ? "済" : "未"}</div><div class="metric-sub"></div></div>\n    </div>\n    <div class="card">\n      <div class="card-title">最終集計 ${o} ${chipsConfirmed ? "（チップ確定済み）" : "（チップ未確定）"}</div>\n      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">\n        ${"A" === rulesConfig.prizeMode ? `1位のチップ: ${rulesConfig.prizeA.toLocaleString()}円/枚` : `チップ1枚あたり 1位: ${rulesConfig.prizeB1.toLocaleString()}円 / 2位: ${rulesConfig.prizeB2.toLocaleString()}円 / 3位: ${rulesConfig.prizeB3.toLocaleString()}円`}<br>損益 = 獲得額 − 1億円（貸付分）／ 勝者 = 損益が最大のプレイヤー ／ ※ルート数同率時はAに近い始点を優先\n      </div>\n      <table class="tbl">\n        <thead><tr><th>順位</th><th>位置</th><th>番号</th><th>名前</th><th>ルート長</th><th>保有チップ（${[1, 2, 3].slice(0, chipRankCount()).map((e) => e + "位").join("/")}）</th><th>獲得額</th><th>損益</th><th>投票権</th></tr></thead>\n        <tbody>${n.map((e) => `\n          <tr class="${chipsConfirmed && e.net === _maxNet ? "result-row-winner" : e.net < 0 ? "result-row-loser" : ""}">\n            <td style="white-space:nowrap">${e.rank <= chipRankCount() ? medalImg(e.p, e.i, 24) + " " : ""}${e.rank}位${e.rank <= chipRankCount() ? '<span class="badge badge-green" style="margin-left:4px">生存者</span>' : ""}${chipsConfirmed && e.net === _maxNet ? '<span class="badge badge-gold" style="margin-left:4px">勝者</span>' : ""}</td>\n            <td>${e.p.alpha ? `<span class="badge badge-purple">${e.p.alpha}</span>` : '<span style="color:var(--text2);font-size:11px">未確定</span>'}</td>\n            <td style="color:var(--text2)">P${playerNo(e.p, e.i)}</td>\n            <td>${esc(e.p.name)}</td>\n            <td style="font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums">${e.routeLen === 1 / 0 ? "—" : e.routeLen}</td>\n            <td style="font-variant-numeric:tabular-nums">${e.hold.join(" / ")}</td>\n            <td>${e.earned > 0 ? e.earned.toLocaleString() + "円" : '<span style="color:var(--text2)">—</span>'}</td>\n            <td style="font-weight:700;color:${e.net >= 0 ? "var(--green)" : "var(--red)"}">${e.net >= 0 ? "+" : ""}${e.net.toLocaleString()}円</td>\n            <td>${lostRight[e.i] ? '<span class="badge badge-red">なし</span>' : '<span class="badge badge-green">あり</span>'}</td>\n          </tr>`).join("")}\n        </tbody>\n      </table>\n    </div>`;
   document.getElementById("resultContent").innerHTML = i;
 }
-function setTimerFromSetup() {
-  const e = 60 * turnMinutes;
-  ((timerMax = e), (timerSec = e), timerRunning || updateTimerDisplay());
-}
-function setTimer(e) {
-  ((timerMax = e), (timerSec = e), timerRunning || updateTimerDisplay());
-}
-function startTimer() {
-  timerRunning ||
-    ((timerRunning = !0),
-    (document.getElementById("timerStartBtn").disabled = !0),
-    (timerInt = setInterval(() => {
-      (timerSec--,
-        updateTimerDisplay(),
-        timerSec <= 0 &&
-          (clearInterval(timerInt),
-          (timerRunning = !1),
-          (document.getElementById("timerStartBtn").disabled = !1)));
-    }, 1e3)));
-}
-function pauseTimer() {
-  (clearInterval(timerInt), (timerRunning = !1), (document.getElementById("timerStartBtn").disabled = !1));
-}
-function resetTimer() {
-  (pauseTimer(), (timerSec = timerMax), updateTimerDisplay());
-}
-function updateTimerDisplay() {
-  const e = Math.floor(timerSec / 60),
-    t = timerSec % 60,
-    n = document.getElementById("timerDisp");
-  ((n.textContent = String(e).padStart(2, "0") + ":" + String(t).padStart(2, "0")),
-    (n.className = timerSec <= 30 ? "danger" : timerSec <= 60 ? "warn" : ""));
-  const r = (timerSec / timerMax) * 100,
-    a = document.getElementById("timerFill");
-  ((a.style.width = r + "%"),
-    (a.style.background = timerSec <= 30 ? "var(--red)" : timerSec <= 60 ? "var(--gold)" : "var(--green)"));
-}
 function ts() {
   return new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
@@ -2045,23 +1909,6 @@ let placeRound = 1,
 function getPlayerByOrigIdx(e) {
   const t = Number(e);
   return players.find((e) => (void 0 !== e.origIdx ? e.origIdx === t : players.indexOf(e) === t)) || null;
-}
-function initPlaceVote() {
-  players.length &&
-    ((placeRound = 1),
-    (placeVotes = {}),
-    (placeFixed = {}),
-    (placeLogs = []),
-    (placeHistory = []),
-    (pendingPlayers = players
-      .filter((e) => !isPhantom(e))
-      .map((e, t) => (void 0 !== e.origIdx && e.origIdx >= 0 ? e.origIdx : t))),
-    pendingPlayers.forEach((e) => {
-      placeVotes[e] = [];
-    }),
-    (placeTimerSec = 600),
-    (placeTimerMax = 600),
-    renderPlacePanel());
 }
 async function savePlaceMeta() {
   if (sbOK && curSession && !curSession.id.startsWith("local_"))
