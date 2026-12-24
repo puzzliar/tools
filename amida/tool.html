@@ -1,4 +1,4 @@
-<!doctype html> <html lang=ja> <head> <meta charset=UTF-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>削減アミダクジ 運営ツール</title> <style>:root{--bg0:#0e0e0d;--bg1:#1a1a18;--bg2:#242422;--bg3:#2e2e2b;--border:#3a3a37;--border2:#4a4a46;--text0:#f0ede6;--text1:#b8b5ae;--text2:#7a7872;--red:#e24b4a;--red-dim:#6b2424;--green:#5dcaa5;--green-dim:#0a3d2a;--gold:#ef9f27;--gold-dim:#3d2a08;--purple:#9f8fef;--purple-dim:#2a2240;font-size:14px}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg0);color:var(--text0);font-family:'Hiragino Sans',Meiryo,sans-serif;min-height:100vh;overflow-x:hidden}#authGate{position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px}.auth-box{background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)}.auth-box h1{font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{background:var(--bg3);transform:translateY(-1px)}.auth-btn.primary{background:var(--green-dim);border-color:var(--green);color:var(--green)}.auth-btn.primary:hover{background:rgba(93,202,165,.2)}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none}.auth-user-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:3px 10px}.auth-user-badge.admin{border-color:var(--gold);color:var(--gold)}.auth-user-badge button{background:0 0;border:none;color:var(--text2);cursor:pointer;font-size:10px;padding:0 2px}#topbar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--bg1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}#topbar h1{font-size:12px;letter-spacing:.12em;color:var(--text1);font-weight:400;flex-shrink:0}#topbar h1 span{color:var(--red);font-weight:700}.spacer{flex:1}#sbBadge{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:.2s;white-space:nowrap}#sbBadge.ok{border-color:var(--green);color:var(--green);background:var(--green-dim)}#sbBadge.err{border-color:var(--red);color:var(--red);background:var(--red-dim)}#sbBadge.busy{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}#shell{display:grid;grid-template-columns:192px 1fr;height:calc(100vh - 41px)}#sidenav{background:var(--bg1);border-right:1px solid var(--border);padding:10px 0;overflow-y:auto}#main{overflow-y:auto;padding:16px}.nav-section{font-size:10px;letter-spacing:.1em;color:var(--text2);padding:6px 14px 3px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;font-size:12px;color:var(--text1);transition:.15s;border-left:2px solid transparent}.nav-item:hover{background:var(--bg2);color:var(--text0)}.nav-item.active{background:var(--bg2);color:var(--text0);border-left-color:var(--red)}.nav-item .icon{width:14px;text-align:center;font-size:13px;flex-shrink:0}.nav-divider{border:none;border-top:1px solid var(--border);margin:6px 0}.panel{display:none}.panel.active{display:block}.card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px}.card-title{font-size:10px;letter-spacing:.1em;color:var(--text2);margin-bottom:10px;text-transform:uppercase}.btn{padding:6px 14px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text0);font-size:12px;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}.btn:hover{background:var(--bg3);border-color:var(--text2)}.btn-red{background:var(--red-dim);border-color:var(--red);color:var(--red)}.btn-red:hover{background:var(--red);color:#fff}.btn-green{background:var(--green-dim);border-color:var(--green);color:var(--green)}.btn-green:hover{background:var(--green);color:#000}.btn-gold{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}.btn-gold:hover{background:var(--gold);color:#000}.btn-sm{padding:4px 10px;font-size:11px}.btn-xs{padding:2px 7px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}input[type=number],input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:5px 8px;font-size:12px;font-family:inherit;transition:.15s;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--red)}input[type=number]{width:64px;text-align:center}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:500}.badge-red{background:var(--red-dim);color:var(--red)}.badge-green{background:var(--green-dim);color:var(--green)}.badge-gold{background:var(--gold-dim);color:var(--gold)}.badge-purple{background:var(--purple-dim);color:var(--purple)}.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{font-size:10px;color:var(--text2);padding:5px 8px;border-bottom:1px solid var(--border);text-align:left;font-weight:400;letter-spacing:.06em;text-transform:uppercase}.tbl td{padding:6px 8px;border-bottom:1px solid var(--border)}.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--bg2)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row+.row{margin-top:6px}.label{font-size:11px;color:var(--text2);white-space:nowrap}.divider{border:none;border-top:1px solid var(--border);margin:10px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}.metric{background:var(--bg2);border-radius:6px;padding:10px;text-align:center;border:1px solid var(--border)}.metric-label{font-size:10px;color:var(--text2);margin-bottom:3px}.metric-value{font-size:20px;font-weight:700;color:var(--text0)}.metric-sub{font-size:10px;color:var(--text2);margin-top:1px}.logbox{background:var(--bg0);border:1px solid var(--border);border-radius:5px;padding:6px 10px;max-height:160px;overflow-y:auto;font-size:11px;font-family:'Courier New',monospace}.log-row{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid var(--border)}.log-row:last-child{border:none}.log-time{color:var(--text2);min-width:52px;flex-shrink:0}.log-ok{color:var(--green)}.log-err{color:var(--red)}.log-warn{color:var(--gold)}.log-info{color:var(--text1)}.period-bar{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:.2s}.pdot:hover{border-color:var(--text1);color:var(--text0)}.pdot.done{background:var(--purple-dim);border-color:var(--purple);color:var(--purple)}.pdot.current{background:var(--red-dim);border-color:var(--red);color:var(--red)}.session-card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:10px}.session-card:hover{border-color:var(--border2);background:var(--bg2)}.session-card.active-session{border-color:var(--red);background:rgba(226,75,74,.06)}.session-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.session-dot.active{background:var(--green)}.session-dot.finished{background:var(--text2)}.session-info{flex:1;min-width:0}.session-name{font-size:13px;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.session-meta{font-size:10px;color:var(--text2);margin-top:2px}.session-actions{display:flex;gap:4px;flex-shrink:0}.vote-card{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:6px 7px}.vote-card.lost{opacity:.5;border-color:var(--border)}.vote-result-inline{margin-top:4px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;font-size:10px;line-height:1.4}.vote-result-inline .vri-row{display:flex;align-items:center;gap:4px;padding:0}.vote-result-inline .vri-label{color:var(--text2);font-size:9px;min-width:48px}.vote-result-inline .vri-bar{font-family:'Courier New',monospace;color:var(--gold);font-weight:700}.vote-result-inline .vri-ok{color:var(--green)}.vote-result-inline .vri-warn{color:var(--gold)}.vote-result-inline .vri-bad{color:var(--red)}.vote-result-inline .vri-flow{color:#9f8fef;font-weight:700}.alpha-badge{width:22px;height:22px;border-radius:4px;background:var(--purple-dim);border:1px solid var(--purple);color:var(--purple);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}.medal-status{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-bottom:10px}.medal-chip{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:7px;text-align:center}.mc-alpha{font-size:9px;color:var(--text2);margin-bottom:1px}.mc-count{font-size:18px;font-weight:700;color:var(--gold)}.mc-name{font-size:9px;color:var(--text1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.result-row-winner td{background:rgba(239,159,39,.08)}.result-row-loser td{color:var(--red)}.timer-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin-bottom:10px}.timer-fill{height:100%;background:var(--green);transition:width .5s,background .5s;border-radius:2px}#timerDisp{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text0);text-align:center;letter-spacing:-.02em;margin:6px 0}#timerDisp.warn{color:var(--gold)}#timerDisp.danger{color:var(--red);animation:blink 1s infinite}@keyframes blink{50%{opacity:.4}}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(3px)}#disconnectModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(10px)}.dc-card{background:var(--bg1);border:2px solid var(--red);border-radius:12px;padding:28px 36px;min-width:320px;max-width:90vw;text-align:center;box-shadow:0 0 48px rgba(196,62,58,.45)}.dc-title{font-size:17px;font-weight:700;color:var(--red);margin-bottom:12px;letter-spacing:.05em}.dc-spin{width:48px;height:48px;border:4px solid var(--bg2);border-top-color:var(--red);border-radius:50%;animation:dcspin 1s linear infinite;margin:0 auto 14px}@keyframes dcspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}.dc-msg{font-size:13px;color:var(--text1);line-height:1.6}.dc-attempts{font-size:11px;color:var(--text2);margin-top:10px;font-variant-numeric:tabular-nums}.modal{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px;width:420px;max-width:96vw;max-height:90vh;overflow-y:auto}.modal-title{font-size:14px;font-weight:700;margin-bottom:14px}.modal-row{margin-bottom:10px}.modal-row label{display:block;font-size:11px;color:var(--text2);margin-bottom:3px}.modal-row input,.modal-row select{width:100%}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}#confirmBg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:300;display:none}#confirmBox{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:20px;width:320px;text-align:center}#confirmMsg{font-size:13px;color:var(--text0);margin-bottom:14px;line-height:1.6}#confirmActions{display:flex;gap:8px;justify-content:center}.turn-pager{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.turn-thumb{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}.turn-thumb:hover{border-color:var(--border2);color:var(--text0)}.turn-thumb.current-turn{border-color:var(--red);background:var(--red-dim);color:var(--red)}.turn-thumb.has-log{border-color:var(--purple-dim);color:var(--purple)}</style> </head> <body> <div id=authGate><div class=auth-box><h1>読み込み中…</h1><p>承認状態を確認しています</p></div></div> <div id=topbar> <h1>削減アミダクジ <span>運営ツール</span></h1> <div class=spacer></div> <button class="btn btn-sm btn-gold" onclick='window.open("present.html","amidaPresent")' title="発表ツールを別ウィンドウで開く">▶ 発表ツール ↗</button> <span id=authUserBadge class=auth-user-badge style=display:none></span> <span id=sessionName style=font-size:11px;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap>セッション未選択</span> <span id=sbBadge onclick='openModal("sbModal")'>未接続</span> </div> <div id=shell> <nav id=sidenav> <div class=nav-section>セッション</div> <div class="nav-item active" onclick='showPanel("panelSessions")' id=nav-panelSessions><span class=icon>▤</span>セッション管理</div> <div class=nav-item id=nav-userMgmt onclick='openModal("userMgmtModal"),loadUserApprovals()' style=display:none><span class=icon>👑</span>ユーザー管理</div> <hr class=nav-divider> <div class=nav-section>ゲーム運営</div> <div class=nav-item onclick='showPanel("panelSetup")' id=nav-panelSetup><span class=icon>⚙</span>セットアップ</div> <div class=nav-item onclick='showPanel("panelPlace")' id=nav-panelPlace><span class=icon>◉</span>場所決め投票</div> <div class=nav-item onclick='showPanel("panelVote")' id=nav-panelVote><span class=icon>✉</span>投票集計</div> <div class=nav-item onclick='showPanel("panelAmida")' id=nav-panelAmida><span class=icon>◎</span>アミダ管理</div> <hr class=nav-divider> <div class=nav-section>結果・記録</div> <div class=nav-item onclick='showPanel("panelResult")' id=nav-panelResult><span class=icon>★</span>最終集計</div> <div class=nav-item onclick='showPanel("panelLogs")' id=nav-panelLogs><span class=icon>≡</span>ログ</div> </nav> <div id=main> <div class="panel active" id=panelSessions> <div style=display:flex;align-items:center;gap:8px;margin-bottom:14px> <h2 style=font-size:15px;font-weight:700>セッション管理</h2> <button class="btn btn-green btn-sm" onclick='openModal("newSessionModal")'>+ 新規</button> <button class="btn btn-sm" onclick=loadSessions()>更新</button> </div> <div id=sessionList><div style=color:var(--text2);font-size:12px>読み込み中...</div></div> </div> <div class=panel id=panelSetup> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>セットアップ</h2> <div class=card> <div class=card-title>プレイヤー（名前・初期メダル）</div> <div id=playerListSetup></div> </div> <div class=card> <div class=card-title>確認</div> <div class=metrics id=setupMetrics></div> </div> </div> <div class=panel id=panelPlace> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>場所決め投票</h2> <div class=card style="padding:10px 14px"> <div style=display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px> <div class=row style=gap:10px> <span style=font-size:13px;font-weight:700>ラウンド <span id=placeRound style=color:var(--red)>1</span> / 3</span> <span id=placeTimerDisp style=font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700>10:00</span> <button class="btn btn-sm btn-green" id=placeTimerBtn onclick=togglePlaceTimer()>▶</button> <button class="btn btn-sm" onclick=resetPlaceTimer()>↺</button> </div> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=calcPlaceVotes()>集計</button> <button class="btn btn-sm btn-gold" onclick=randomAssign()>ランダム割当</button> <button class="btn btn-sm" onclick=prevPlaceRound()>◀ 前ラウンド</button> <button class="btn btn-sm" onclick=nextPlaceRound()>次ラウンド ▶</button> </div> </div> <div style=font-size:11px;color:var(--text2)> ルール：複数投票可。他プレイヤーとバッティングした位置への票は無効、単独票のうちAに近い位置が確定。確定済みプレイヤーも妨害投票可。最終ラウンドの未確定者は空席も含めてランダム割当。 </div> </div> <div class=card> <div class=card-title>希望位置を入力</div> <div id=placeVoteArea></div> </div> <div class=card> <div class=card-title>確定状況</div> <div id=placeResultArea></div> </div> <div class=card> <div class=card-title>集計ログ</div> <div class=logbox id=placeLogBox></div> </div> </div> <div class=panel id=panelVote> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>投票集計</h2> <div class=period-bar id=periodBar></div> <div class=card> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <span style=font-size:13px;font-weight:700>ターン <span id=curP style=color:var(--red)>1</span> / <span id=totalPDisp>5</span></span> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=adjPeriod(-1)>◀</button> <button class="btn btn-green btn-sm" onclick=calcVotes()>集計・保存</button> <button class="btn btn-sm" onclick=adjPeriod(1)>▶</button> </div> </div> <div id=voteArea></div> </div> <div id=voteResultArea></div> </div> <div class=panel id=panelAmida> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <h2 style=font-size:15px;font-weight:700>アミダ管理</h2> <div class=row style=gap:6px> <span id=amidaBarCount class="badge badge-gold" style=font-size:11px;padding:3px 10px>横線: -</span> <button class="btn btn-sm" onclick=saveBarState()>状態保存</button> </div> </div> <div class=card style="padding:10px 14px"> <div class=card-title style=margin-bottom:6px>ターン推移</div> <div class=turn-pager id=turnPager></div> <div id=turnChangeLog style=font-size:11px;color:var(--text2)></div> </div> <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap"> <div class=card style="padding:6px;flex:1 1 420px;min-width:320px"> <div id=amidaStageWrap style=display:flex;justify-content:center;align-items:center> <svg id=amidaSvg viewBox="-390 -390 780 780" xmlns=http://www.w3.org/2000/svg style=width:100%;max-height:560px></svg> </div> </div> <div class=card style="flex:0 1 300px;min-width:240px;max-height:600px;overflow-y:auto"> <div class=card-title>表示中ターンの投票結果ログ</div> <div id=amidaTurnLogBox style=font-size:11px><div style=color:var(--text2)>ログなし</div></div> </div> </div> <div class=card> <div class=card-title>横線一覧（クリックで消去/復活）</div> <div id=barGrid style=display:flex;flex-wrap:wrap;gap:5px></div> </div> </div> <div class=panel id=panelResult> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>最終集計</h2> <div class=card id=chipInputCard> <div class=card-title>最終生存者1〜3位のチップ保有数を入力</div> <div id=chipInputArea></div> <div style=margin-top:10px> <button class="btn btn-gold btn-sm" onclick=confirmChips()>確定して計算</button> <span id=chipConfirmed style=font-size:11px;color:var(--green);margin-left:8px;display:none>✓ 確定済み</span> </div> </div> <div id=resultContent></div> </div> <div class=panel id=panelLogs> <div style=display:flex;align-items:center;gap:8px;margin-bottom:12px> <h2 style=font-size:15px;font-weight:700>ログ</h2> <button class="btn btn-sm" onclick=exportCSV()>CSVエクスポート</button> </div> <div class=card> <div class=card-title>操作ログ</div> <div class=logbox id=opLogBox style=max-height:260px></div> </div> <div class=card> <div class=card-title>Supabase 保存済みログ</div> <div id=sbPeriodLogs style=font-size:12px;color:var(--text2)>読み込み中...</div> </div> </div> </div> </div> <div class=modal-bg id=sbModal style=display:none onclick='event.target===this&&closeModal("sbModal")'> <div class=modal> <div class=modal-title>Supabase 接続設定</div> <div class=modal-row><label>Project URL</label><input id=sbUrl placeholder=https://xxxx.supabase.co></div> <div class=modal-row><label>Anon Key</label><input type=password id=sbKey placeholder=eyJ... autocomplete=off></div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("sbModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=testSb(!1)>接続テスト & 保存</button> </div> </div> </div> <div class=modal-bg id=userMgmtModal style=display:none onclick='event.target===this&&closeModal("userMgmtModal")'> <div class=modal style=max-width:680px;width:90vw> <div class=modal-title>👑 ユーザー管理（管理者専用）</div> <div id=userMgmtList style=max-height:60vh;overflow-y:auto;font-size:12px>読み込み中…</div> <div class=modal-actions> <button class="btn btn-sm" onclick=loadUserApprovals()>更新</button> <button class="btn btn-sm" onclick='closeModal("userMgmtModal")'>閉じる</button> </div> </div> </div> <div class=modal-bg id=newSessionModal style=display:none onclick='event.target===this&&closeModal("newSessionModal")'> <div class=modal> <div class=modal-title>新規セッション作成</div> <div class=modal-row><label>セッション名</label><input id=nsLabel placeholder="2026-05-03 第1回" style=width:100% oninput='document.getElementById("nsErrMsg").textContent=""'></div> <div id=nsErrMsg style=font-size:11px;color:var(--red);min-height:1.4em;margin-top:-6px;margin-bottom:6px></div> <div class=modal-row><label>参加人数（3〜15人）</label><input type=number id=nsCount value=6 min=3 max=15 oninput="this.value=Math.min(15,Math.max(3,parseInt(this.value)||3))"></div> <div class=modal-row><label>横線/区間（本）</label><input type=number id=nsBarsPerSector value=6 min=1 max=20></div> <div class=modal-row><label>ターン数</label><input type=number id=nsTurnCount value=5 min=1 max=10></div> <div class=modal-row><label>1ターン（分）</label><input type=number id=nsTurnMinutes value=10 min=1 max=60></div> <div class=modal-row><label>マイナスカード/人（枚）</label><input type=number id=nsMinusCards value=3 min=0 max=20></div> <div class=modal-row><label>プラスカード/人（枚）</label><input type=number id=nsPlusCards value=0 min=0 max=10></div> <div style="margin-top:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px"> <div style=font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold);margin-bottom:6px>拡張ルール設定（裏ルール — プレイヤーには非公開）</div> <div style=font-size:11px;color:var(--text2);margin-bottom:6px>賞金（最終生存3名・1〜3位／円）</div> <div id=nsPrizeBFields style=margin-bottom:8px> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>1位（円）</label><input type=number id=nsPrizeB1 value=60000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>2位（円）</label><input type=number id=nsPrizeB2 value=30000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:0><label style=font-size:10px>3位（円）</label><input type=number id=nsPrizeB3 value=10000000 min=1 step=1000></div> <div style=font-size:10px;color:var(--text2);margin-top:4px>※ タイブレーク: ルート数同点時はAに近い始点を優先</div> </div> <div style=display:flex;flex-direction:column;gap:4px;margin-top:6px> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsHiddenLines> 裏ルール: 不可視線（A0,B0,...＝最外周）を導入 </label> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsPermaLock> ルール3: 同一線にマイナス2連投で永久無効化 </label> </div> <div style=font-size:10px;color:var(--text2);margin-top:6px>※ ルール4〈流れ〉は廃止されました</div> </div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("newSessionModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=createSession()>作成</button> </div> </div> </div> <div id=disconnectModal> <div class=dc-card> <div class=dc-title>Supabase 接続が切断されました</div> <div class=dc-spin></div> <div class=dc-msg>再接続を試行しています...<br>このまま少々お待ちください。</div> <div class=dc-attempts id=disconnectAttempts>試行回数: 0</div> </div> </div> <div id=confirmBg> <div id=confirmBox> <div id=confirmMsg></div> <div id=confirmActions> <button class="btn btn-sm" id=confirmNo>キャンセル</button> <button class="btn btn-red btn-sm" id=confirmYes>実行</button> </div> </div> </div> <script>
+<!doctype html> <html lang=ja> <head> <meta charset=UTF-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>削減アミダクジ 運営ツール</title> <style>:root{--bg0:#0e0e0d;--bg1:#1a1a18;--bg2:#242422;--bg3:#2e2e2b;--border:#3a3a37;--border2:#4a4a46;--text0:#f0ede6;--text1:#b8b5ae;--text2:#7a7872;--red:#e24b4a;--red-dim:#6b2424;--green:#5dcaa5;--green-dim:#0a3d2a;--gold:#ef9f27;--gold-dim:#3d2a08;--purple:#9f8fef;--purple-dim:#2a2240;font-size:14px}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg0);color:var(--text0);font-family:'Hiragino Sans',Meiryo,sans-serif;min-height:100vh;overflow-x:hidden}#authGate{position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px}.auth-box{background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)}.auth-box h1{font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{background:var(--bg3);transform:translateY(-1px)}.auth-btn.primary{background:var(--green-dim);border-color:var(--green);color:var(--green)}.auth-btn.primary:hover{background:rgba(93,202,165,.2)}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none}.auth-user-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:3px 10px}.auth-user-badge.admin{border-color:var(--gold);color:var(--gold)}.auth-user-badge button{background:0 0;border:none;color:var(--text2);cursor:pointer;font-size:10px;padding:0 2px}#topbar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--bg1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}#topbar h1{font-size:12px;letter-spacing:.12em;color:var(--text1);font-weight:400;flex-shrink:0}#topbar h1 span{color:var(--red);font-weight:700}.spacer{flex:1}#sbBadge{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:.2s;white-space:nowrap}#sbBadge.ok{border-color:var(--green);color:var(--green);background:var(--green-dim)}#sbBadge.err{border-color:var(--red);color:var(--red);background:var(--red-dim)}#sbBadge.busy{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}#shell{display:grid;grid-template-columns:192px 1fr;height:calc(100vh - 41px)}#sidenav{background:var(--bg1);border-right:1px solid var(--border);padding:10px 0;overflow-y:auto}#main{overflow-y:auto;padding:16px}.nav-section{font-size:10px;letter-spacing:.1em;color:var(--text2);padding:6px 14px 3px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;font-size:12px;color:var(--text1);transition:.15s;border-left:2px solid transparent}.nav-item:hover{background:var(--bg2);color:var(--text0)}.nav-item.active{background:var(--bg2);color:var(--text0);border-left-color:var(--red)}.nav-item .icon{width:14px;text-align:center;font-size:13px;flex-shrink:0}.nav-divider{border:none;border-top:1px solid var(--border);margin:6px 0}.panel{display:none}.panel.active{display:block}.card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px}.card-title{font-size:10px;letter-spacing:.1em;color:var(--text2);margin-bottom:10px;text-transform:uppercase}.btn{padding:6px 14px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text0);font-size:12px;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}.btn:hover{background:var(--bg3);border-color:var(--text2)}.btn-red{background:var(--red-dim);border-color:var(--red);color:var(--red)}.btn-red:hover{background:var(--red);color:#fff}.btn-green{background:var(--green-dim);border-color:var(--green);color:var(--green)}.btn-green:hover{background:var(--green);color:#000}.btn-gold{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}.btn-gold:hover{background:var(--gold);color:#000}.btn-sm{padding:4px 10px;font-size:11px}.btn-xs{padding:2px 7px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}input[type=number],input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:5px 8px;font-size:12px;font-family:inherit;transition:.15s;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--red)}input[type=number]{width:64px;text-align:center}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:500}.badge-red{background:var(--red-dim);color:var(--red)}.badge-green{background:var(--green-dim);color:var(--green)}.badge-gold{background:var(--gold-dim);color:var(--gold)}.badge-purple{background:var(--purple-dim);color:var(--purple)}.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{font-size:10px;color:var(--text2);padding:5px 8px;border-bottom:1px solid var(--border);text-align:left;font-weight:400;letter-spacing:.06em;text-transform:uppercase}.tbl td{padding:6px 8px;border-bottom:1px solid var(--border)}.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--bg2)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row+.row{margin-top:6px}.label{font-size:11px;color:var(--text2);white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}.metric{background:var(--bg2);border-radius:6px;padding:10px;text-align:center;border:1px solid var(--border)}.metric-label{font-size:10px;color:var(--text2);margin-bottom:3px}.metric-value{font-size:20px;font-weight:700;color:var(--text0)}.metric-sub{font-size:10px;color:var(--text2);margin-top:1px}.logbox{background:var(--bg0);border:1px solid var(--border);border-radius:5px;padding:6px 10px;max-height:160px;overflow-y:auto;font-size:11px;font-family:'Courier New',monospace}.log-row{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid var(--border)}.log-row:last-child{border:none}.log-time{color:var(--text2);min-width:52px;flex-shrink:0}.log-ok{color:var(--green)}.log-err{color:var(--red)}.log-warn{color:var(--gold)}.log-info{color:var(--text1)}.period-bar{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:.2s}.pdot:hover{border-color:var(--text1);color:var(--text0)}.pdot.done{background:var(--purple-dim);border-color:var(--purple);color:var(--purple)}.pdot.current{background:var(--red-dim);border-color:var(--red);color:var(--red)}.session-card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:10px}.session-card:hover{border-color:var(--border2);background:var(--bg2)}.session-card.active-session{border-color:var(--red);background:rgba(226,75,74,.06)}.session-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.session-dot.active{background:var(--green)}.session-dot.finished{background:var(--text2)}.session-info{flex:1;min-width:0}.session-name{font-size:13px;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.session-meta{font-size:10px;color:var(--text2);margin-top:2px}.session-actions{display:flex;gap:4px;flex-shrink:0}.vote-card{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:6px 7px}.vote-card.lost{opacity:.5;border-color:var(--border)}.vote-result-inline{margin-top:4px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;font-size:10px;line-height:1.4}.vote-result-inline .vri-row{display:flex;align-items:center;gap:4px;padding:0}.vote-result-inline .vri-label{color:var(--text2);font-size:9px;min-width:48px}.vote-result-inline .vri-bar{font-family:'Courier New',monospace;color:var(--gold);font-weight:700}.vote-result-inline .vri-ok{color:var(--green)}.vote-result-inline .vri-warn{color:var(--gold)}.vote-result-inline .vri-bad{color:var(--red)}.vote-result-inline .vri-flow{color:#9f8fef;font-weight:700}.result-row-winner td{background:rgba(239,159,39,.08)}.result-row-loser td{color:var(--red)}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(3px)}#disconnectModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(10px)}.dc-card{background:var(--bg1);border:2px solid var(--red);border-radius:12px;padding:28px 36px;min-width:320px;max-width:90vw;text-align:center;box-shadow:0 0 48px rgba(196,62,58,.45)}.dc-title{font-size:17px;font-weight:700;color:var(--red);margin-bottom:12px;letter-spacing:.05em}.dc-spin{width:48px;height:48px;border:4px solid var(--bg2);border-top-color:var(--red);border-radius:50%;animation:dcspin 1s linear infinite;margin:0 auto 14px}@keyframes dcspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}.dc-msg{font-size:13px;color:var(--text1);line-height:1.6}.dc-attempts{font-size:11px;color:var(--text2);margin-top:10px;font-variant-numeric:tabular-nums}.modal{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px;width:420px;max-width:96vw;max-height:90vh;overflow-y:auto}.modal-title{font-size:14px;font-weight:700;margin-bottom:14px}.modal-row{margin-bottom:10px}.modal-row label{display:block;font-size:11px;color:var(--text2);margin-bottom:3px}.modal-row input,.modal-row select{width:100%}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}#confirmBg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:300;display:none}#confirmBox{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:20px;width:320px;text-align:center}#confirmMsg{font-size:13px;color:var(--text0);margin-bottom:14px;line-height:1.6}#confirmActions{display:flex;gap:8px;justify-content:center}.turn-pager{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.turn-thumb{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}.turn-thumb:hover{border-color:var(--border2);color:var(--text0)}.turn-thumb.current-turn{border-color:var(--red);background:var(--red-dim);color:var(--red)}.turn-thumb.has-log{border-color:var(--purple-dim);color:var(--purple)}</style> </head> <body> <div id=authGate><div class=auth-box><h1>読み込み中…</h1><p>承認状態を確認しています</p></div></div> <div id=topbar> <h1>削減アミダクジ <span>運営ツール</span></h1> <div class=spacer></div> <button class="btn btn-sm btn-gold" onclick='window.open("present.html","amidaPresent")' title="発表ツールを別ウィンドウで開く">▶ 発表ツール ↗</button> <span id=authUserBadge class=auth-user-badge style=display:none></span> <span id=sessionName style=font-size:11px;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap>セッション未選択</span> <span id=sbBadge onclick='openModal("sbModal")'>未接続</span> </div> <div id=shell> <nav id=sidenav> <div class=nav-section>セッション</div> <div class="nav-item active" onclick='showPanel("panelSessions")' id=nav-panelSessions><span class=icon>▤</span>セッション管理</div> <div class=nav-item id=nav-userMgmt onclick='openModal("userMgmtModal"),loadUserApprovals()' style=display:none><span class=icon>👑</span>ユーザー管理</div> <hr class=nav-divider> <div class=nav-section>ゲーム運営</div> <div class=nav-item onclick='showPanel("panelSetup")' id=nav-panelSetup><span class=icon>⚙</span>セットアップ</div> <div class=nav-item onclick='showPanel("panelPlace")' id=nav-panelPlace><span class=icon>◉</span>場所決め投票</div> <div class=nav-item onclick='showPanel("panelVote")' id=nav-panelVote><span class=icon>✉</span>投票集計</div> <div class=nav-item onclick='showPanel("panelAmida")' id=nav-panelAmida><span class=icon>◎</span>アミダ管理</div> <hr class=nav-divider> <div class=nav-section>結果・記録</div> <div class=nav-item onclick='showPanel("panelResult")' id=nav-panelResult><span class=icon>★</span>最終集計</div> <div class=nav-item onclick='showPanel("panelLogs")' id=nav-panelLogs><span class=icon>≡</span>ログ</div> </nav> <div id=main> <div class="panel active" id=panelSessions> <div style=display:flex;align-items:center;gap:8px;margin-bottom:14px> <h2 style=font-size:15px;font-weight:700>セッション管理</h2> <button class="btn btn-green btn-sm" onclick='openModal("newSessionModal")'>+ 新規</button> <button class="btn btn-sm" onclick=loadSessions()>更新</button> </div> <div id=sessionList><div style=color:var(--text2);font-size:12px>読み込み中...</div></div> </div> <div class=panel id=panelSetup> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>セットアップ</h2> <div class=card> <div class=card-title>プレイヤー（名前・初期メダル）</div> <div id=playerListSetup></div> </div> <div class=card> <div class=card-title>確認</div> <div class=metrics id=setupMetrics></div> </div> </div> <div class=panel id=panelPlace> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>場所決め投票</h2> <div class=card style="padding:10px 14px"> <div style=display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px> <div class=row style=gap:10px> <span style=font-size:13px;font-weight:700>ラウンド <span id=placeRound style=color:var(--red)>1</span> / 3</span> <span id=placeTimerDisp style=font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700>10:00</span> <button class="btn btn-sm btn-green" id=placeTimerBtn onclick=togglePlaceTimer()>▶</button> <button class="btn btn-sm" onclick=resetPlaceTimer()>↺</button> </div> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=calcPlaceVotes()>集計</button> <button class="btn btn-sm btn-gold" onclick=randomAssign()>ランダム割当</button> <button class="btn btn-sm" onclick=prevPlaceRound()>◀ 前ラウンド</button> <button class="btn btn-sm" onclick=nextPlaceRound()>次ラウンド ▶</button> </div> </div> <div style=font-size:11px;color:var(--text2)> ルール：複数投票可。他プレイヤーとバッティングした位置への票は無効、単独票のうちAに近い位置が確定。確定済みプレイヤーも妨害投票可。最終ラウンドの未確定者は空席も含めてランダム割当。 </div> </div> <div class=card> <div class=card-title>希望位置を入力</div> <div id=placeVoteArea></div> </div> <div class=card> <div class=card-title>確定状況</div> <div id=placeResultArea></div> </div> <div class=card> <div class=card-title>集計ログ</div> <div class=logbox id=placeLogBox></div> </div> </div> <div class=panel id=panelVote> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>投票集計</h2> <div class=period-bar id=periodBar></div> <div class=card> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <span style=font-size:13px;font-weight:700>ターン <span id=curP style=color:var(--red)>1</span> / <span id=totalPDisp>5</span></span> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=adjPeriod(-1)>◀</button> <button class="btn btn-green btn-sm" onclick=calcVotes()>集計・保存</button> <button class="btn btn-sm" onclick=adjPeriod(1)>▶</button> </div> </div> <div id=voteArea></div> </div> <div id=voteResultArea></div> </div> <div class=panel id=panelAmida> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <h2 style=font-size:15px;font-weight:700>アミダ管理</h2> <div class=row style=gap:6px> <span id=amidaBarCount class="badge badge-gold" style=font-size:11px;padding:3px 10px>横線: -</span> <button class="btn btn-sm" onclick=saveBarState()>状態保存</button> </div> </div> <div class=card style="padding:10px 14px"> <div class=card-title style=margin-bottom:6px>ターン推移</div> <div class=turn-pager id=turnPager></div> <div id=turnChangeLog style=font-size:11px;color:var(--text2)></div> </div> <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap"> <div class=card style="padding:6px;flex:1 1 420px;min-width:320px"> <div id=amidaStageWrap style=display:flex;justify-content:center;align-items:center> <svg id=amidaSvg viewBox="-390 -390 780 780" xmlns=http://www.w3.org/2000/svg style=width:100%;max-height:560px></svg> </div> </div> <div class=card style="flex:0 1 300px;min-width:240px;max-height:600px;overflow-y:auto"> <div class=card-title>表示中ターンの投票結果ログ</div> <div id=amidaTurnLogBox style=font-size:11px><div style=color:var(--text2)>ログなし</div></div> </div> </div> <div class=card> <div class=card-title>横線一覧（クリックで消去/復活）</div> <div id=barGrid style=display:flex;flex-wrap:wrap;gap:5px></div> </div> </div> <div class=panel id=panelResult> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>最終集計</h2> <div class=card id=chipInputCard> <div class=card-title>最終生存者1〜3位のチップ保有数を入力</div> <div id=chipInputArea></div> <div style=margin-top:10px> <button class="btn btn-gold btn-sm" onclick=confirmChips()>確定して計算</button> <span id=chipConfirmed style=font-size:11px;color:var(--green);margin-left:8px;display:none>✓ 確定済み</span> </div> </div> <div id=resultContent></div> </div> <div class=panel id=panelLogs> <div style=display:flex;align-items:center;gap:8px;margin-bottom:12px> <h2 style=font-size:15px;font-weight:700>ログ</h2> <button class="btn btn-sm" onclick=exportCSV()>CSVエクスポート</button> </div> <div class=card> <div class=card-title>操作ログ</div> <div class=logbox id=opLogBox style=max-height:260px></div> </div> <div class=card> <div class=card-title>Supabase 保存済みログ</div> <div id=sbPeriodLogs style=font-size:12px;color:var(--text2)>読み込み中...</div> </div> </div> </div> </div> <div class=modal-bg id=sbModal style=display:none onclick='event.target===this&&closeModal("sbModal")'> <div class=modal> <div class=modal-title>Supabase 接続設定</div> <div class=modal-row><label>Project URL</label><input id=sbUrl placeholder=https://xxxx.supabase.co></div> <div class=modal-row><label>Anon Key</label><input type=password id=sbKey placeholder=eyJ... autocomplete=off></div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("sbModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=testSb(!1)>接続テスト & 保存</button> </div> </div> </div> <div class=modal-bg id=userMgmtModal style=display:none onclick='event.target===this&&closeModal("userMgmtModal")'> <div class=modal style=max-width:680px;width:90vw> <div class=modal-title>👑 ユーザー管理（管理者専用）</div> <div id=userMgmtList style=max-height:60vh;overflow-y:auto;font-size:12px>読み込み中…</div> <div class=modal-actions> <button class="btn btn-sm" onclick=loadUserApprovals()>更新</button> <button class="btn btn-sm" onclick='closeModal("userMgmtModal")'>閉じる</button> </div> </div> </div> <div class=modal-bg id=newSessionModal style=display:none onclick='event.target===this&&closeModal("newSessionModal")'> <div class=modal> <div class=modal-title>新規セッション作成</div> <div class=modal-row><label>セッション名</label><input id=nsLabel placeholder="2026-05-03 第1回" style=width:100% oninput='document.getElementById("nsErrMsg").textContent=""'></div> <div id=nsErrMsg style=font-size:11px;color:var(--red);min-height:1.4em;margin-top:-6px;margin-bottom:6px></div> <div class=modal-row><label>参加人数（3〜15人）</label><input type=number id=nsCount value=6 min=3 max=15 oninput="this.value=Math.min(15,Math.max(3,parseInt(this.value)||3))"></div> <div class=modal-row><label>横線/区間（本）</label><input type=number id=nsBarsPerSector value=6 min=1 max=20></div> <div class=modal-row><label>ターン数</label><input type=number id=nsTurnCount value=5 min=1 max=10></div> <div class=modal-row><label>1ターン（分）</label><input type=number id=nsTurnMinutes value=10 min=1 max=60></div> <div class=modal-row><label>マイナスカード/人（枚）</label><input type=number id=nsMinusCards value=3 min=0 max=20></div> <div class=modal-row><label>プラスカード/人（枚）</label><input type=number id=nsPlusCards value=0 min=0 max=10></div> <div style="margin-top:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px"> <div style=font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold);margin-bottom:6px>拡張ルール設定（裏ルール — プレイヤーには非公開）</div> <div style=font-size:11px;color:var(--text2);margin-bottom:6px>賞金（最終生存3名・1〜3位／円）</div> <div id=nsPrizeBFields style=margin-bottom:8px> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>1位（円）</label><input type=number id=nsPrizeB1 value=60000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>2位（円）</label><input type=number id=nsPrizeB2 value=30000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:0><label style=font-size:10px>3位（円）</label><input type=number id=nsPrizeB3 value=10000000 min=1 step=1000></div> <div style=font-size:10px;color:var(--text2);margin-top:4px>※ タイブレーク: ルート数同点時はAに近い始点を優先</div> </div> <div style=display:flex;flex-direction:column;gap:4px;margin-top:6px> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsHiddenLines> 裏ルール: 不可視線（A0,B0,...＝最外周）を導入 </label> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsPermaLock> ルール3: 同一線にマイナス2連投で永久無効化 </label> </div> <div style=font-size:10px;color:var(--text2);margin-top:6px>※ ルール4〈流れ〉は廃止されました</div> </div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("newSessionModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=createSession()>作成</button> </div> </div> </div> <div id=disconnectModal> <div class=dc-card> <div class=dc-title>Supabase 接続が切断されました</div> <div class=dc-spin></div> <div class=dc-msg>再接続を試行しています...<br>このまま少々お待ちください。</div> <div class=dc-attempts id=disconnectAttempts>試行回数: 0</div> </div> </div> <div id=confirmBg> <div id=confirmBox> <div id=confirmMsg></div> <div id=confirmActions> <button class="btn btn-sm" id=confirmNo>キャンセル</button> <button class="btn btn-red btn-sm" id=confirmYes>実行</button> </div> </div> </div> <script>
 const ALPHA = "ABCDEFGHIJKLMNOP",
   _LS = {
     get: (e) => {
@@ -544,6 +544,24 @@ async function createSession() {
       loadSessions());
   }
 }
+// DBに保存されたターン1件分の集計結果を画面の状態に戻す
+function restorePeriodLog(row) {
+  if (Array.isArray(row.bars_after)) barsHistory[row.period] = padBars(row.bars_after);
+  const results = row.results;
+  if (results) {
+    periodLogs[row.period] = {
+      flow: results.flow || !1,
+      barChanges: results.barChanges || [],
+      log: results.log || [],
+      perPlayerResults: results.perPlayerResults || {},
+      preState: results.preState || null,
+    };
+    // 「次ターンのみ投票権喪失」なので、最後に集計したターンの喪失者だけを反映する
+    if (Array.isArray(results.lostRight)) lostRight = Object.fromEntries(results.lostRight.map((pi) => [pi, !0]));
+  }
+  if (!voteInputState[row.period] && Array.isArray(row.votes))
+    voteInputState[row.period] = votesToInputState(row.votes);
+}
 async function selectSession(e) {
   const t = sessions.find((t) => t.id === e);
   if (!t) return;
@@ -584,7 +602,7 @@ async function selectSession(e) {
     (_amidaViewTurn = null),
     (voteInputState = n.voteInputState || {}),
     (lostRight = {}),
-    sbOK && !t.id.startsWith("local_"))
+    isRemoteSession())
   )
     try {
       (
@@ -593,45 +611,7 @@ async function selectSession(e) {
             t.id +
             "&select=period,bars_after,results,votes&order=period.asc",
         )
-      ).forEach((e) => {
-        if (
-          (Array.isArray(e.bars_after) && (barsHistory[e.period] = padBars(e.bars_after)),
-          e.results &&
-            ((periodLogs[e.period] = {
-              flow: e.results.flow || !1,
-              barChanges: e.results.barChanges || [],
-              log: e.results.log || [],
-              perPlayerResults: e.results.perPlayerResults || {},
-              preState: e.results.preState || null,
-            }),
-            Array.isArray(e.results.lostRight) &&
-              // 「次ターンのみ投票権喪失」なので、最後に集計したターンの喪失者だけを反映する
-              ((lostRight = {}),
-              e.results.lostRight.forEach((e) => {
-                lostRight[e] = !0;
-              }))),
-          !voteInputState[e.period] && Array.isArray(e.votes))
-        ) {
-          const t = players.length,
-            n = (e) => {
-              if (null == e || void 0 === e) return { alpha: "", num: "" };
-              const n = Number(e) - 1;
-              return n < 0
-                ? { alpha: "", num: "" }
-                : {
-                    alpha: ALPHA[n % t],
-                    // 段番号は _labelForBar と同じ規則（外側=小）で導出する
-                    num: _labelForBar(n, t).slice(1),
-                  };
-            },
-            r = {};
-          (e.votes.forEach((e) => {
-            const t = e.player_idx;
-            ((r["vm_" + t] = n(e.minus1)), (r["vm2_" + t] = n(e.minus2)), (r["vp_" + t] = n(e.plus)));
-          }),
-            (voteInputState[e.period] = r));
-        }
-      });
+      ).forEach(restorePeriodLog);
     } catch (e) {
       addLog("warn", "ターン履歴復元失敗: " + e.message);
     }
@@ -646,46 +626,57 @@ async function selectSession(e) {
     renderTurnPager(),
     loadSessions());
 }
+// DBに保存できるセッションを開いているか（未接続・ローカルセッションは対象外）
+function isRemoteSession() {
+  return !!(sbOK && curSession && !curSession.id.startsWith("local_"));
+}
+// 集計・解除のたびに変わる値。セッションの meta に保存する
+function voteMeta() {
+  return {
+    voteInputState: voteInputState,
+    barsHidden: [...barsHidden],
+    barsLocked: [...barsLocked],
+    voterEdgeMinusCount: { ...voterEdgeMinusCount },
+  };
+}
+// meta に変更を重ねて、fields（players・bars など）と一緒に保存する
+async function patchSession(fields, metaChanges) {
+  curSession.meta = { ...(curSession.meta || {}), ...metaChanges };
+  await sbFetch("amida_sessions?id=eq." + curSession.id, {
+    method: "PATCH",
+    body: JSON.stringify({ ...fields, meta: curSession.meta }),
+  });
+}
 async function saveSession() {
-  if (curSession)
-    if (sbOK && !curSession.id.startsWith("local_")) {
-      setSbStatus("busy");
-      try {
-        const e = curSession.meta || {},
-          t = Object.assign({}, e, {
-            barsPerSector: barsPerSector,
-            totalTurns: totalTurns,
-            turnMinutes: turnMinutes,
-            minusCardCount: minusCardCount,
-            plusCardCount: plusCardCount,
-            chips: [...chips],
-            chipHold: chipHold.map((e) => [...e]),
-            chipsConfirmed: chipsConfirmed,
-            voteInputState: voteInputState,
-            rulesConfig: { ...rulesConfig },
-            barsHidden: [...barsHidden],
-            barsLocked: [...barsLocked],
-            voterEdgeMinusCount: { ...voterEdgeMinusCount },
-          });
-        ((curSession.meta = t),
-          await sbFetch("amida_sessions?id=eq." + curSession.id, {
-            method: "PATCH",
-            body: JSON.stringify({
-              players: players.map((e, t) => ({ ...e, medals: medals[t] })),
-              bars: [...bars],
-              meta: t,
-            }),
-          }),
-          setSbStatus("ok"),
-          addLog("ok", "セッション保存"));
-      } catch (e) {
-        (setSbStatus("err"), addLog("err", "保存失敗: " + e.message));
-      }
-    } else addLog("warn", "ローカルモード — メモリのみ");
+  if (!curSession) return;
+  if (!isRemoteSession()) return void addLog("warn", "ローカルモード — メモリのみ");
+  setSbStatus("busy");
+  try {
+    await patchSession(
+      { players: players.map((e, t) => ({ ...e, medals: medals[t] })), bars: [...bars] },
+      {
+        barsPerSector: barsPerSector,
+        totalTurns: totalTurns,
+        turnMinutes: turnMinutes,
+        minusCardCount: minusCardCount,
+        plusCardCount: plusCardCount,
+        chips: [...chips],
+        chipHold: chipHold.map((e) => [...e]),
+        chipsConfirmed: chipsConfirmed,
+        rulesConfig: { ...rulesConfig },
+        ...voteMeta(),
+      },
+    );
+    setSbStatus("ok");
+    addLog("ok", "セッション保存");
+  } catch (e) {
+    setSbStatus("err");
+    addLog("err", "保存失敗: " + e.message);
+  }
 }
 async function saveBarState() {
   if (curSession)
-    if (sbOK && !curSession.id.startsWith("local_")) {
+    if (isRemoteSession()) {
       setSbStatus("busy");
       try {
         (await sbFetch("amida_sessions?id=eq." + curSession.id, {
@@ -843,44 +834,36 @@ function renderVote() {
 async function unlockVote() {
   if (!periodLogs[period]) return;
   if (!confirm(`T${period} の集計を解除しますか？\n横線への変更も元に戻ります。`)) return;
-  const e = barsHistory[period - 1] || barsHistory[0] || Array(bars.length).fill(!0),
+  const prevBars = barsHistory[period - 1] || barsHistory[0] || Array(bars.length).fill(!0),
     pre = periodLogs[period].preState;
   // この集計で加わった永久ロック・可視化・累積カウント・投票権喪失も巻き戻す
-  pre
-    ? ((barsLocked = [...(pre.barsLocked || [])]),
-      (barsHidden = [...(pre.barsHidden || [])]),
-      (voterEdgeMinusCount = { ...(pre.voterEdgeMinusCount || {}) }),
-      (lostRight = { ...(pre.lostRight || {}) }))
-    : // 旧データ（preStateなし）でも、このターンの集計が生んだ投票権喪失は解除する
-      Object.keys(lostRight).forEach((k) => delete lostRight[k]);
-  if (
-    ((bars = [...e]),
-    (barsHistory[period] = [...bars]),
-    delete periodLogs[period],
-    addLog("warn", `T${period} 集計解除 — 再編集可能（投票権喪失もリセット）`),
-    sbOK && curSession && !curSession.id.startsWith("local_"))
-  )
+  if (pre) {
+    barsLocked = [...(pre.barsLocked || [])];
+    barsHidden = [...(pre.barsHidden || [])];
+    voterEdgeMinusCount = { ...(pre.voterEdgeMinusCount || {}) };
+    lostRight = { ...(pre.lostRight || {}) };
+  } else {
+    // 旧データ（preStateなし）でも、このターンの集計が生んだ投票権喪失は解除する
+    lostRight = {};
+  }
+  bars = [...prevBars];
+  barsHistory[period] = [...bars];
+  delete periodLogs[period];
+  addLog("warn", `T${period} 集計解除 — 再編集可能（投票権喪失もリセット）`);
+  if (isRemoteSession())
     try {
       await sbFetch(`amida_period_logs?session_id=eq.${curSession.id}&period=eq.${period}`, {
         method: "DELETE",
       });
-      const e = curSession.meta || {},
-        t = Object.assign({}, e, {
-          voteInputState: voteInputState,
-          barsHidden: [...barsHidden],
-          barsLocked: [...barsLocked],
-          voterEdgeMinusCount: { ...voterEdgeMinusCount },
-        });
-      ((curSession.meta = t),
-        await sbFetch("amida_sessions?id=eq." + curSession.id, {
-          method: "PATCH",
-          body: JSON.stringify({ bars: [...bars], meta: t }),
-        }),
-        addLog("ok", `T${period} DBから削除完了`));
+      await patchSession({ bars: [...bars] }, voteMeta());
+      addLog("ok", `T${period} DBから削除完了`);
     } catch (e) {
       addLog("err", "解除保存失敗: " + e.message);
     }
-  (renderVote(), renderAmida(), renderTurnPager(), renderResult());
+  renderVote();
+  renderAmida();
+  renderTurnPager();
+  renderResult();
 }
 function barLabelToIdx(e, t, n) {
   // 表示番号（外側=小）から物理行（内側=行0）へ変換
@@ -891,30 +874,52 @@ function barLabelToIdx(e, t, n) {
     s = o - 1 - i;
   return r < 0 || isNaN(a) || i < 0 || s < 0 || s >= o ? null : r + s * n;
 }
-function getVI(e) {
-  const t = document.getElementById(e + "_alpha"),
-    n = document.getElementById(e + "_num");
-  if (!t || !n) return null;
-  const r = t.value,
-    a = n.value;
-  if (!r || !a) return null;
-  const s = barLabelToIdx(r, a, players.length);
-  return null === s || s < 0 || s >= bars.length ? null : String(s + 1);
+// 投票欄の入力を横線番号（1始まり）で返す。未入力や範囲外は null
+function readVote(fieldId) {
+  const alphaEl = document.getElementById(fieldId + "_alpha"),
+    numEl = document.getElementById(fieldId + "_num");
+  if (!alphaEl || !numEl || !alphaEl.value || !numEl.value) return null;
+  const idx = barLabelToIdx(alphaEl.value, numEl.value, players.length);
+  return null === idx || idx < 0 || idx >= bars.length ? null : idx + 1;
 }
 let voteInputState = {},
   _manualBarLogs = {},
   _amidaViewTurn = null;
+// 投票欄。id は入力欄のID、key は集計結果での名前
+const VOTE_FIELDS = [
+  { id: "vm", key: "minus1", label: "マイナス①" },
+  { id: "vm2", key: "minus2", label: "マイナス②" },
+  { id: "vp", key: "plus", label: "プラス" },
+];
 function saveVoteInputState() {
-  const e = {};
-  (players.forEach((t, n) => {
-    ["vm", "vm2", "vp"].forEach((t) => {
-      const r = `${t}_${n}`,
-        a = document.getElementById(r + "_alpha"),
-        s = document.getElementById(r + "_num");
-      a && s && (e[r] = { alpha: a.value, num: s.value });
+  const state = {};
+  players.forEach((_, pi) => {
+    VOTE_FIELDS.forEach(({ id }) => {
+      const fieldId = `${id}_${pi}`,
+        alphaEl = document.getElementById(fieldId + "_alpha"),
+        numEl = document.getElementById(fieldId + "_num");
+      if (alphaEl && numEl) state[fieldId] = { alpha: alphaEl.value, num: numEl.value };
     });
-  }),
-    (voteInputState[period] = e));
+  });
+  voteInputState[period] = state;
+}
+// 保存済みの票（横線番号）から、投票欄の入力状態を作り直す
+function votesToInputState(votes) {
+  const seats = players.length,
+    toInput = (barNo) => {
+      const idx = Number(barNo) - 1;
+      return null == barNo || idx < 0
+        ? { alpha: "", num: "" }
+        : // 段番号は _labelForBar と同じ規則（外側=小）で導出する
+          { alpha: ALPHA[idx % seats], num: _labelForBar(idx, seats).slice(1) };
+    },
+    state = {};
+  votes.forEach((vote) => {
+    VOTE_FIELDS.forEach(({ id, key }) => {
+      state[`${id}_${vote.player_idx}`] = toInput(vote[key]);
+    });
+  });
+  return state;
 }
 function restoreVoteInputState() {
   const e = voteInputState[period];
@@ -937,6 +942,8 @@ async function calcVotes() {
   // 二重集計ガード: 再集計で period_logs 重複・永久ロック誤発動が起きないようにする
   if (periodLogs[period])
     return void alert(`T${period} は集計済みです。やり直す場合は「集計解除」してから再集計してください。`);
+  const errors = findIncompleteVotes();
+  if (errors.length) return void alert("入力エラー:\n" + errors.join("\n"));
   // 集計解除時に巻き戻すための集計前スナップショット
   const preState = {
     barsLocked: [...barsLocked],
@@ -944,242 +951,192 @@ async function calcVotes() {
     voterEdgeMinusCount: { ...voterEdgeMinusCount },
     lostRight: { ...lostRight },
   };
-  const e = [];
-  if (
-    (players.forEach((t, n) => {
-      lostRight[n] ||
-        ["vm", "vm2", "vp"].forEach((r) => {
-          const a = `${r}_${n}`,
-            s = document.getElementById(a + "_alpha"),
-            o = document.getElementById(a + "_num");
-          if (!s || !o) return;
-          if (!!s.value !== !!o.value) {
-            const n = "vm" === r ? "マイナス①" : "vm2" === r ? "マイナス②" : "プラス";
-            e.push(`${t.name}の${n}: アルファベットと数字の両方を入力してください`);
-          }
-        });
-    }),
-    e.length > 0)
-  )
-    return void alert("入力エラー:\n" + e.join("\n"));
-  let t = [],
-    n = !1,
-    r = [];
-  const a = {},
-    s = {},
-    o = [],
-    i = [],
-    l = {},
-    d = {},
-    c = new Set();
-  players.forEach((e, p) => {
-    if (isPhantom(e))
-      return void i.push({ player_idx: p, minus1: null, minus2: null, plus: null, phantom: !0 });
-    if (lostRight[p]) return void i.push({ player_idx: p, minus1: null, minus2: null, plus: null });
-    let u = getVI("vm_" + p),
-      m = getVI("vm2_" + p),
-      g = getVI("vp_" + p);
-    if (
-      ((l[p] = { m1: u, m2: m, pl: g }),
-      i.push({ player_idx: p, minus1: u ? +u : null, minus2: m ? +m : null, plus: g ? +g : null }),
-      u || m || g || o.push(p),
-      rulesConfig.permaLock && u && m && u === m)
-    ) {
-      const e = +u - 1;
-      (isLocked(e) ||
-        (barsLocked.push(e),
-        (bars[e] = !1),
-        r.push({ num: +u, action: "永久ロック" }),
-        t.push(`🔒 P${p + 1} ${barLabel(e, players.length)} 同一線2連投で永久ロック`)),
-        (d[p] = d[p] || []).push(e),
-        (u = null),
-        (m = null),
-        (l[p].m1 = null),
-        (l[p].m2 = null));
-    }
-    if (
-      (rulesConfig.permaLock &&
-        [
-          ["m1", u],
-          ["m2", m],
-        ].forEach(([e, n]) => {
-          if (!n) return;
-          const a = +n - 1,
-            s = `${p}_${a}`,
-            o = (voterEdgeMinusCount[s] || 0) + 1;
-          ((voterEdgeMinusCount[s] = o),
-            o >= 2 &&
-              !isLocked(a) &&
-              (barsLocked.push(a),
-              (bars[a] = !1),
-              r.push({ num: +n, action: "永久ロック(累積)" }),
-              t.push(`🔒 P${p + 1} ${barLabel(a, players.length)} 同一線2連投(累積)で永久ロック`),
-              (d[p] = d[p] || []).push(a),
-              "m1" === e && ((u = null), (l[p].m1 = null)),
-              "m2" === e && ((m = null), (l[p].m2 = null))));
-        }),
-      u)
-    ) {
-      const e = +u;
-      (a[e] = a[e] || []).push(p);
-    }
-    if (m && m !== u) {
-      const e = +m;
-      (a[e] = a[e] || []).push(p);
-    }
-    if (g) {
-      const e = +g;
-      (s[e] = s[e] || []).push(p);
-    }
+  const tally = collectVotes();
+  resolveBars(tally);
+  // 投票権喪失は「次ターンのみ」— 前ターンの喪失者を引き継ぐと永久喪失になるため毎回作り直す
+  lostRight = {};
+  tally.abstainers.forEach((pi) => {
+    lostRight[pi] = !0;
+    tally.log.push(`${players[pi].name}→次T投票権喪失`);
   });
-  const p = {};
-  Object.entries(d).forEach(([e, t]) => {
-    t.forEach((e) => {
-      p[e + 1] = "永久ロック";
+  const result = {
+    flow: !1,
+    barChanges: tally.barChanges,
+    log: tally.log,
+    perPlayerResults: buildPlayerResults(tally),
+    preState: preState,
+  };
+  saveVoteInputState();
+  barsHistory[period] = [...bars];
+  periodLogs[period] = result;
+  addLog("ok", `T${period}集計 — ${tally.log.length}件`);
+  if (isRemoteSession()) await savePeriodLog(tally.votes, result);
+  document.getElementById("voteResultArea").innerHTML = "";
+  renderVote();
+  renderAmida();
+  renderTurnPager();
+  renderResult();
+}
+// アルファベットと数字の片方しか入力されていない投票欄を探す
+function findIncompleteVotes() {
+  const errors = [];
+  players.forEach((player, pi) => {
+    if (lostRight[pi]) return;
+    VOTE_FIELDS.forEach(({ id, label }) => {
+      const alphaEl = document.getElementById(`${id}_${pi}_alpha`),
+        numEl = document.getElementById(`${id}_${pi}_num`);
+      if (alphaEl && numEl && !!alphaEl.value !== !!numEl.value)
+        errors.push(`${player.name}の${label}: アルファベットと数字の両方を入力してください`);
     });
   });
-  new Set([...Object.keys(a), ...Object.keys(s)].map(Number)).forEach((e) => {
-    const n = e - 1;
-    if (isLocked(n)) return void (p[e] = "永久ロックで無効");
-    let o = (a[e] || []).length,
-      i = (s[e] || []).length;
-    const l = Math.min(o, i);
-    ((o -= l), (i -= l), (o -= 2 * Math.floor(o / 2)), (i -= 2 * Math.floor(i / 2)));
-    const d = bars[n],
-      c = barLabel(n, players.length);
-    1 === o
-      ? d
-        ? ((bars[n] = !1), r.push({ num: e, action: "消去" }), t.push(`${c}消去`), (p[e] = "消去"))
-        : (t.push(`${c}消去済→無効`), (p[e] = "消去済→無効"))
-      : 1 === i
-        ? isHidden(n)
-          ? ((barsHidden = barsHidden.filter((e) => e !== n)),
-            (bars[n] = !0),
-            r.push({ num: e, action: "可視化＋復活" }),
-            t.push(`${c} 不可視線が可視化＋復活`),
-            (p[e] = "可視化＋復活"))
-          : d
-            ? (t.push(`${c}存在済→無効`), (p[e] = "存在済→無効"))
-            : ((bars[n] = !0), r.push({ num: e, action: "復活" }), t.push(`${c}復活`), (p[e] = "復活"))
-        : 0 === o && 0 === i && (a[e] || s[e]) && (t.push(`${c}相殺`), (p[e] = "相殺"));
-  });
-  // 投票権喪失は「次ターンのみ」— 前ターンの喪失者を引き継ぐと永久喪失になるため毎回作り直す
-  const u = {};
-  o.forEach((e) => {
-    lostRight[e] || ((u[e] = !0), t.push(`${players[e].name}→次T投票権喪失`));
-  });
-  const m = players.length,
-    g = {},
-    b = {};
-  if (
-    (i.forEach((e) => {
-      b[e.player_idx] = { m1: e.minus1, m2: e.minus2, pl: e.plus };
-    }),
-    Object.entries(b).forEach(([e, t]) => {
-      const n = +e,
-        r = [],
-        a = (d[n] || []).length > 0;
-      if (t.m1) {
-        const e = barLabel(t.m1 - 1, m);
-        a && (t.m1 === t.m2 || (d[n] || []).includes(t.m1 - 1))
-          ? r.push({ label: "マイナス①", barLabel: e, status: "永久ロックに消費 🔒", tone: "flow" })
-          : r.push({
-                label: "マイナス①",
-                barLabel: e,
-                status: p[t.m1] || "無効",
-                tone:
-                  "消去" === p[t.m1]
-                    ? "ok"
-                    : "相殺" === p[t.m1]
-                      ? "warn"
-                      : "永久ロック" === p[t.m1]
-                        ? "flow"
-                        : "bad",
-              });
+  return errors;
+}
+// 全員の票を読み取って横線ごとにまとめる。同一線2連投の永久ロックはここで成立させる
+function collectVotes() {
+  const tally = {
+    votes: [], // DBに残す各自の票
+    minusVotes: {}, // 横線番号 → マイナスの票数
+    plusVotes: {}, // 横線番号 → プラスの票数
+    abstainers: [], // 1枚も投票しなかったプレイヤー
+    lockedBy: {}, // プレイヤー → 永久ロックに使った横線番号
+    statuses: {}, // 横線番号 → 判定結果
+    barChanges: [],
+    log: [],
+  };
+  const count = (votes, barNo) => {
+    votes[barNo] = (votes[barNo] || 0) + 1;
+  };
+  players.forEach((player, pi) => {
+    if (isPhantom(player))
+      return void tally.votes.push({ player_idx: pi, minus1: null, minus2: null, plus: null, phantom: !0 });
+    if (lostRight[pi])
+      return void tally.votes.push({ player_idx: pi, minus1: null, minus2: null, plus: null });
+    const plus = readVote("vp_" + pi);
+    let minus1 = readVote("vm_" + pi),
+      minus2 = readVote("vm2_" + pi);
+    tally.votes.push({ player_idx: pi, minus1: minus1, minus2: minus2, plus: plus });
+    if (!minus1 && !minus2 && !plus) tally.abstainers.push(pi);
+    if (rulesConfig.permaLock) {
+      if (minus1 && minus1 === minus2) {
+        // 同じターンに2枚とも同じ横線へ。既にロック済みの横線でも2枚は消費される
+        if (!isLocked(minus1 - 1)) lockBar(tally, pi, minus1, "");
+        (tally.lockedBy[pi] = tally.lockedBy[pi] || []).push(minus1);
+        minus1 = minus2 = null;
       }
-      if (t.m2) {
-        const e = barLabel(t.m2 - 1, m);
-        a && (t.m1 === t.m2 || (d[n] || []).includes(t.m2 - 1))
-          ? r.push({ label: "マイナス②", barLabel: e, status: "永久ロックに消費 🔒", tone: "flow" })
-          : r.push({
-                label: "マイナス②",
-                barLabel: e,
-                status: p[t.m2] || "無効",
-                tone: "消去" === p[t.m2] ? "ok" : "相殺" === p[t.m2] ? "warn" : "bad",
-              });
-      }
-      if (t.pl) {
-        const e = barLabel(t.pl - 1, m);
-        r.push({
-          label: "プラス",
-          barLabel: e,
-          status: p[t.pl] || "無効",
-          tone: "復活" === p[t.pl] || "可視化＋復活" === p[t.pl] ? "ok" : "相殺" === p[t.pl] ? "warn" : "bad",
-        });
-      }
-      (t.m1 ||
-        t.m2 ||
-        t.pl ||
-        r.push({ label: "未投票", barLabel: "", status: "次ターン投票権喪失", tone: "bad" }),
-        (g[n] = r));
-    }),
-    (lostRight = u),
-    saveVoteInputState(),
-    (barsHistory[period] = [...bars]),
-    (periodLogs[period] = { flow: n, barChanges: r, log: [...t], perPlayerResults: g, preState: preState }),
-    addLog("ok", `T${period}集計 — ${t.length}件`),
-    sbOK && curSession && !curSession.id.startsWith("local_"))
-  ) {
-    setSbStatus("busy");
-    try {
-      await sbFetch("amida_period_logs", {
-        method: "POST",
-        body: JSON.stringify({
-          session_id: curSession.id,
-          period: period,
-          votes: i,
-          results: {
-            flow: n,
-            barChanges: r,
-            lostRight: Object.keys(u).map(Number),
-            log: t,
-            perPlayerResults: g,
-            preState: preState,
-          },
-          bars_after: [...bars],
-        }),
-      });
-      const e = curSession.meta || {},
-        a = Object.assign({}, e, {
-          voteInputState: voteInputState,
-          barsHidden: [...barsHidden],
-          barsLocked: [...barsLocked],
-          voterEdgeMinusCount: { ...voterEdgeMinusCount },
-        });
-      ((curSession.meta = a),
-        await sbFetch("amida_sessions?id=eq." + curSession.id, {
-          method: "PATCH",
-          body: JSON.stringify({ bars: [...bars], meta: a }),
-        }),
-        setSbStatus("ok"),
-        (_unsavedChanges = !1),
-        addLog("ok", "Supabase保存完了"));
-    } catch (e) {
-      (setSbStatus("err"),
-        addLog("err", "保存失敗: " + e.message),
-        // 保存失敗はログだけだと見落とすため明示的に警告する（ローカルには集計結果が残っている）
-        alert(
-          `⚠ T${period} の集計結果を Supabase に保存できませんでした。\nこのままリロードすると集計が失われます。接続を確認して再度お試しください。\n\n詳細: ` +
-            e.message,
-        ),
-        (_unsavedChanges = !0));
+      if (minus1 && countsTowardLock(tally, pi, minus1)) minus1 = null;
+      if (minus2 && countsTowardLock(tally, pi, minus2)) minus2 = null;
     }
+    if (minus1) count(tally.minusVotes, minus1);
+    if (minus2 && minus2 !== minus1) count(tally.minusVotes, minus2);
+    if (plus) count(tally.plusVotes, plus);
+  });
+  return tally;
+}
+function lockBar(tally, pi, barNo, note) {
+  const idx = barNo - 1;
+  barsLocked.push(idx);
+  bars[idx] = !1;
+  tally.barChanges.push({ num: barNo, action: "永久ロック" + note });
+  tally.log.push(`🔒 P${pi + 1} ${barLabel(idx, players.length)} 同一線2連投${note}で永久ロック`);
+}
+// ターンをまたいだ同一線へのマイナスを数え、2回目なら永久ロックする。票を消費したら true
+function countsTowardLock(tally, pi, barNo) {
+  const key = `${pi}_${barNo - 1}`;
+  voterEdgeMinusCount[key] = (voterEdgeMinusCount[key] || 0) + 1;
+  if (voterEdgeMinusCount[key] < 2 || isLocked(barNo - 1)) return !1;
+  lockBar(tally, pi, barNo, "(累積)");
+  (tally.lockedBy[pi] = tally.lockedBy[pi] || []).push(barNo);
+  return !0;
+}
+// 票の入った横線を1本ずつ判定して盤面に反映し、結果を tally.statuses に残す
+function resolveBars(tally) {
+  const { minusVotes, plusVotes, statuses } = tally;
+  new Set([...Object.keys(minusVotes), ...Object.keys(plusVotes)].map(Number)).forEach((barNo) => {
+    const idx = barNo - 1;
+    if (isLocked(idx)) return void (statuses[barNo] = "永久ロックで無効");
+    const label = barLabel(idx, players.length),
+      { status, changed } = resolveBar(idx, minusVotes[barNo] || 0, plusVotes[barNo] || 0);
+    statuses[barNo] = status;
+    if (changed) tally.barChanges.push({ num: barNo, action: status });
+    tally.log.push(label + ("可視化＋復活" === status ? " 不可視線が" : "") + status);
+  });
+}
+// 1本の横線の判定。プラスとマイナスは1枚ずつ相殺し、残りも2枚1組で相殺する
+function resolveBar(idx, minusCount, plusCount) {
+  const paired = Math.min(minusCount, plusCount);
+  if ((minusCount - paired) % 2) {
+    if (!bars[idx]) return { status: "消去済→無効" };
+    bars[idx] = !1;
+    return { status: "消去", changed: !0 };
   }
-  ((document.getElementById("voteResultArea").innerHTML = ""),
-    renderVote(),
-    renderAmida(),
-    renderTurnPager(),
-    renderResult());
+  if ((plusCount - paired) % 2) {
+    if (isHidden(idx)) {
+      barsHidden = barsHidden.filter((e) => e !== idx);
+      bars[idx] = !0;
+      return { status: "可視化＋復活", changed: !0 };
+    }
+    if (bars[idx]) return { status: "存在済→無効" };
+    bars[idx] = !0;
+    return { status: "復活", changed: !0 };
+  }
+  return { status: "相殺" };
+}
+// 判定結果 → 投票カードでの色分け（ここにないものは bad）
+const STATUS_TONES = {
+  minus1: { 消去: "ok", 相殺: "warn" },
+  minus2: { 消去: "ok", 相殺: "warn" },
+  plus: { 復活: "ok", "可視化＋復活": "ok", 相殺: "warn" },
+};
+// 各プレイヤーの投票カードに表示する、1枚ごとの結果
+function buildPlayerResults(tally) {
+  const results = {};
+  tally.votes.forEach((vote) => {
+    const locked = tally.lockedBy[vote.player_idx] || [],
+      rows = [];
+    VOTE_FIELDS.forEach(({ key, label }) => {
+      const barNo = vote[key];
+      if (!barNo) return;
+      const row = { label: label, barLabel: barLabel(barNo - 1, players.length) };
+      if ("plus" !== key && locked.includes(barNo))
+        rows.push({ ...row, status: "永久ロックに消費 🔒", tone: "flow" });
+      else {
+        const status = tally.statuses[barNo];
+        rows.push({ ...row, status: status, tone: STATUS_TONES[key][status] || "bad" });
+      }
+    });
+    if (!rows.length)
+      rows.push({ label: "未投票", barLabel: "", status: "次ターン投票権喪失", tone: "bad" });
+    results[vote.player_idx] = rows;
+  });
+  return results;
+}
+async function savePeriodLog(votes, result) {
+  setSbStatus("busy");
+  try {
+    await sbFetch("amida_period_logs", {
+      method: "POST",
+      body: JSON.stringify({
+        session_id: curSession.id,
+        period: period,
+        votes: votes,
+        results: { ...result, lostRight: Object.keys(lostRight).map(Number) },
+        bars_after: [...bars],
+      }),
+    });
+    await patchSession({ bars: [...bars] }, voteMeta());
+    setSbStatus("ok");
+    _unsavedChanges = !1;
+    addLog("ok", "Supabase保存完了");
+  } catch (e) {
+    setSbStatus("err");
+    addLog("err", "保存失敗: " + e.message);
+    // 保存失敗はログだけだと見落とすため明示的に警告する（ローカルには集計結果が残っている）
+    alert(
+      `⚠ T${period} の集計結果を Supabase に保存できませんでした。\nこのままリロードすると集計が失われます。接続を確認して再度お試しください。\n\n詳細: ` +
+        e.message,
+    );
+    _unsavedChanges = !0;
+  }
 }
 function renderTurnPager() {
   const e = totalTurns || 5;
@@ -1241,319 +1198,280 @@ const SURVIVOR_PALETTE = [
   "#ff8ec4",
   "#7adee6",
 ];
+function setAttrs(el, attrs) {
+  Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
+}
+// 線を色付けする。複数人のルートが重なる線は、人数分の色を交互に重ねる
+function paintShared(line, colors, width, before) {
+  setAttrs(line, { stroke: colors[0], "stroke-width": width, opacity: "1" });
+  const dash = 6;
+  colors.forEach((color, i) => {
+    if (0 === i) return;
+    const stripe = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    ["x1", "y1", "x2", "y2"].forEach((name) => stripe.setAttribute(name, line.getAttribute(name)));
+    setAttrs(stripe, {
+      stroke: color,
+      "stroke-width": width,
+      "stroke-linecap": "butt",
+      "stroke-dasharray": `${dash} ${dash * (colors.length - 1)}`,
+      "stroke-dashoffset": String(-dash * i),
+      "pointer-events": "none",
+    });
+    line.parentNode.insertBefore(stripe, before || null);
+  });
+}
+// 色が重なる横線の番号を読めるように、文字の後ろに黒地を敷く
+function addLabelBackdrop(label) {
+  const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  setAttrs(rect, {
+    x: (parseFloat(label.getAttribute("x")) - 10).toFixed(1),
+    y: (parseFloat(label.getAttribute("y")) - 7).toFixed(1),
+    width: "20",
+    height: "14",
+    rx: "2",
+    fill: "rgba(0,0,0,.85)",
+    "pointer-events": "none",
+  });
+  label.parentNode.insertBefore(rect, label);
+}
+// ルート数が最小のプレイヤー（同率なら全員）と、そのルート・表示色
+function findSurvivors(finalBars) {
+  const routes = players.map((p, i) => (isPhantom(p) ? null : traceRouteStatic(finalBars, i, players.length))),
+    minLen = Math.min(...routes.map((r) => (r ? r.bars.size : 1 / 0))),
+    survivors = [];
+  routes.forEach((route, i) => {
+    if (route && route.bars.size === minLen) survivors.push({ pi: i, route: route });
+  });
+  survivors.forEach((s, i) => {
+    s.color = survivors.length > 1 ? SURVIVOR_PALETTE[i % SURVIVOR_PALETTE.length] : "#ef9f27";
+  });
+  return survivors;
+}
 function viewFinal() {
   _amidaViewTurn = totalTurns;
-  const e = barsHistory[totalTurns] || bars,
-    t = document.getElementById("amidaSvg"),
-    n = players.length;
-  let r = drawAmidaSVG(e, n, 270, 80, 250, !1);
-  ((t.innerHTML = r),
-    e.forEach((e, n) => {
-      if (!e) {
-        const e = t.querySelector("#bar_" + n),
-          r = t.querySelector("#barlbl_" + n);
-        (e && ((e.style.display = "none"), e.setAttribute("display", "none")),
-          r && ((r.style.display = "none"), r.setAttribute("display", "none")));
-      }
-    }));
-  const a = players.map((t, r) => traceRouteStatic(e, r, n)),
-    s = a.map((e, t) => (isPhantom(players[t]) ? 1 / 0 : e.bars.size)),
-    o = Math.min(...s),
-    i = [];
-  a.forEach((e, t) => {
-    isPhantom(players[t]) || (e.bars.size === o && i.push({ pi: t, route: e }));
+  const finalBars = barsHistory[totalTurns] || bars,
+    svg = document.getElementById("amidaSvg"),
+    survivors = findSurvivors(finalBars);
+  svg.innerHTML = drawAmidaSVG(finalBars, !1);
+  finalBars.forEach((alive, idx) => {
+    const line = svg.querySelector("#bar_" + idx),
+      label = svg.querySelector("#barlbl_" + idx);
+    if (!alive) {
+      [line, label].forEach((el) => {
+        if (el) ((el.style.display = "none"), el.setAttribute("display", "none"));
+      });
+      return;
+    }
+    const colors = survivors.filter((s) => s.route.bars.has(idx)).map((s) => s.color);
+    if (!line || !colors.length) return;
+    paintShared(line, colors, "5", label);
+    if (!label) return;
+    if (colors.length > 1) addLabelBackdrop(label);
+    setAttrs(label, { fill: colors.length > 1 ? "#fff" : colors[0], opacity: "1" });
   });
-  const l = i.length > 1;
-  (i.forEach((e, t) => {
-    e.color = l ? SURVIVOR_PALETTE[t % SURVIVOR_PALETTE.length] : "#ef9f27";
-  }),
-    e.forEach((e, n) => {
-      if (!e) return;
-      const r = (function (e) {
-        return i.filter((t) => t.route.bars.has(e));
-      })(n);
-      if (!r.length) return;
-      const a = t.querySelector("#bar_" + n),
-        s = t.querySelector("#barlbl_" + n);
-      if (a)
-        if (1 === r.length)
-          (a.setAttribute("stroke", r[0].color),
-            a.setAttribute("stroke-width", "5"),
-            a.setAttribute("opacity", "1"),
-            s && (s.setAttribute("fill", r[0].color), s.setAttribute("opacity", "1")));
-        else {
-          (a.setAttribute("stroke", r[0].color),
-            a.setAttribute("stroke-width", "5"),
-            a.setAttribute("opacity", "1"));
-          const e = a.getAttribute("x1"),
-            t = a.getAttribute("y1"),
-            n = a.getAttribute("x2"),
-            o = a.getAttribute("y2"),
-            i = a.parentNode,
-            l = 6,
-            d = l * r.length,
-            c = s || null;
-          if (
-            (r.forEach((r, a) => {
-              const s = document.createElementNS("http://www.w3.org/2000/svg", "line");
-              (s.setAttribute("x1", e),
-                s.setAttribute("y1", t),
-                s.setAttribute("x2", n),
-                s.setAttribute("y2", o),
-                s.setAttribute("stroke", r.color),
-                s.setAttribute("stroke-width", "5"),
-                s.setAttribute("stroke-linecap", "butt"),
-                s.setAttribute("stroke-dasharray", `${l} ${d - l}`),
-                s.setAttribute("stroke-dashoffset", String(-l * a)),
-                s.setAttribute("pointer-events", "none"),
-                c && c.parentNode === i ? i.insertBefore(s, c) : i.appendChild(s));
-            }),
-            s)
-          ) {
-            const e = document.createElementNS("http://www.w3.org/2000/svg", "rect"),
-              t = parseFloat(s.getAttribute("x")),
-              n = parseFloat(s.getAttribute("y"));
-            (e.setAttribute("x", (t - 10).toFixed(1)),
-              e.setAttribute("y", (n - 7).toFixed(1)),
-              e.setAttribute("width", "20"),
-              e.setAttribute("height", "14"),
-              e.setAttribute("rx", "2"),
-              e.setAttribute("fill", "rgba(0,0,0,.85)"),
-              e.setAttribute("pointer-events", "none"),
-              i.insertBefore(e, s),
-              s.setAttribute("fill", "#fff"),
-              s.setAttribute("opacity", "1"));
-          }
-        }
-    }));
-  const d = {};
-  (i.forEach((e) => {
-    e.route.spokes.forEach((t) => {
-      (d[t] = d[t] || []).push(e);
+  const spokeColors = {};
+  survivors.forEach((s) => {
+    s.route.spokes.forEach((key) => {
+      (spokeColors[key] = spokeColors[key] || []).push(s.color);
     });
-  }),
-    Object.entries(d).forEach(([e, n]) => {
-      const r = e.indexOf(":"),
-        a = e.slice(0, r),
-        s = e.slice(r + 1),
-        o = t.querySelector(`#spoke_${a}_${s}`);
-      if (o)
-        if (1 === n.length)
-          (o.setAttribute("stroke", n[0].color),
-            o.setAttribute("stroke-width", "4"),
-            o.setAttribute("opacity", "1"));
-        else {
-          (o.setAttribute("stroke", n[0].color),
-            o.setAttribute("stroke-width", "4"),
-            o.setAttribute("opacity", "1"));
-          const e = o.getAttribute("x1"),
-            t = o.getAttribute("y1"),
-            r = o.getAttribute("x2"),
-            a = o.getAttribute("y2"),
-            s = o.parentNode,
-            i = 6,
-            l = i * n.length;
-          n.forEach((n, o) => {
-            if (0 === o) return;
-            const d = document.createElementNS("http://www.w3.org/2000/svg", "line");
-            (d.setAttribute("x1", e),
-              d.setAttribute("y1", t),
-              d.setAttribute("x2", r),
-              d.setAttribute("y2", a),
-              d.setAttribute("stroke", n.color),
-              d.setAttribute("stroke-width", "4"),
-              d.setAttribute("stroke-linecap", "butt"),
-              d.setAttribute("stroke-dasharray", `${i} ${l - i}`),
-              d.setAttribute("stroke-dashoffset", String(-i * o)),
-              d.setAttribute("pointer-events", "none"),
-              s.appendChild(d));
-          });
-        }
-    }),
-    i.forEach((e) => {
-      const n = t.querySelector("#plrect_" + e.pi);
-      n && (n.setAttribute("stroke", e.color), n.setAttribute("stroke-width", "2.5"));
-    }),
-    renderTurnPager());
+  });
+  Object.entries(spokeColors).forEach(([key, colors]) => {
+    const spoke = svg.querySelector("#spoke_" + key.replace(":", "_"));
+    if (spoke) paintShared(spoke, colors, "4");
+  });
+  survivors.forEach((s) => {
+    const rect = svg.querySelector("#plrect_" + s.pi);
+    if (rect) setAttrs(rect, { stroke: s.color, "stroke-width": "2.5" });
+  });
+  renderTurnPager();
 }
-function _barLevel(e, t, n) {
-  return n % 2 == 1 && t === n - 1 ? e + 1 + 0.25 : e + 1 + (t % 2 == 0 ? 0 : 0.5);
+// 横線の高さ（内側から 1, 2, …）。隣り合う横線がつながらないよう、1本おきに半段ずらす
+function _barLevel(row, sector, seats) {
+  const isLastOfOdd = seats % 2 == 1 && sector === seats - 1;
+  return row + 1 + (isLastOfOdd ? 0.25 : sector % 2 == 0 ? 0 : 0.5);
 }
-function _getSpokeBars(e, t, n) {
-  const r = [];
-  for (let a = 0; a < n; a++) {
-    const n = e,
-      s = (e - 1 + t) % t;
-    (r.push({ row: a, sector: n, side: "R", level: _barLevel(a, n, t), idx: a * t + n }),
-      r.push({ row: a, sector: s, side: "L", level: _barLevel(a, s, t), idx: a * t + s }));
+// 縦線 seat に接する横線（右隣・左隣との間）を、外側から順に返す
+function _getSpokeBars(seat, seats, rows) {
+  const list = [];
+  for (let row = 0; row < rows; row++)
+    for (const sector of [seat, (seat - 1 + seats) % seats])
+      list.push({ level: _barLevel(row, sector, seats), idx: row * seats + sector });
+  return list.sort((a, b) => b.level - a.level);
+}
+// 残っている横線を、外側から順に返す
+function _getAliveBarsByLevel(barStates, seats, rows) {
+  const list = [];
+  for (let row = 0; row < rows; row++)
+    for (let sector = 0; sector < seats; sector++) {
+      const idx = row * seats + sector;
+      if (barStates[idx]) list.push({ idx: idx, sector: sector, level: _barLevel(row, sector, seats) });
+    }
+  return list.sort((a, b) => b.level - a.level);
+}
+// 席 start から中心へ向かうルート。通った横線と、縦線の区間（"席:区間"）を返す
+function traceRouteStatic(barStates, start, seats) {
+  const rows = Math.ceil(barStates.length / seats),
+    contact = (seat, idx) => _getSpokeBars(seat, seats, rows).findIndex((b) => b.idx === idx),
+    usedBars = new Set(),
+    spokes = new Set(),
+    walk = (seat, from, to) => {
+      for (let i = from; i <= to; i++) spokes.add(`${seat}:${i}`);
+    };
+  let seat = start,
+    segment = 0;
+  for (const bar of _getAliveBarsByLevel(barStates, seats, rows)) {
+    if (isHidden(bar.idx) || isLocked(bar.idx)) continue;
+    const left = (seat - 1 + seats) % seats;
+    if (bar.sector !== seat && bar.sector !== left) continue;
+    const next = bar.sector === seat ? (seat + 1) % seats : left;
+    walk(seat, segment, contact(seat, bar.idx));
+    usedBars.add(bar.idx);
+    seat = next;
+    segment = contact(next, bar.idx) + 1;
   }
-  return (r.sort((e, t) => t.level - e.level), r);
-}
-function _getAllBarsByLevel(e, t, n) {
-  const r = [];
-  for (let a = 0; a < n; a++)
-    for (let n = 0; n < t; n++) {
-      const s = a * t + n;
-      r.push({ idx: s, row: a, sector: n, level: _barLevel(a, n, t), alive: !!e[s] });
-    }
-  return (r.sort((e, t) => t.level - e.level), r);
-}
-function traceRouteStatic(e, t, n) {
-  const r = Math.ceil(e.length / n),
-    a = _getAllBarsByLevel(e, n, r),
-    s = {};
-  for (let e = 0; e < n; e++) s[e] = _getSpokeBars(e, n, r);
-  let o = t,
-    i = 0;
-  const l = new Set(),
-    d = new Set();
-  d.add(`${o}:0`);
-  for (const e of a) {
-    if (!e.alive) continue;
-    if (isHidden(e.idx)) continue;
-    if (isLocked(e.idx)) continue;
-    let t;
-    if (e.sector === o) t = (o + 1) % n;
-    else {
-      if (e.sector !== (o - 1 + n) % n) continue;
-      t = (o - 1 + n) % n;
-    }
-    const r = s[o].findIndex((t) => t.idx === e.idx),
-      a = s[t].findIndex((t) => t.idx === e.idx);
-    if (!(r < 0 || a < 0)) {
-      for (let e = i; e <= r; e++) d.add(`${o}:${e}`);
-      (l.add(e.idx), (o = t), (i = a + 1), d.add(`${o}:${i}`));
-    }
-  }
-  const c = s[o].length + 1;
-  for (let e = i; e <= c; e++) d.add(`${o}:${e}`);
-  return { bars: l, spokes: d };
+  walk(seat, segment, 2 * rows + 1);
+  return { bars: usedBars, spokes: spokes };
 }
 function viewTurn(e) {
-  ((_amidaViewTurn = e),
-    renderAmidaWithBars(
-      barsHistory[e] || bars,
-      e,
-    ),
-    renderTurnPager());
+  _amidaViewTurn = e;
+  renderAmidaWithBars(barsHistory[e] || bars, e);
+  renderTurnPager();
 }
-function drawAmidaSVG(e, t, n, r, a, s) {
-  const o = 360 / t;
-  let i =
-    '<defs><filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-  for (let s = 0; s < t; s++) {
-    const l = ((s * o - 90) * Math.PI) / 180,
-      d = (n + 30) * Math.cos(l),
-      c = (n + 30) * Math.sin(l);
-    i += `<line x1="0" y1="0" x2="${d.toFixed(1)}" y2="${c.toFixed(1)}" stroke="#252522" stroke-width="1.5"/>`;
-    const p = Math.ceil(e.length / t),
-      u = _getSpokeBars(s, t, p),
-      m = [];
-    m.push(a);
-    for (const e of u) {
-      const t = e.level / (p + 1);
-      m.push(r + (a - r) * t);
-    }
-    (m.push(r), m.push(0));
-    for (let e = 0; e < m.length - 1; e++) {
-      const t = m[e],
-        n = m[e + 1],
-        r = t * Math.cos(l),
-        a = t * Math.sin(l),
-        o = n * Math.cos(l),
-        d = n * Math.sin(l),
-        c = e === m.length - 2 ? "0" : "1";
-      i += `<line id="spoke_${s}_${e}" x1="${r.toFixed(1)}" y1="${a.toFixed(1)}" x2="${o.toFixed(1)}" y2="${d.toFixed(1)}" stroke="#4a4a46" stroke-width="3.5" stroke-linecap="round" opacity="${c}"/>`;
-    }
-  }
-  const l = Math.ceil(e.length / t),
-    d = ((a - r) / (l + 1)) * 0.5;
-  e.forEach((e, n) => {
-    const c = n % t,
-      p = Math.floor(n / t),
-      u = r + (a - r) * ((p + 1) / (l + 1)) + (t % 2 == 1 && c === t - 1 ? 0.5 * d : c % 2 == 0 ? 0 : d),
-      m = ((c * o - 90) * Math.PI) / 180,
-      g = ((((c + 1) % t) * o - 90) * Math.PI) / 180,
-      b = u * Math.cos(m),
-      y = u * Math.sin(m),
-      h = u * Math.cos(g),
-      f = u * Math.sin(g),
-      v = (b + h) / 2,
-      x = (y + f) / 2,
-      S = s
-        ? `onmouseenter="barHover(${n},true,${v.toFixed(1)},${x.toFixed(1)})" onmouseleave="barHover(${n},false,0,0)"`
-        : "",
-      $ = s ? `onclick="toggleBar(${n})" style="cursor:pointer"` : "",
-      I = isHidden(n),
-      A = isLocked(n),
-      Z = "0" === _labelForBar(n, t).slice(1);
-    I
-      ? // 不可視線は投票（プラスカードでの可視化）があるまで描画しない
-        void 0
-      : A
-        ? ((i += `<line id="bar_${n}" x1="${b.toFixed(1)}" y1="${y.toFixed(1)}" x2="${h.toFixed(1)}" y2="${f.toFixed(1)}" stroke="#e24b4a" stroke-width="2.5" stroke-linecap="round" opacity="0.85" ${$} ${S}/>`),
-          (i += `<line x1="${b.toFixed(1)}" y1="${y.toFixed(1)}" x2="${h.toFixed(1)}" y2="${f.toFixed(1)}" stroke="#0a0a08" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.85" pointer-events="none"/>`),
-          (i += `<text x="${v.toFixed(1)}" y="${(x - 9).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" style="pointer-events:none">🔒</text>`),
-          (i += `<text x="${v.toFixed(1)}" y="${(x + 5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#ffaaaa" style="pointer-events:none" id="barlbl_${n}">${_labelForBar(n, t)}</text>`))
-        : e
-          ? ((i += `<line id="bar_${n}" x1="${b.toFixed(1)}" y1="${y.toFixed(1)}" x2="${h.toFixed(1)}" y2="${f.toFixed(1)}" stroke="#e24b4a" stroke-width="3" stroke-linecap="round" ${$} ${S}/>`),
-            (i += `<text x="${v.toFixed(1)}" y="${x.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#e24b4a" style="pointer-events:none" id="barlbl_${n}">${_labelForBar(n, t)}</text>`))
-          : Z
-            ? void 0
-            : ((i += `<line id="bar_${n}" x1="${b.toFixed(1)}" y1="${y.toFixed(1)}" x2="${h.toFixed(1)}" y2="${f.toFixed(1)}" stroke="#5a5a56" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.6" ${$} ${S}/>`),
-              (i += `<text x="${v.toFixed(1)}" y="${x.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#5a5a56" opacity="0.6" style="pointer-events:none" id="barlbl_${n}">${_labelForBar(n, t)}</text>`));
+// アミダ図の半径（中心側の端・外側の端・名札の位置）
+const AMIDA_R = { inner: 80, outer: 250, label: 270 };
+// 席の方向。真上から時計回り
+function seatAngle(seat, seats) {
+  return ((seat * (360 / seats) - 90) * Math.PI) / 180;
+}
+function levelRadius(level, rows) {
+  return AMIDA_R.inner + (AMIDA_R.outer - AMIDA_R.inner) * (level / (rows + 1));
+}
+function barGeometry(idx, seats, rows) {
+  const sector = idx % seats,
+    radius = levelRadius(_barLevel(Math.floor(idx / seats), sector, seats), rows),
+    from = seatAngle(sector, seats),
+    to = seatAngle((sector + 1) % seats, seats),
+    x1 = radius * Math.cos(from),
+    y1 = radius * Math.sin(from),
+    x2 = radius * Math.cos(to),
+    y2 = radius * Math.sin(to);
+  return { x1, y1, x2, y2, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2 };
+}
+function svgLine({ x1, y1, x2, y2 }, attrs) {
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${attrs}/>`;
+}
+// interactive: 横線のクリックや、名札へのマウス操作を有効にする
+function drawAmidaSVG(barStates, interactive) {
+  const seats = players.length,
+    rows = Math.ceil(barStates.length / seats);
+  let svg = "";
+  for (let seat = 0; seat < seats; seat++) svg += drawSpoke(seat, seats, rows);
+  barStates.forEach((alive, idx) => {
+    svg += drawBar(idx, alive, seats, rows, interactive);
   });
-  for (let r = 0; r < t; r++) {
-    const a = ((r * o - 90) * Math.PI) / 180,
-      l = (n + 40) * Math.cos(a),
-      d = (n + 40) * Math.sin(a),
-      c = players[r],
-      p = isPhantom(c),
-      u = c ? c.alpha : ALPHA[r],
-      m = c && c.name ? c.name : "",
-      g = m.length > 6 ? m.slice(0, 6) + "…" : m;
-    let b = null;
-    if (!p)
-      try {
-        b = traceRouteStatic(e, r, t).bars.size;
-      } catch (e) {
-        b = 0;
+  for (let seat = 0; seat < seats; seat++)
+    svg += drawPlayerLabel(seat, seats, traceRouteStatic(barStates, seat, seats).bars.size, interactive);
+  svg += '<circle cx="0" cy="0" r="6" fill="#e24b4a"/>';
+  if (interactive)
+    svg +=
+      '<g id="barPopup" style="pointer-events:none;display:none">\n      <rect id="popupBg" x="-30" y="-16" width="60" height="32" rx="6" fill="#1a1a18" stroke="#e24b4a" stroke-width="1.5"/>\n      <text id="popupText" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#e24b4a"></text>\n    </g>';
+  return svg;
+}
+// 縦線1本。横線との接点で区切り、区間ごとに spoke_席_区間 のIDを付ける（ルート表示で使う）
+function drawSpoke(seat, seats, rows) {
+  const angle = seatAngle(seat, seats),
+    cos = Math.cos(angle),
+    sin = Math.sin(angle),
+    segment = (r1, r2) => ({ x1: r1 * cos, y1: r1 * sin, x2: r2 * cos, y2: r2 * sin }),
+    guideR = AMIDA_R.label + 30,
+    radii = [
+      AMIDA_R.outer,
+      ..._getSpokeBars(seat, seats, rows).map((bar) => levelRadius(bar.level, rows)),
+      AMIDA_R.inner,
+      0,
+    ];
+  let svg = `<line x1="0" y1="0" x2="${(guideR * cos).toFixed(1)}" y2="${(guideR * sin).toFixed(1)}" stroke="#252522" stroke-width="1.5"/>`;
+  for (let i = 0; i < radii.length - 1; i++)
+    // 中心につながる最後の区間は、ルート表示のときだけ見せる
+    svg += svgLine(
+      segment(radii[i], radii[i + 1]),
+      `id="spoke_${seat}_${i}" stroke="#4a4a46" stroke-width="3.5" stroke-linecap="round" opacity="${i === radii.length - 2 ? "0" : "1"}"`,
+    );
+  return svg;
+}
+function drawBar(idx, alive, seats, rows, interactive) {
+  const label = _labelForBar(idx, seats),
+    locked = isLocked(idx);
+  // 不可視線は投票（プラスカードでの可視化）があるまで描画しない。0番は消えているときも描かない
+  if (isHidden(idx) || (!alive && !locked && "0" === label.slice(1))) return "";
+  const g = barGeometry(idx, seats, rows),
+    x = g.cx.toFixed(1),
+    y = g.cy.toFixed(1),
+    events = interactive
+      ? `onclick="toggleBar(${idx})" style="cursor:pointer" onmouseenter="barHover(${idx},true,${x},${y})" onmouseleave="barHover(${idx},false,0,0)"`
+      : "",
+    line = (attrs) => svgLine(g, `id="bar_${idx}" stroke-linecap="round" ${attrs} ${events}`),
+    text = (textY, attrs) =>
+      `<text x="${x}" y="${textY}" text-anchor="middle" dominant-baseline="central" style="pointer-events:none" id="barlbl_${idx}" ${attrs}>${label}</text>`;
+  if (locked)
+    return (
+      line('stroke="#e24b4a" stroke-width="2.5" opacity="0.85"') +
+      svgLine(
+        g,
+        'stroke="#0a0a08" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.85" pointer-events="none"',
+      ) +
+      `<text x="${x}" y="${(g.cy - 9).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" style="pointer-events:none">🔒</text>` +
+      text((g.cy + 5).toFixed(1), 'font-size="8" fill="#ffaaaa"')
+    );
+  return alive
+    ? line('stroke="#e24b4a" stroke-width="3"') + text(y, 'font-size="9" fill="#e24b4a"')
+    : line('stroke="#5a5a56" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.6"') +
+        text(y, 'font-size="8" fill="#5a5a56" opacity="0.6"');
+}
+// 全角文字は1.05em・半角は0.62emで幅を見積もる（日本語名がルート数バッジに被らないように）
+function textWidth(text, fontSize) {
+  return Array.from(text).reduce((sum, c) => sum + (c.charCodeAt(0) > 11904 ? 1.05 : 0.62) * fontSize, 0);
+}
+// 名札（位置のアルファベット・名前・ルート数）。空席はルート数を出さない
+function drawPlayerLabel(seat, seats, routeLen, interactive) {
+  const player = players[seat],
+    phantom = isPhantom(player),
+    angle = seatAngle(seat, seats),
+    x = (AMIDA_R.label + 40) * Math.cos(angle),
+    y = (AMIDA_R.label + 40) * Math.sin(angle),
+    alpha = player.alpha,
+    fullName = player.name || "",
+    name = fullName.length > 6 ? fullName.slice(0, 6) + "…" : fullName,
+    fontSize = 18,
+    badgeFont = 16,
+    gap = 8,
+    alphaW = alpha.length * fontSize * 0.72,
+    nameW = textWidth(name, fontSize),
+    badgeW = phantom ? 0 : String(routeLen).length * badgeFont * 0.68 + 6,
+    contentW = alphaW + (name ? gap + nameW : 0) + (badgeW ? gap + badgeW : 0),
+    boxW = Math.max(60, contentW + 28),
+    boxH = Math.round(1.6 * fontSize),
+    alphaX = x - contentW / 2,
+    nameX = alphaX + alphaW + gap,
+    badgeX = nameX + nameW + gap - 3,
+    cy = y.toFixed(1),
+    colors = phantom
+      ? { fill: "#2a2a28", stroke: "#5a5a56", alpha: "#7a7872", name: "#7a7872" }
+      : { fill: "#2a2240", stroke: "#9f8fef", alpha: "#9f8fef", name: "#d0cde6" },
+    events = interactive
+      ? `onmouseenter="playerHover(${seat},true)" onmouseleave="playerHover(${seat},false)" onclick="playerClick(${seat})"`
+      : "";
+  return `<g id="plg_${seat}" style="cursor:pointer" ${events}>
+      <rect id="plrect_${seat}" x="${(x - boxW / 2).toFixed(1)}" y="${(y - boxH / 2).toFixed(1)}" width="${boxW}" height="${boxH}" rx="5" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="1"/>
+      <text x="${alphaX.toFixed(1)}" y="${cy}" dominant-baseline="central" font-size="${fontSize}" font-weight="bold" fill="${colors.alpha}">${alpha}</text>
+      ${name ? `<text x="${nameX.toFixed(1)}" y="${cy}" dominant-baseline="central" font-size="${fontSize}" fill="${colors.name}">${esc(name)}</text>` : ""}
+      ${
+        phantom
+          ? ""
+          : `<rect x="${badgeX.toFixed(1)}" y="${(y - 0.8 * badgeFont).toFixed(1)}" width="${badgeW.toFixed(1)}" height="${(1.6 * badgeFont).toFixed(1)}" rx="3" fill="rgba(239,159,39,.18)" stroke="#ef9f27" stroke-width="0.8"/>
+        <text x="${(badgeX + badgeW / 2).toFixed(1)}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="${badgeFont}" font-weight="700" fill="#ef9f27">${routeLen}</text>`
       }
-    const y = 18,
-      h = 18,
-      f = 16,
-      // 全角文字は1.05em・半角は0.62emで幅を見積もる（日本語名がルート数バッジに被らないように）
-      wof = (s, fs) => Array.from(s).reduce((a, c) => a + (c.charCodeAt(0) > 11904 ? 1.05 : 0.62) * fs, 0),
-      v = u.length * y * 0.72,
-      x = wof(g, h),
-      S = p ? "" : String(b),
-      $ = p ? 0 : S.length * f * 0.68 + 6,
-      I = 8,
-      A = v + (g ? I + x : 0) + ($ ? I + $ : 0),
-      L = 14,
-      _ = Math.max(60, A + 2 * L),
-      P = Math.round(1.6 * y),
-      k = s
-        ? `onmouseenter="playerHover(${r},true,${l.toFixed(1)},${d.toFixed(1)})" onmouseleave="playerHover(${r},false,0,0)" onclick="playerClick(${r},${l.toFixed(1)},${d.toFixed(1)})"`
-        : "",
-      w = p ? "#2a2a28" : "#2a2240",
-      E = p ? "#5a5a56" : "#9f8fef",
-      B = p ? "#7a7872" : "#9f8fef",
-      T = p ? "#7a7872" : "#d0cde6",
-      M = l - A / 2,
-      H = M + v + I,
-      C = H + x + I;
-    i += `<g id="plg_${r}" style="cursor:pointer" ${k}>\n      <rect id="plrect_${r}" x="${(l - _ / 2).toFixed(1)}" y="${(d - P / 2).toFixed(1)}" width="${_}" height="${P}" rx="5" fill="${w}" stroke="${E}" stroke-width="1"/>\n      <text x="${M.toFixed(1)}" y="${d.toFixed(1)}" dominant-baseline="central" font-size="${y}" font-weight="bold" fill="${B}">${u}</text>\n      ${g ? `<text x="${H.toFixed(1)}" y="${d.toFixed(1)}" dominant-baseline="central" font-size="${h}" fill="${T}">${esc(g)}</text>` : ""}\n      ${p ? "" : `\n        <rect x="${(C - 3).toFixed(1)}" y="${(d - 0.8 * f).toFixed(1)}" width="${$.toFixed(1)}" height="${(1.6 * f).toFixed(1)}" rx="3" fill="rgba(239,159,39,.18)" stroke="#ef9f27" stroke-width="0.8"/>\n        <text x="${(C - 3 + $ / 2).toFixed(1)}" y="${d.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${f}" font-weight="700" fill="#ef9f27">${S}</text>\n      `}\n    </g>`;
-  }
-  return (
-    (i += '<circle cx="0" cy="0" r="6" fill="#e24b4a"/>'),
-    s &&
-      ((i +=
-        '<g id="barPopup" style="pointer-events:none;display:none">\n      <rect id="popupBg" x="-30" y="-16" width="60" height="32" rx="6" fill="#1a1a18" stroke="#e24b4a" stroke-width="1.5"/>\n      <text id="popupText" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#e24b4a"></text>\n    </g>'),
-      (i +=
-        '<g id="playerPopup" style="pointer-events:none;display:none">\n      <rect id="plPopupBg" rx="5" fill="#1e1830" stroke="#9f8fef" stroke-width="1.5"/>\n      <text id="plPopupText" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="#9f8fef"></text>\n    </g>')),
-    i
-  );
+    </g>`;
 }
 function _updateAmidaBarCount(e, t) {
   const n = document.getElementById("amidaBarCount");
@@ -1561,112 +1479,88 @@ function _updateAmidaBarCount(e, t) {
 }
 function renderAmida() {
   if (!players.length) return;
-  ((document.getElementById("amidaSvg").innerHTML = drawAmidaSVG(bars, players.length, 270, 80, 250, !0)),
-    _updateAmidaBarCount(bars, ""),
-    renderBarGrid());
+  document.getElementById("amidaSvg").innerHTML = drawAmidaSVG(bars, !0);
+  _updateAmidaBarCount(bars, "");
+  renderBarGrid();
 }
-function renderAmidaWithBars(e, t) {
+function renderAmidaWithBars(barStates, turn) {
   if (!players.length) return;
-  const n = document.getElementById("amidaSvg");
-  let r = drawAmidaSVG(e, players.length, 270, 80, 250, t === period || 0 === t);
-  ((r += `<text x="0" y="-330" text-anchor="middle" font-size="13" fill="#5a5a56" letter-spacing="2">${0 === t ? "初期状態" : `T${t}の状態`}</text>`),
-    (n.innerHTML = r),
-    _updateAmidaBarCount(e, 0 === t ? "初期 " : `T${t} `));
+  document.getElementById("amidaSvg").innerHTML =
+    drawAmidaSVG(barStates, turn === period || 0 === turn) +
+    `<text x="0" y="-330" text-anchor="middle" font-size="13" fill="#5a5a56" letter-spacing="2">${0 === turn ? "初期状態" : `T${turn}の状態`}</text>`;
+  _updateAmidaBarCount(barStates, 0 === turn ? "初期 " : `T${turn} `);
 }
-function barHover(e, t, n, r) {
-  const a = document.getElementById("amidaSvg");
-  if (!a) return;
-  const s = a.querySelector("#bar_" + e),
-    o = a.querySelector("#barlbl_" + e),
-    i = a.querySelector("#barPopup");
-  if (s)
-    if (t) {
-      if (
-        (s.setAttribute("stroke", bars[e] ? "#ff7a79" : "#9a9a94"),
-        s.setAttribute("stroke-width", bars[e] ? "5" : "3"),
-        bars[e] || s.setAttribute("opacity", "1"),
-        o && (o.setAttribute("font-size", "11"), o.setAttribute("fill", bars[e] ? "#ff7a79" : "#9a9a94")),
-        i)
-      ) {
-        i.style.display = "block";
-        const t = i.querySelector("#popupBg"),
-          a = i.querySelector("#popupText"),
-          s = n + 44,
-          o = r - 34;
-        (t && (t.setAttribute("x", String(s - 30)), t.setAttribute("y", String(o - 16))),
-          a &&
-            (a.setAttribute("x", String(s)),
-            a.setAttribute("y", String(o)),
-            (a.textContent = barLabel(e, players.length) + (bars[e] ? "" : "✗")),
-            a.setAttribute("fill", bars[e] ? "#5dcaa5" : "#888780")));
-      }
-    } else
-      (s.setAttribute("stroke", bars[e] ? "#e24b4a" : "#5a5a56"),
-        s.setAttribute("stroke-width", bars[e] ? "3" : "1.5"),
-        bars[e] || s.setAttribute("opacity", "0.6"),
-        o &&
-          (o.setAttribute("font-size", bars[e] ? "9" : "8"),
-          o.setAttribute("fill", bars[e] ? "#e24b4a" : "#5a5a56")),
-        i && (i.style.display = "none"));
+function barHover(idx, on, x, y) {
+  const svg = document.getElementById("amidaSvg"),
+    line = svg && svg.querySelector("#bar_" + idx);
+  if (!line) return;
+  const label = svg.querySelector("#barlbl_" + idx),
+    popup = svg.querySelector("#barPopup"),
+    alive = bars[idx],
+    color = on ? (alive ? "#ff7a79" : "#9a9a94") : alive ? "#e24b4a" : "#5a5a56";
+  setAttrs(line, { stroke: color, "stroke-width": on ? (alive ? "5" : "3") : alive ? "3" : "1.5" });
+  if (!alive) line.setAttribute("opacity", on ? "1" : "0.6");
+  if (label) setAttrs(label, { "font-size": on ? "11" : alive ? "9" : "8", fill: color });
+  if (!popup) return;
+  popup.style.display = on ? "block" : "none";
+  if (!on) return;
+  const text = popup.querySelector("#popupText"),
+    popupX = x + 44,
+    popupY = y - 34;
+  setAttrs(popup.querySelector("#popupBg"), { x: popupX - 30, y: popupY - 16 });
+  setAttrs(text, { x: popupX, y: popupY, fill: alive ? "#5dcaa5" : "#888780" });
+  text.textContent = barLabel(idx, players.length) + (alive ? "" : "✗");
 }
 let lockedPlayerIdx = -1;
-function playerHover(e, t, n, r) {
-  const a = document.getElementById("amidaSvg");
-  if (!a) return;
-  const s = players.length,
-    o = Math.ceil(bars.length / s);
-  if (lockedPlayerIdx >= 0 && lockedPlayerIdx !== e && t) return;
-  const i = "#00d4ff",
-    l = t ? traceRouteStatic(bars, e, s) : { bars: new Set(), spokes: new Set() };
-  const d = a.querySelector("#plrect_" + e);
-  d &&
-    (d.setAttribute("fill", t ? "#003a4a" : "#2a2240"),
-    d.setAttribute("stroke", t ? i : "#9f8fef"),
-    d.setAttribute("stroke-width", t ? "2" : "1"));
-  const c = 2 * o + 1,
-    p = 2 * o + 1;
-  for (let e = 0; e < s; e++)
-    for (let n = 0; n <= c; n++) {
-      const r = a.querySelector(`#spoke_${e}_${n}`);
-      if (!r) continue;
-      const s = n === p,
-        o = t && l.spokes.has(`${e}:${n}`);
-      t
-        ? o
-          ? (r.setAttribute("stroke", i), r.setAttribute("stroke-width", "4"), r.setAttribute("opacity", "1"))
-          : (r.setAttribute("stroke", "#4a4a46"),
-            r.setAttribute("stroke-width", "3.5"),
-            r.setAttribute("opacity", s ? "0" : "0.15"))
-        : (r.setAttribute("stroke", "#4a4a46"),
-          r.setAttribute("stroke-width", "3.5"),
-          r.setAttribute("opacity", s ? "0" : "1"));
+// 名札にマウスを乗せたプレイヤーのルートを強調し、それ以外を薄くする
+function playerHover(pi, on) {
+  const svg = document.getElementById("amidaSvg");
+  if (!svg) return;
+  if (on && lockedPlayerIdx >= 0 && lockedPlayerIdx !== pi) return;
+  const seats = players.length,
+    lastSegment = 2 * Math.ceil(bars.length / seats) + 1,
+    color = "#00d4ff",
+    route = on ? traceRouteStatic(bars, pi, seats) : { bars: new Set(), spokes: new Set() },
+    rect = svg.querySelector("#plrect_" + pi);
+  if (rect)
+    setAttrs(rect, {
+      fill: on ? "#003a4a" : "#2a2240",
+      stroke: on ? color : "#9f8fef",
+      "stroke-width": on ? "2" : "1",
+    });
+  for (let seat = 0; seat < seats; seat++)
+    for (let i = 0; i <= lastSegment; i++) {
+      const spoke = svg.querySelector(`#spoke_${seat}_${i}`);
+      if (!spoke) continue;
+      setAttrs(
+        spoke,
+        route.spokes.has(`${seat}:${i}`)
+          ? { stroke: color, "stroke-width": "4", opacity: "1" }
+          : { stroke: "#4a4a46", "stroke-width": "3.5", opacity: i === lastSegment ? "0" : on ? "0.15" : "1" },
+      );
     }
-  bars.forEach((e, n) => {
-    const r = a.querySelector("#bar_" + n),
-      s = a.querySelector("#barlbl_" + n);
-    if (!r) return;
-    const o = l.bars.has(n);
-    t
-      ? o
-        ? (r.setAttribute("stroke", i),
-          r.setAttribute("stroke-width", "5"),
-          r.setAttribute("opacity", "1"),
-          s && (s.setAttribute("fill", i), s.setAttribute("font-size", "11")))
-        : r.setAttribute("opacity", bars[n] ? "0.12" : "0.06")
-      : (r.setAttribute("stroke", bars[n] ? "#e24b4a" : "#5a5a56"),
-        r.setAttribute("stroke-width", bars[n] ? "3" : "1.5"),
-        r.setAttribute("opacity", bars[n] ? "1" : "0.6"),
-        s &&
-          (s.setAttribute("fill", bars[n] ? "#e24b4a" : "#5a5a56"),
-          s.setAttribute("font-size", bars[n] ? "9" : "8")));
+  bars.forEach((alive, idx) => {
+    const line = svg.querySelector("#bar_" + idx),
+      label = svg.querySelector("#barlbl_" + idx);
+    if (!line) return;
+    if (on && !route.bars.has(idx)) return void line.setAttribute("opacity", alive ? "0.12" : "0.06");
+    const stroke = on ? color : alive ? "#e24b4a" : "#5a5a56";
+    setAttrs(line, {
+      stroke: stroke,
+      "stroke-width": on ? "5" : alive ? "3" : "1.5",
+      opacity: on || alive ? "1" : "0.6",
+    });
+    if (label) setAttrs(label, { fill: stroke, "font-size": on ? "11" : alive ? "9" : "8" });
   });
 }
-function playerClick(e, t, n) {
-  lockedPlayerIdx === e
-    ? ((lockedPlayerIdx = -1), playerHover(e, !1, 0, 0))
-    : (lockedPlayerIdx >= 0 && playerHover(lockedPlayerIdx, !1, 0, 0),
-      (lockedPlayerIdx = e),
-      playerHover(e, !0, t, n));
+function playerClick(pi) {
+  if (lockedPlayerIdx === pi) {
+    lockedPlayerIdx = -1;
+    return playerHover(pi, !1);
+  }
+  if (lockedPlayerIdx >= 0) playerHover(lockedPlayerIdx, !1);
+  lockedPlayerIdx = pi;
+  playerHover(pi, !0);
 }
 // _labelForBar と同一実装だったため統一
 const barLabel = _labelForBar;
@@ -1911,26 +1805,23 @@ function getPlayerByOrigIdx(e) {
   return players.find((e) => (void 0 !== e.origIdx ? e.origIdx === t : players.indexOf(e) === t)) || null;
 }
 async function savePlaceMeta() {
-  if (sbOK && curSession && !curSession.id.startsWith("local_"))
-    try {
-      const e = curSession.meta || {},
-        t = Object.assign({}, e, {
-          barsPerSector: barsPerSector,
-          totalTurns: totalTurns,
-          turnMinutes: turnMinutes,
-          placeHistory: placeHistory,
-          placeFixed: placeFixed,
-          pendingPlayers: pendingPlayers,
-          placeVotes: placeVotes,
-        });
-      ((curSession.meta = t),
-        await sbFetch("amida_sessions?id=eq." + curSession.id, {
-          method: "PATCH",
-          body: JSON.stringify({ meta: t }),
-        }));
-    } catch (e) {
-      addLog("err", "場所決め保存失敗: " + e.message);
-    }
+  if (!isRemoteSession()) return;
+  try {
+    await patchSession(
+      {},
+      {
+        barsPerSector: barsPerSector,
+        totalTurns: totalTurns,
+        turnMinutes: turnMinutes,
+        placeHistory: placeHistory,
+        placeFixed: placeFixed,
+        pendingPlayers: pendingPlayers,
+        placeVotes: placeVotes,
+      },
+    );
+  } catch (e) {
+    addLog("err", "場所決め保存失敗: " + e.message);
+  }
 }
 function restorePlaceVoteFromMeta(e) {
   ((placeLogs = []), (placeHistory = Array.isArray(e.placeHistory) ? e.placeHistory : []));
