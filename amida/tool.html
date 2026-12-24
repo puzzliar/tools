@@ -204,10 +204,14 @@ async function makeAdmin(e, t, n) {
 }
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-let _unsavedChanges = !1;
-// DB保存に失敗した集計が残っている間は、誤リロードによるデータ消失を警告する
+// DBにまだ保存できていない集計。ターン → 集計ログの行（null は「集計解除＝行を消す」）
+let _unsavedLogs = {};
+function hasUnsaved() {
+  return Object.keys(_unsavedLogs).length > 0;
+}
+// 保存できていない集計が残っている間は、誤リロードによるデータ消失を警告する
 window.addEventListener("beforeunload", (e) => {
-  if (_unsavedChanges) {
+  if (hasUnsaved()) {
     e.preventDefault();
     e.returnValue = "";
   }
@@ -283,8 +287,20 @@ let rulesConfig = { ...DEFAULT_RULES_CONFIG },
 function isHidden(e) {
   return barsHidden && barsHidden.includes(e);
 }
-function isLocked(e) {
-  return barsLocked && barsLocked.includes(e);
+// turn を渡すと、そのラウンド終了時点で永久ロックされていたかを返す（省略時は現在）
+function isLocked(e, turn = 1 / 0) {
+  return barsLocked.includes(e) && (turn === 1 / 0 || lockTurn(e) <= turn);
+}
+// 横線が永久ロックされたラウンド。集計ログに記録がなければ、最初からロック扱い
+function lockTurn(idx) {
+  const turn = Object.keys(periodLogs).find((t) =>
+    periodLogs[t].barChanges.some((c) => c.num === idx + 1 && String(c.action).startsWith("永久ロック")),
+  );
+  return Number(turn || 0);
+}
+// 最後に集計したラウンド（未集計なら 0）。現在の盤面は、このラウンド終了時点のもの
+function lastTallied() {
+  return Math.max(0, ...Object.keys(periodLogs).map(Number));
 }
 function _labelForBar(e, t) {
   // ナンバリングは外側が小さい: 最外周=0（不可視線あり時）/ 1、内側にいくほど大きい番号
@@ -346,10 +362,9 @@ async function _tryReconnect() {
       hideDisconnectModal(),
       curSession)
     )
-      try {
-        await selectSession(curSession.id);
-      } catch (e) {}
-    else loadSessions();
+      // 画面の内容が最新なので読み直さない。保存できていない集計だけを送り直す
+      await retryUnsavedLogs();
+    loadSessions();
   } catch (e) {}
 }
 function startConnectionMonitor() {
@@ -562,9 +577,36 @@ function restorePeriodLog(row) {
   if (!voteInputState[row.period] && Array.isArray(row.votes))
     voteInputState[row.period] = votesToInputState(row.votes);
 }
+// セッションと集計ログの最新をDBから取得する。一覧の内容は、開いたあとの保存を反映していない
+async function fetchSession(id) {
+  const [rows, logs] = await Promise.all([
+    sbFetch("amida_sessions?id=eq." + id + "&select=*"),
+    sbFetch("amida_period_logs?session_id=eq." + id + "&select=period,bars_after,results,votes&order=period.asc"),
+  ]);
+  if (!rows.length) throw new Error("セッションが見つかりません");
+  return { row: rows[0], logs: logs };
+}
+let _selectSeq = 0;
 async function selectSession(e) {
-  const t = sessions.find((t) => t.id === e);
+  let t = sessions.find((t) => t.id === e),
+    logs = [];
   if (!t) return;
+  const seq = ++_selectSeq;
+  if (hasUnsaved() && !(await saveUnsavedLogs())) {
+    if (!confirm("保存できていない集計があります。破棄してセッションを開きますか？")) return;
+    _unsavedLogs = {};
+  }
+  if (!e.startsWith("local_"))
+    try {
+      ({ row: t, logs } = await fetchSession(e));
+    } catch (e) {
+      addLog("err", "セッション読み込み失敗: " + e.message);
+      // 通信エラーのときは再接続の画面が出るので、重ねて警告しない
+      if (!_dcShown) alert("セッションを読み込めませんでした。\n\n詳細: " + e.message);
+      return;
+    }
+  // 読み込み中に別のセッションを開いたり、集計したりしたときは、古い内容で上書きしない
+  if (seq !== _selectSeq || hasUnsaved()) return;
   ((curSession = t), _LS.set("amida_last_session", e));
   const n = t.meta || {};
   ((rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {})),
@@ -595,26 +637,13 @@ async function selectSession(e) {
         ? n.chipHold.map((e) => (Array.isArray(e) ? [0, 1, 2].map((t) => parseInt(e[t]) || 0) : [0, 0, 0]))
         : players.map(() => [0, 0, 0])),
     (chipsConfirmed = !!n.chipsConfirmed));
-  if (
-    ((barsHistory = { 0: makeInitBars() }),
-    (periodLogs = {}),
-    (_manualBarLogs = {}),
-    (_amidaViewTurn = null),
-    (voteInputState = n.voteInputState || {}),
-    (lostRight = {}),
-    isRemoteSession())
-  )
-    try {
-      (
-        await sbFetch(
-          "amida_period_logs?session_id=eq." +
-            t.id +
-            "&select=period,bars_after,results,votes&order=period.asc",
-        )
-      ).forEach(restorePeriodLog);
-    } catch (e) {
-      addLog("warn", "ターン履歴復元失敗: " + e.message);
-    }
+  barsHistory = { 0: makeInitBars() };
+  periodLogs = {};
+  _manualBarLogs = {};
+  _amidaViewTurn = null;
+  voteInputState = n.voteInputState || {};
+  lostRight = {};
+  logs.forEach(restorePeriodLog);
   ((period = 1),
     (document.getElementById("sessionName").textContent = t.label),
     addLog("info", `セッション選択: ${t.label} (${players.length}人)`),
@@ -626,9 +655,13 @@ async function selectSession(e) {
     renderTurnPager(),
     loadSessions());
 }
-// DBに保存できるセッションを開いているか（未接続・ローカルセッションは対象外）
+// DBにあるセッションを開いているか（ローカルセッションは対象外）
+function isDbSession() {
+  return !!(curSession && !curSession.id.startsWith("local_"));
+}
+// いまDBに保存できるか
 function isRemoteSession() {
-  return !!(sbOK && curSession && !curSession.id.startsWith("local_"));
+  return !!(sbOK && isDbSession());
 }
 // 集計・解除のたびに変わる値。セッションの meta に保存する
 function voteMeta() {
@@ -640,11 +673,11 @@ function voteMeta() {
   };
 }
 // meta に変更を重ねて、fields（players・bars など）と一緒に保存する
-async function patchSession(fields, metaChanges) {
-  curSession.meta = { ...(curSession.meta || {}), ...metaChanges };
-  await sbFetch("amida_sessions?id=eq." + curSession.id, {
+async function patchSession(fields, metaChanges, session = curSession) {
+  session.meta = { ...(session.meta || {}), ...metaChanges };
+  await sbFetch("amida_sessions?id=eq." + session.id, {
     method: "PATCH",
-    body: JSON.stringify({ ...fields, meta: curSession.meta }),
+    body: JSON.stringify({ ...fields, meta: session.meta }),
   });
 }
 async function saveSession() {
@@ -674,21 +707,27 @@ async function saveSession() {
     addLog("err", "保存失敗: " + e.message);
   }
 }
+// 手動で直した盤面を保存する。発表ツールと最終結果は集計ログの盤面を使うので、そちらも直す
 async function saveBarState() {
-  if (curSession)
-    if (isRemoteSession()) {
-      setSbStatus("busy");
-      try {
-        (await sbFetch("amida_sessions?id=eq." + curSession.id, {
-          method: "PATCH",
-          body: JSON.stringify({ bars: [...bars] }),
-        }),
-          setSbStatus("ok"),
-          addLog("ok", "アミダ状態保存"));
-      } catch (e) {
-        (setSbStatus("err"), addLog("err", "保存失敗: " + e.message));
-      }
-    } else addLog("warn", "ローカルモード");
+  if (!curSession) return;
+  if (!isDbSession()) return void addLog("warn", "ローカルモード");
+  const turn = lastTallied();
+  // その集計自体が未保存なら、盤面ごと送り直す
+  if (hasUnsaved()) return void (await retryUnsavedLogs());
+  setSbStatus("busy");
+  try {
+    if (turn)
+      await sbFetch(`amida_period_logs?session_id=eq.${curSession.id}&period=eq.${turn}`, {
+        method: "PATCH",
+        body: JSON.stringify({ bars_after: [...bars] }),
+      });
+    await patchSession({ bars: [...bars] }, {});
+    setSbStatus("ok");
+    addLog("ok", "アミダ状態保存");
+  } catch (e) {
+    setSbStatus("err");
+    addLog("err", "保存失敗: " + e.message);
+  }
 }
 function deleteSession(e) {
   confirm2("このセッションを削除しますか？\nこの操作は取り消せません。", async () => {
@@ -709,6 +748,7 @@ function deleteSession(e) {
       curSession &&
         curSession.id === e &&
         ((curSession = null),
+        (_unsavedLogs = {}),
         (players = []),
         (bars = []),
         (medals = []),
@@ -790,7 +830,7 @@ function renderVote() {
     return `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${r}</div>\n      <div style="display:flex;gap:2px;align-items:center">\n        <select id="${t}_alpha" ${o} style="flex:1;min-width:0;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">${s ? "―" : "未"}</option>${n}\n        </select>\n        <select id="${t}_num" ${o} style="width:36px;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">-</option>${a}\n        </select>\n      </div>\n    </div>`;
   }
   const o = e
-      ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み・保存済み</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
+      ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み${isDbSession() ? (_unsavedLogs[period] ? '・<b style="color:var(--red)">未保存</b> <button class="btn btn-sm" onclick="retryUnsavedLogs()" style="font-size:11px">保存し直す</button>' : "・保存済み") : ""}</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
       : "",
     i = Array.from({ length: t }, (e, t) => t)
       .filter((e) => !isPhantom(players[e]))
@@ -833,9 +873,11 @@ function renderVote() {
 }
 async function unlockVote() {
   if (!periodLogs[period]) return;
+  const last = lastTallied();
+  if (last > period)
+    return void alert(`T${last} が集計済みです。盤面が食い違わないよう、T${last} から順に解除してください。`);
   if (!confirm(`T${period} の集計を解除しますか？\n横線への変更も元に戻ります。`)) return;
-  const prevBars = barsHistory[period - 1] || barsHistory[0] || Array(bars.length).fill(!0),
-    pre = periodLogs[period].preState;
+  const pre = periodLogs[period].preState;
   // この集計で加わった永久ロック・可視化・累積カウント・投票権喪失も巻き戻す
   if (pre) {
     barsLocked = [...(pre.barsLocked || [])];
@@ -846,20 +888,15 @@ async function unlockVote() {
     // 旧データ（preStateなし）でも、このターンの集計が生んだ投票権喪失は解除する
     lostRight = {};
   }
-  bars = [...prevBars];
-  barsHistory[period] = [...bars];
   delete periodLogs[period];
+  delete barsHistory[period];
+  // 集計直前の盤面に戻す。記録のない旧データは、直前に集計したラウンドの盤面を使う
+  bars = [...((pre && pre.bars) || barsHistory[lastTallied()] || barsHistory[0])];
   addLog("warn", `T${period} 集計解除 — 再編集可能（投票権喪失もリセット）`);
-  if (isRemoteSession())
-    try {
-      await sbFetch(`amida_period_logs?session_id=eq.${curSession.id}&period=eq.${period}`, {
-        method: "DELETE",
-      });
-      await patchSession({ bars: [...bars] }, voteMeta());
-      addLog("ok", `T${period} DBから削除完了`);
-    } catch (e) {
-      addLog("err", "解除保存失敗: " + e.message);
-    }
+  if (isDbSession()) {
+    _unsavedLogs[period] = null;
+    await saveUnsavedLogs();
+  }
   renderVote();
   renderAmida();
   renderTurnPager();
@@ -942,10 +979,14 @@ async function calcVotes() {
   // 二重集計ガード: 再集計で period_logs 重複・永久ロック誤発動が起きないようにする
   if (periodLogs[period])
     return void alert(`T${period} は集計済みです。やり直す場合は「集計解除」してから再集計してください。`);
+  const last = lastTallied();
+  if (last > period)
+    return void alert(`T${last} が集計済みです。T${period} を集計するには、先に T${last} から順に解除してください。`);
   const errors = findIncompleteVotes();
   if (errors.length) return void alert("入力エラー:\n" + errors.join("\n"));
   // 集計解除時に巻き戻すための集計前スナップショット
   const preState = {
+    bars: [...bars],
     barsLocked: [...barsLocked],
     barsHidden: [...barsHidden],
     voterEdgeMinusCount: { ...voterEdgeMinusCount },
@@ -970,7 +1011,15 @@ async function calcVotes() {
   barsHistory[period] = [...bars];
   periodLogs[period] = result;
   addLog("ok", `T${period}集計 — ${tally.log.length}件`);
-  if (isRemoteSession()) await savePeriodLog(tally.votes, result);
+  if (isDbSession()) {
+    _unsavedLogs[period] = {
+      period: period,
+      votes: tally.votes,
+      results: { ...result, lostRight: Object.keys(lostRight).map(Number) },
+      bars_after: [...bars],
+    };
+    await saveUnsavedLogs();
+  }
   document.getElementById("voteResultArea").innerHTML = "";
   renderVote();
   renderAmida();
@@ -1105,38 +1154,65 @@ function buildPlayerResults(tally) {
       }
     });
     if (!rows.length)
-      rows.push({ label: "未投票", barLabel: "", status: "次ターン投票権喪失", tone: "bad" });
+      rows.push(
+        tally.abstainers.includes(vote.player_idx)
+          ? { label: "未投票", barLabel: "", status: "次ターン投票権喪失", tone: "bad" }
+          : { label: "投票権なし", barLabel: "", status: "次ターンは投票可", tone: "warn" },
+      );
     results[vote.player_idx] = rows;
   });
   return results;
 }
-async function savePeriodLog(votes, result) {
+// 未保存の集計をDBに送る。全部保存できたら true。続けて呼ばれたときは順番に処理する
+let _saveQueue = Promise.resolve();
+function saveUnsavedLogs() {
+  return (_saveQueue = _saveQueue.then(_sendUnsavedLogs));
+}
+async function _sendUnsavedLogs() {
+  if (!hasUnsaved()) return !0;
+  const sending = { ..._unsavedLogs },
+    session = curSession,
+    turns = Object.keys(sending)
+      .map((t) => "T" + t)
+      .join("・");
   setSbStatus("busy");
   try {
-    await sbFetch("amida_period_logs", {
-      method: "POST",
-      body: JSON.stringify({
-        session_id: curSession.id,
-        period: period,
-        votes: votes,
-        results: { ...result, lostRight: Object.keys(lostRight).map(Number) },
-        bars_after: [...bars],
-      }),
+    const board = { bars: [...bars] },
+      meta = voteMeta();
+    for (const [turn, row] of Object.entries(sending)) {
+      // 途中で失敗したあとに送り直しても二重に残らないよう、先に消してから書く
+      await sbFetch(`amida_period_logs?session_id=eq.${session.id}&period=eq.${turn}`, { method: "DELETE" });
+      if (row)
+        await sbFetch("amida_period_logs", {
+          method: "POST",
+          body: JSON.stringify({ session_id: session.id, ...row }),
+        });
+    }
+    await patchSession(board, meta, session);
+    // 送っている間に集計し直した分は、未保存のまま残す
+    Object.keys(sending).forEach((t) => {
+      if (_unsavedLogs[t] === sending[t]) delete _unsavedLogs[t];
     });
-    await patchSession({ bars: [...bars] }, voteMeta());
     setSbStatus("ok");
-    _unsavedChanges = !1;
-    addLog("ok", "Supabase保存完了");
+    addLog("ok", `${turns} Supabase保存完了`);
+    return !hasUnsaved();
   } catch (e) {
     setSbStatus("err");
     addLog("err", "保存失敗: " + e.message);
-    // 保存失敗はログだけだと見落とすため明示的に警告する（ローカルには集計結果が残っている）
+    // 保存失敗はログだけだと見落とすため明示的に警告する（画面には集計結果が残っている）
     alert(
-      `⚠ T${period} の集計結果を Supabase に保存できませんでした。\nこのままリロードすると集計が失われます。接続を確認して再度お試しください。\n\n詳細: ` +
+      `⚠ ${turns} の集計（または集計解除）を Supabase に保存できませんでした。\n内容は画面に残っています。保存できるまで、この画面を閉じたり再読み込みしたりしないでください。\n接続が戻ると自動で保存し直します。保存されないときは、「アミダ管理」の「状態保存」を押してください。\n\n詳細: ` +
         e.message,
     );
-    _unsavedChanges = !0;
+    return !1;
   }
+}
+async function retryUnsavedLogs() {
+  await saveUnsavedLogs();
+  if (!players.length) return;
+  // 入力途中の票を残したまま、「未保存」の表示だけを更新する
+  saveVoteInputState();
+  renderVote();
 }
 function renderTurnPager() {
   const e = totalTurns || 5;
@@ -1309,7 +1385,7 @@ function _getAliveBarsByLevel(barStates, seats, rows) {
   return list.sort((a, b) => b.level - a.level);
 }
 // 席 start から中心へ向かうルート。通った横線と、縦線の区間（"席:区間"）を返す
-function traceRouteStatic(barStates, start, seats) {
+function traceRouteStatic(barStates, start, seats, turn) {
   const rows = Math.ceil(barStates.length / seats),
     contact = (seat, idx) => _getSpokeBars(seat, seats, rows).findIndex((b) => b.idx === idx),
     usedBars = new Set(),
@@ -1320,7 +1396,7 @@ function traceRouteStatic(barStates, start, seats) {
   let seat = start,
     segment = 0;
   for (const bar of _getAliveBarsByLevel(barStates, seats, rows)) {
-    if (isHidden(bar.idx) || isLocked(bar.idx)) continue;
+    if (isHidden(bar.idx) || isLocked(bar.idx, turn)) continue;
     const left = (seat - 1 + seats) % seats;
     if (bar.sector !== seat && bar.sector !== left) continue;
     const next = bar.sector === seat ? (seat + 1) % seats : left;
@@ -1361,16 +1437,17 @@ function svgLine({ x1, y1, x2, y2 }, attrs) {
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${attrs}/>`;
 }
 // interactive: 横線のクリックや、名札へのマウス操作を有効にする
-function drawAmidaSVG(barStates, interactive) {
+// turn: 何ラウンド終了時点の盤面か（永久ロックの表示に使う。省略時は現在）
+function drawAmidaSVG(barStates, interactive, turn) {
   const seats = players.length,
     rows = Math.ceil(barStates.length / seats);
   let svg = "";
   for (let seat = 0; seat < seats; seat++) svg += drawSpoke(seat, seats, rows);
   barStates.forEach((alive, idx) => {
-    svg += drawBar(idx, alive, seats, rows, interactive);
+    svg += drawBar(idx, alive, seats, rows, interactive, turn);
   });
   for (let seat = 0; seat < seats; seat++)
-    svg += drawPlayerLabel(seat, seats, traceRouteStatic(barStates, seat, seats).bars.size, interactive);
+    svg += drawPlayerLabel(seat, seats, traceRouteStatic(barStates, seat, seats, turn).bars.size, interactive);
   svg += '<circle cx="0" cy="0" r="6" fill="#e24b4a"/>';
   if (interactive)
     svg +=
@@ -1399,9 +1476,9 @@ function drawSpoke(seat, seats, rows) {
     );
   return svg;
 }
-function drawBar(idx, alive, seats, rows, interactive) {
+function drawBar(idx, alive, seats, rows, interactive, turn) {
   const label = _labelForBar(idx, seats),
-    locked = isLocked(idx);
+    locked = isLocked(idx, turn);
   // 不可視線は投票（プラスカードでの可視化）があるまで描画しない。0番は消えているときも描かない
   if (isHidden(idx) || (!alive && !locked && "0" === label.slice(1))) return "";
   const g = barGeometry(idx, seats, rows),
@@ -1479,14 +1556,18 @@ function _updateAmidaBarCount(e, t) {
 }
 function renderAmida() {
   if (!players.length) return;
+  lockedPlayerIdx = -1;
   document.getElementById("amidaSvg").innerHTML = drawAmidaSVG(bars, !0);
   _updateAmidaBarCount(bars, "");
   renderBarGrid();
 }
 function renderAmidaWithBars(barStates, turn) {
   if (!players.length) return;
+  // クリックで変わるのは現在の盤面なので、同じ盤面を表示しているときだけ操作できるようにする
+  const isCurrent = turn >= lastTallied() && barStates.every((alive, idx) => alive === bars[idx]);
+  lockedPlayerIdx = -1;
   document.getElementById("amidaSvg").innerHTML =
-    drawAmidaSVG(barStates, turn === period || 0 === turn) +
+    drawAmidaSVG(barStates, isCurrent && (turn === period || 0 === turn), turn) +
     `<text x="0" y="-330" text-anchor="middle" font-size="13" fill="#5a5a56" letter-spacing="2">${0 === turn ? "初期状態" : `T${turn}の状態`}</text>`;
   _updateAmidaBarCount(barStates, 0 === turn ? "初期 " : `T${turn} `);
 }
@@ -1516,7 +1597,8 @@ let lockedPlayerIdx = -1;
 function playerHover(pi, on) {
   const svg = document.getElementById("amidaSvg");
   if (!svg) return;
-  if (on && lockedPlayerIdx >= 0 && lockedPlayerIdx !== pi) return;
+  // クリックで固定している間は、固定した席の強調を保つ
+  if (lockedPlayerIdx >= 0 && !(on && lockedPlayerIdx === pi)) return;
   const seats = players.length,
     lastSegment = 2 * Math.ceil(bars.length / seats) + 1,
     color = "#00d4ff",
@@ -1558,7 +1640,9 @@ function playerClick(pi) {
     lockedPlayerIdx = -1;
     return playerHover(pi, !1);
   }
-  if (lockedPlayerIdx >= 0) playerHover(lockedPlayerIdx, !1);
+  const prev = lockedPlayerIdx;
+  lockedPlayerIdx = -1;
+  if (prev >= 0) playerHover(prev, !1);
   lockedPlayerIdx = pi;
   playerHover(pi, !0);
 }
@@ -1590,7 +1674,11 @@ function renderBarGrid() {
     `\n    <table style="border-collapse:collapse;width:100%">\n      <thead><tr><th style="padding:3px 6px;font-size:10px;color:var(--text2);">#</th>${n}</tr></thead>\n      <tbody>${r}</tbody>\n    </table>`;
 }
 function toggleBar(e) {
-  ((bars[e] = !bars[e]), (barsHistory[period] = [...bars]));
+  const turn = lastTallied();
+  bars[e] = !bars[e];
+  // 現在の盤面は、最後に集計したラウンドの結果にあたる
+  if (turn) barsHistory[turn] = [...bars];
+  if (_unsavedLogs[turn]) _unsavedLogs[turn] = { ..._unsavedLogs[turn], bars_after: [...bars] };
   const t = `${barLabel(e, players.length)} ${bars[e] ? "復活" : "消去"}（手動）`;
   (addLog("info", t),
     ((_manualBarLogs[period] = _manualBarLogs[period] || []).push({ t: ts(), msg: t })),
