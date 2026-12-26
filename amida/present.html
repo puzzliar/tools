@@ -455,6 +455,10 @@ function openSessionPicker() {
 function closeSessionPicker() {
   session && (document.getElementById("sessionOverlay").style.display = "none");
 }
+// 場所決め投票の制限時間（秒）。1回目は5分、2・3回目は8分
+function placeRoundSec(round) {
+  return 60 * (1 === round ? 5 : 8);
+}
 function buildSlides() {
   slides = [];
   const e = [
@@ -495,7 +499,7 @@ function buildSlides() {
     let i = !1;
     for (let e = 1; e <= t && !i; e++) {
       (slides.push({ type: "place-init", round: e }),
-        slides.push({ type: "place-timer", round: e, durationSec: 1 === e ? 600 : 300 }),
+        slides.push({ type: "place-timer", round: e, durationSec: placeRoundSec(e) }),
         n || slides.push({ type: "place-pre-result", round: e }));
       const t = placeHistory.find((t) => t.round === e);
       if (t) {
@@ -1580,7 +1584,7 @@ function renderSlide() {
     }
     case "place-timer": {
       const i = e.round || 1,
-        s = e.durationSec || (1 === i ? 600 : 300),
+        s = e.durationSec || placeRoundSec(i),
         a = Math.floor(s / 60);
       ((n.style.background = "var(--bg0)"),
         (t.style.padding = "0"),
