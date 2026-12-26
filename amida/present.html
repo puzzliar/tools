@@ -944,65 +944,102 @@ function _pokerChipSVG(e, t) {
     "",
   )}</g>\n\x3c!-- 内側円 --\x3e\n<circle cx="0" cy="0" r="34" fill="none" stroke="${n}" stroke-width="1"/>\n<circle cx="0" cy="0" r="32" fill="url(#chipInner)"/>\n\x3c!-- 中央 L$ マーク --\x3e\n<text x="0" y="3" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="${i}" font-family="serif" letter-spacing="-1">L$</text>\n\x3c!-- 上下の星アクセント --\x3e\n<text x="0" y="-22" text-anchor="middle" font-size="9" fill="${i}" opacity=".8">★</text>\n<text x="0" y="29" text-anchor="middle" font-size="9" fill="${i}" opacity=".8">★</text>\n</svg>`;
 }
-function _ruleCardSVG(e) {
-  const t = "#b88a3e",
-    n = e.titleColor || "#e8d5a8",
-    i = e.iconKind,
-    s = "plus" === i ? "#3dffa0" : "minus" === i ? "#b03c39" : "#9c2f2d",
-    a = (() => {
-      const e = [],
-        n = [
-          { cx: 48, top: 22, bottom: 120 },
-          { cx: 104, top: 22, bottom: 120 },
-          { cx: 160, top: 22, bottom: 120 },
-          { cx: 216, top: 22, bottom: 120 },
-        ];
-      for (const i of n) {
-        const n = i.cx - 10,
-          s = i.cx + 10,
-          a = (i.top + i.bottom) / 2;
-        (e.push(
-          `<line x1="${n}" y1="${i.top}" x2="${n}" y2="${i.bottom}" stroke="${t}" stroke-width="2.2"/>`,
-        ),
-          e.push(
-            `<line x1="${s}" y1="${i.top}" x2="${s}" y2="${i.bottom}" stroke="${t}" stroke-width="2.2"/>`,
-          ),
-          e.push(`<line x1="${n}" y1="${a}" x2="${s}" y2="${a}" stroke="${t}" stroke-width="2"/>`));
-      }
-      return `<g opacity=".18">${e.join("")}</g>`;
-    })();
-  let r = "";
-  r =
-    "plus" === i
-      ? `\n<circle cx="0" cy="0" r="36" fill="#0d2010" stroke="${t}" stroke-width="2"/>\n<line x1="-15" y1="-20" x2="-15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="15" y1="-20" x2="15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="-15" y1="0" x2="15" y2="0" stroke="${t}" stroke-width="2.4"/>\n<line x1="0" y1="-13" x2="0" y2="13" stroke="#3dffa0" stroke-width="5" stroke-linecap="round"/>\n<line x1="-8" y1="0" x2="8" y2="0" stroke="#3dffa0" stroke-width="5" stroke-linecap="round"/>`
-      : "minus" === i
-        ? `\n<circle cx="0" cy="0" r="36" fill="#100806" stroke="${t}" stroke-width="2"/>\n<line x1="-15" y1="-20" x2="-15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="15" y1="-20" x2="15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="-15" y1="0" x2="15" y2="0" stroke="${t}" stroke-width="2.4"/>\n<line x1="-12" y1="-12" x2="12" y2="12" stroke="#d42a2a" stroke-width="5" stroke-linecap="round"/>\n<line x1="12" y1="-12" x2="-12" y2="12" stroke="#d42a2a" stroke-width="5" stroke-linecap="round"/>`
-        : `\n<circle cx="0" cy="0" r="36" fill="#1a0d0a" stroke="${t}" stroke-width="2"/>\n<line x1="-15" y1="-20" x2="-15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="15" y1="-20" x2="15" y2="20" stroke="${t}" stroke-width="2.4"/>\n<line x1="-15" y1="0" x2="15" y2="0" stroke="${t}" stroke-width="2.4"/>\n<circle cx="0" cy="0" r="9" fill="#3a0808" opacity=".8"/>`;
-  const o = (e, n, i, s) =>
-    `<path d="M ${e - 12 * i} ${n} L ${e} ${n + 14 * s} L ${e + 12 * i} ${n}" fill="none" stroke="${t}" stroke-width="1.4"/>`;
-  let l = "";
-  if ("place" === i) {
-    const n = 125.84,
-      i = 26 + (n - 26) / 2;
-    l = `\n<rect x="26" y="312" width="208" height="86" rx="8" fill="#ffffff" stroke="${t}" stroke-width="1.4"/>\n<line x1="${n.toFixed(1)}" y1="322" x2="${n.toFixed(1)}" y2="388" stroke="#1a1a1a" stroke-width="1.1"/>\n<text x="${i.toFixed(1)}" y="356" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#1a1a1a" font-family="serif" font-weight="600">${e.inputLabel || "希望の場所"}</text>`;
-  } else
-    l = `\n<rect x="26" y="312" width="208" height="86" rx="8" fill="#ffffff" stroke="${t}" stroke-width="1.4"/>\n<text x="130" y="356" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#1a1a1a" font-family="serif" font-weight="600">${e.inputLabel || "番号"}</text>`;
-  const d = "place" === i ? `<path d="M 126 234 L 130 230 L 134 234 L 130 238 Z" fill="${s}"/>` : "",
-    c = `<line x1="46.8" y1="394" x2="213.2" y2="394" stroke="${t}" stroke-width="0.9"/>`,
-    p = "place" === i ? `<path d="M 126 394 L 130 390 L 134 394 L 130 398 Z" fill="${s}"/>` : "",
-    u = ((e, t) => {
-      if (!e) return [];
-      const n = [];
-      let i = "";
-      for (const s of e) ((i += s), i.length >= t && (n.push(i), (i = "")));
-      return (i && n.push(i), n);
-    })(e.desc || "", "place" === i ? 13 : 14)
-      .map(
-        (e, t) =>
-          `<text x="130" y="${266 + 16 * t}" text-anchor="middle" font-size="11" fill="#e8e4d8" font-family="serif">${e}</text>`,
-      )
-      .join("");
-  return `<svg class="rcd-card" viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">\n\x3c!-- 黒地 --\x3e\n<rect x="0" y="0" width="260" height="420" rx="6" fill="#0a0a09"/>\n\x3c!-- 背景のH字ラダー --\x3e\n${a}\n\x3c!-- 二重金縁 --\x3e\n<rect x="8" y="8" width="244" height="404" rx="4" fill="none" stroke="${t}" stroke-width="1.4"/>\n<rect x="14" y="14" width="232" height="392" rx="3" fill="none" stroke="${t}" stroke-width="0.6" opacity=".55"/>\n\x3c!-- 四隅装飾 --\x3e\n${o(28, 28, 1, 1)}\n${o(232, 28, -1, 1)}\n${o(28, 392, 1, -1)}\n${o(232, 392, -1, -1)}\n\x3c!-- 中央エンブレム --\x3e\n<g transform="translate(130, 90)">${r}</g>\n\x3c!-- タイトル --\x3e\n<text class="rcd-title" x="130" y="186" text-anchor="middle" font-size="22" fill="${n}" font-family="serif" font-weight="600" letter-spacing="1.5">${e.title}</text>\n\x3c!-- ハイライン --\x3e\n<line x1="46.8" y1="234" x2="213.2" y2="234" stroke="${s}" stroke-width="1.4"/>\n${d}\n\x3c!-- 説明文（改行対応） --\x3e\n${u}\n\x3c!-- 入力欄 --\x3e\n${l}\n\x3c!-- 底辺アクセント --\x3e\n${c}\n${p}\n</svg>`;
+// ルール説明用の投票カード。印刷物（55×91mm・○付け式）と同じ配置で描く。
+// kind: "place"（場所決め） / "minus" / "plus"
+const RULE_CARDS = {
+  place: {
+    title: "場所決め投票カード",
+    titleSize: 10,
+    accent: "#9c2f2d",
+    desc: ["希望の場所を1つ選び、", "アルファベットに○をつけてください。"],
+    gridLabel: "希望の場所",
+    rowH: 23.4,
+    hasNumber: !1,
+  },
+  minus: {
+    title: "マイナスカード",
+    titleSize: 11.5,
+    accent: "#b03c39",
+    desc: ["消したい横線のアルファベットに○をつけ、", "数字をご記入ください。"],
+    gridLabel: "アルファベット",
+    rowH: 17,
+    hasNumber: !0,
+  },
+  plus: {
+    title: "プラスカード",
+    titleSize: 11.5,
+    accent: "#3c9a55",
+    desc: ["復活させたい横線のアルファベットに○をつけ、", "数字をご記入ください。"],
+    gridLabel: "アルファベット",
+    rowH: 17,
+    hasNumber: !0,
+  },
+};
+function _ruleCardSVG(kind) {
+  const card = RULE_CARDS[kind],
+    gold = "#c79a4b",
+    ink = "#1a1a1a",
+    cx = 78,
+    // 端末のフォントが違っても枠からはみ出さないよう、textLength で幅を固定する
+    text = (str, x, y, size, fill, opt = "") =>
+      `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${opt}>${str}</text>`,
+    centered = (str, y, size, fill) =>
+      text(str, cx, y, size, fill, `text-anchor="middle" textLength="${str.length * size}" lengthAdjust="spacingAndGlyphs"`),
+    line = (x1, y1, x2, y2, stroke, width, opt = "") =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${opt}/>`,
+    box = (y, h) =>
+      `<rect x="17.7" y="${y}" width="120.5" height="${h}" rx="3.4" fill="#fff" stroke="${gold}" stroke-width="1.2"/>`,
+    corner = (x, y, sx, sy) =>
+      `<path transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 19C2 14 4 10 4.5 3.5C9 4 13 2 17.5 0M4.5 13C9 13 12 9 13.5 3.5" fill="none" stroke="${gold}" stroke-width=".9"/>`;
+  const ladders = [32, 74, 116]
+    .map((x, i) => {
+      const y = [48, 43, 52][i];
+      return [line(x - 10, 27, x - 10, 57, "#fff", 2), line(x + 10, 27, x + 10, 57, "#fff", 2), line(x - 10, y, x + 10, y, "#fff", 2)].join("");
+    })
+    .join("");
+  const mark = {
+    place: "",
+    minus: `<path d="M-4.4 -4.8L4.4 4.4M4.4 -4.8L-4.4 4.4" stroke="#c8323a" stroke-width="1.7"/>`,
+    plus: `<path d="M-4.7 0H4.7M0 -4.8V4.8" stroke="#3dbb62" stroke-width="1.7"/>`,
+  }[kind];
+  const emblem = `<g transform="translate(${cx} 28.2)" fill="none"><circle r="11.7" fill="#0a0a09" stroke="${gold}" stroke-width=".7"/><circle r="8" fill="${card.accent}" opacity=".35"/><path d="M-5.2 -8V8M5.2 -8V8M-5.2 -3.3H5.2M-5.2 1.4H5.2M-5.2 5H5.2" stroke="#e0b866" stroke-width="1"/>${mark}</g>`;
+  const gridX = 22.7,
+    gridY = 123.2,
+    cellW = 110.5 / 4,
+    gridH = 4 * card.rowH;
+  let grid = "";
+  for (let i = 0; i < 5; i++)
+    grid +=
+      line(gridX, gridY + i * card.rowH, gridX + 110.5, gridY + i * card.rowH, "#b5b5b5", 0.35) +
+      line(gridX + i * cellW, gridY, gridX + i * cellW, gridY + gridH, "#b5b5b5", 0.35);
+  const letterSize = card.hasNumber ? 10.5 : 12.5;
+  for (let i = 0; i < 16; i++)
+    grid += text(
+      ALPHA[i],
+      (gridX + ((i % 4) + 0.5) * cellW).toFixed(2),
+      (gridY + (Math.floor(i / 4) + 0.5) * card.rowH + 0.36 * letterSize).toFixed(2),
+      letterSize,
+      ink,
+      'text-anchor="middle"',
+    );
+  return `<svg class="rcd-card" viewBox="0 0 156 258" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="'Hiragino Mincho ProN','Yu Mincho','游明朝','Noto Serif JP',serif" font-weight="500" role="img" aria-label="${card.title}">
+<rect width="156" height="258" rx="3" fill="#050605"/>
+<g opacity=".09">${ladders}</g>
+<rect x="8.8" y="8.8" width="138" height="240" fill="none" stroke="${gold}" stroke-width="1"/>
+${corner(11.8, 11.6, 1, 1)}${corner(143.8, 11.6, -1, 1)}${corner(11.8, 246, 1, -1)}${corner(143.8, 246, -1, -1)}
+${emblem}
+${centered(card.title, 54, card.titleSize, "#d3b15c")}
+${line(36, 60.5, 120, 60.5, card.accent, 0.6)}
+${centered(card.desc[0], 70, 5.7, "#e8d5a8")}
+${centered(card.desc[1], 78, 5.7, "#e8d5a8")}
+${box(82.6, 22)}
+${text("プレイヤーNo.", 24, 96, 6.8, ink)}
+${box(109.4, 113.6)}
+${centered(`${card.gridLabel}（1つだけ○）`, 119.3, 6, ink)}
+${grid}
+${card.hasNumber ? text("数字", 24, 210.5, 6.8, ink) : ""}
+${line(37, 233.3, 119, 233.3, gold, 0.5)}
+</svg>`;
 }
 function _ruleAmidaSVG(e, t, n) {
   const i = 160,
@@ -1392,15 +1429,9 @@ function renderRuleSlide(e) {
         0,
         "場所決め投票",
         "new" === rulesConfig.ruleVersion
-          ? "配布された投票カードに <em>プレイヤー番号と希望のアルファベット位置を1文字</em> 記入。<br>競合は無効・<em>再投票は1回のみ</em>、決まらなければランダム割当。"
-          : "配布された投票カードに <em>プレイヤー番号と希望のアルファベット位置を1文字</em> 記入。<br>競合は無効・再投票（最大3回）、最終的にランダム割当。",
-        _ruleCardSVG({
-          title: "場所決め投票カード",
-          titleColor: "#e8d5a8",
-          iconKind: "place",
-          desc: "希望の場所を1つ選び、アルファベットを1文字でご記入ください。",
-          inputLabel: "希望の場所",
-        }),
+          ? "投票カードに <em>プレイヤーNo.を記入</em> し、希望の場所の <em>アルファベット1つに○</em> をつけます。<br>競合は無効・<em>再投票は1回のみ</em>、決まらなければランダム割当。"
+          : "投票カードに <em>プレイヤーNo.を記入</em> し、希望の場所の <em>アルファベット1つに○</em> をつけます。<br>競合は無効・再投票（最大3回）、最終的にランダム割当。",
+        _ruleCardSVG("place"),
       );
     case "phantom":
       return a(
@@ -1428,22 +1459,22 @@ function renderRuleSlide(e) {
         e
           ? `各プレイヤーに <em>マイナスカード ${minusCardCount || 3}枚</em> が配布されます。<br><em>プラスカードは初期配布されず</em>、ディーラーに <em>マイナスカード2枚を渡すと1枚と交換</em> できます。`
           : `各プレイヤーに <em>マイナスカード ${minusCardCount || 3}枚</em> と <em>プラスカード ${plusCardCount || 1}枚</em> が配布されます。<br>これらを使ってアミダの横棒を変化させ、自分のルートを最短にしましょう。`,
-        `<div style="display:flex;gap:clamp(16px,3vw,42px);align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%">\n<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(160px,22vw,220px)">\n<div style="width:100%">${_ruleCardSVG({ title: "マイナスカード", titleColor: "#e8d5a8", iconKind: "minus", desc: "消したい横線の番号をご記入ください。", inputLabel: "番号" })}</div>\n<div style="font-size:clamp(14px,1.8vw,20px);color:var(--red);font-weight:700">× ${minusCardCount || 3}枚</div>\n</div>\n<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(160px,22vw,220px)">\n<div style="width:100%">${_ruleCardSVG({ title: "プラスカード", titleColor: "#e8d5a8", iconKind: "plus", desc: "復活させたい横線の番号をご記入ください。", inputLabel: "番号" })}</div>\n${t}\n</div>\n</div>`,
+        `<div style="display:flex;gap:clamp(16px,3vw,42px);align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%">\n<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(140px,min(29vh,38vw),330px)">\n<div style="width:100%">${_ruleCardSVG("minus")}</div>\n<div style="font-size:clamp(14px,1.8vw,20px);color:var(--red);font-weight:700">× ${minusCardCount || 3}枚</div>\n</div>\n<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(140px,min(29vh,38vw),330px)">\n<div style="width:100%">${_ruleCardSVG("plus")}</div>\n${t}\n</div>\n</div>`,
       );
     }
     case "minus":
       return a(
         0,
         "マイナスカード ― 横棒を消す",
-        "指定した <em>番号の横棒</em> をアミダから消去します。<br>同じ番号を複数人が指定した場合の処理は次のスライドで説明します。",
-        `<div style="width:clamp(180px,26vw,260px);max-height:55vh">${_ruleCardSVG({ title: "マイナスカード", titleColor: "#e8d5a8", iconKind: "minus", desc: "消したい横線の番号をご記入ください。", inputLabel: "番号" })}</div>`,
+        "消したい横棒の <em>アルファベットに○</em> をつけ、<em>数字を記入</em> すると、その横棒が消えます。<br>同じ番号を複数人が指定した場合の処理は次のスライドで説明します。",
+        `<div style="width:clamp(180px,34vh,420px)">${_ruleCardSVG("minus")}</div>`,
       );
     case "plus":
       return a(
         0,
         "プラスカード ― 横棒を復活させる",
-        "<em>消されている</em> 横棒の番号を指定すると、その横棒が復活します。<br>各プレイヤー1枚しかない貴重なカードです。",
-        `<div style="width:clamp(180px,26vw,260px);max-height:55vh">${_ruleCardSVG({ title: "プラスカード", titleColor: "#e8d5a8", iconKind: "plus", desc: "復活させたい横線の番号をご記入ください。", inputLabel: "番号" })}</div>`,
+        "<em>消されている</em> 横棒の <em>アルファベットに○</em> をつけ、<em>数字を記入</em> すると、その横棒が復活します。<br>各プレイヤー1枚しかない貴重なカードです。",
+        `<div style="width:clamp(180px,34vh,420px)">${_ruleCardSVG("plus")}</div>`,
       );
     case "collision":
       return a(
