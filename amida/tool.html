@@ -1864,13 +1864,13 @@ function buildItemList({ players: n, shows, minus, place, staff, spareRate }) {
     {
       title: "プレイヤーに渡すもの",
       items: [
-        item("ネームプレート", sets, 0, "枚", false, "必須", "ルール", `No.1〜${sets}を各1枚（${setNote}）`),
+        item("番号プレート", sets, 0, "枚", false, "必須", "ルール", `No.1〜${sets}を各1枚（${setNote}）`),
         item("メダル", sets * n, sets, "枚", false, "必須", "ルール", `No.1〜${sets}を各${n + 1}枚（配布${n}枚＋予備1枚）`),
         item("マイナスカード", sets * minus, spare(sets * minus), "枚", true, "必須", "ルール", `${minus}枚 ×（${setNote}）`),
         item("場所決め投票カード", sets * place, spare(sets * place), "枚", true, "必須", "要確認", `${place}枚 ×（${setNote}）。投票は最大3回`),
         item("ルールブック", sets + staff, 0, "部", true, "必須", "制作データ", `${setNote}＋スタッフ${staff}人。回収して使い回すなら1公演分でよい`),
         item("ボールペン", n, spare(n), "本", false, "必須", "推定", "カードの記入用。1人1本"),
-        item("アイテム用ポーチ", sets, 0, "個", false, "推奨", "推定", "メダルとカードの保管・配布用。1人1個"),
+        item("サコッシュ", sets, 0, "個", false, "必須", "ルール", "メダルとカードの保管・配布用。1人1個"),
       ],
     },
     {
