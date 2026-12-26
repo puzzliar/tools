@@ -63,7 +63,7 @@ tools/（リポジトリ直下）
    ├─ tool.html     # 集計ツール
    ├─ present.html  # 発表ツール
    ├─ medals/       # メダル画像
-   ├─ AUTH_SETUP.md / setup_auth.sql
+   ├─ AUTH_SETUP.md / setup_auth.sql / setup_session_kind.sql
    └─ README.md     # このファイル
 ```
 
