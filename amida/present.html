@@ -1428,9 +1428,7 @@ function renderRuleSlide(e) {
       return a(
         0,
         "場所決め投票",
-        "new" === rulesConfig.ruleVersion
-          ? "投票カードに <em>プレイヤーNo.を記入</em> し、希望の場所の <em>アルファベット1つに○</em> をつけます。<br>競合は無効・<em>再投票は1回のみ</em>、決まらなければランダム割当。"
-          : "投票カードに <em>プレイヤーNo.を記入</em> し、希望の場所の <em>アルファベット1つに○</em> をつけます。<br>競合は無効・再投票（最大3回）、最終的にランダム割当。",
+        "投票カードに <em>プレイヤーNo.を記入</em> し、希望の場所の <em>アルファベット1つに○</em> をつけます。<br>競合は無効・再投票。<em>投票は最大3回</em> で、決まらなければランダム割当。",
         _ruleCardSVG("place"),
       );
     case "phantom":
@@ -1533,7 +1531,7 @@ function renderRuleSlide(e) {
         0,
         "禁止事項",
         "以下の行為は禁止とし、違反は <em>ペナルティ・退場・失格</em> の対象となります。",
-        `<div class="proh-list">\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">ボード、ネームプレート、換金アイテムの破壊・改造</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">投票用紙の偽造・複製</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">契約書や外部契約、ゲーム外での金銭・物品の授受</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">暴力行為・過度な煽り・中傷・窃盗</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">ディーラーや運営を欺く行為・進行妨害</div></div>\n${"new" === rulesConfig.ruleVersion ? '<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">プレイ中にネームプレートを外す／他者から確認できないようにする</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">自分の利益を度外視して特定プレイヤーを勝たせようとする行為</div></div>' : ""}\n</div>`,
+        `<div class="proh-list">\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">ボード、番号プレート、換金アイテムの破壊・改造</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">投票用紙の偽造・複製</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">契約書や外部契約、ゲーム外での金銭・物品の授受</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">暴力行為・過度な煽り・中傷・窃盗</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">ディーラーや運営を欺く行為・進行妨害</div></div>\n${"new" === rulesConfig.ruleVersion ? '<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">プレイ中に番号プレートを外す／他者から確認できないようにする</div></div>\n<div class="proh-item"><div class="proh-icon">✕</div><div class="proh-text">自分の利益を度外視して特定プレイヤーを勝たせようとする行為</div></div>' : ""}\n</div>`,
       );
     case "dealer":
       return a(
