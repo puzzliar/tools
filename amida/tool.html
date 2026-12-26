@@ -2274,7 +2274,7 @@ function nextPlaceRound() {
     (placeTimerRunning = !1),
     addPlaceLog(
       "info",
-      `ラウンド${placeRound}開始${rulesConfig.placeReVoteOnce ? " (新ルール: 再投票はこのラウンドが最終)" : ""}`,
+      `ラウンド${placeRound}開始${placeRound >= 3 ? " (このラウンドが最終)" : ""}`,
     ),
     renderPlacePanel());
 }
