@@ -13,6 +13,7 @@
 | `amida/` | 削減アミダクジ（集計 `tool.html`・発表 `present.html`）。Supabase と Google ログイン（承認制）を使う。オーナーが直接更新しているので、頼まれない限り触らない。ログイン設定は `amida/AUTH_SETUP.md` |
 | `sugoroku/` | 制限すごろく（集計 `index.html`・発表 `display.html`、`display.html?rules` でルール説明スライド） |
 | `bingo/` | 強奪ビンゴ（集計 `index.html`・発表 `display.html`） |
+| `ai-viewer/` | AIファイルビューア（印刷データ .ai の確認用。ゲームの運営ツールではない）。PDF.js を `vendor/pdfjs/` に同梱。仕組みと制限は `ai-viewer/README.md` |
 | `test/<ツール>/` | ルールエンジンのテスト（`npm test`） |
 
 ツールを追加するときは `<ツール名>/` フォルダを作り、`index.html` にカードを1枚、`README.md` の一覧に1行足す。
