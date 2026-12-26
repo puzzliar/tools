@@ -1867,7 +1867,7 @@ function buildItemList({ players: n, shows, minus, place, staff, spareRate }) {
         item("番号プレート", sets, 0, "枚", false, "必須", "ルール", `No.1〜${sets}を各1枚（${setNote}）`),
         item("メダル", sets * n, sets, "枚", false, "必須", "ルール", `No.1〜${sets}を各${n + 1}枚（配布${n}枚＋予備1枚）`),
         item("マイナスカード", sets * minus, spare(sets * minus), "枚", true, "必須", "ルール", `${minus}枚 ×（${setNote}）`),
-        item("場所決め投票カード", sets * place, spare(sets * place), "枚", true, "必須", "要確認", `${place}枚 ×（${setNote}）。投票は最大3回`),
+        item("場所決め投票カード", sets * place, spare(sets * place), "枚", true, "必須", "ルール", `${place}枚 ×（${setNote}）。投票は最大3回`),
         item("ルールブック", sets + staff, 0, "部", true, "必須", "制作データ", `${setNote}＋スタッフ${staff}人。回収して使い回すなら1公演分でよい`),
         item("ボールペン", n, spare(n), "本", false, "必須", "推定", "カードの記入用。1人1本"),
         item("サコッシュ", sets, 0, "個", false, "必須", "ルール", "メダルとカードの保管・配布用。1人1個"),
@@ -1880,13 +1880,15 @@ function buildItemList({ players: n, shows, minus, place, staff, spareRate }) {
         item("進行・裁定資料", staff, 0, "部", false, "必須", "推定", "ルール・想定質問の印刷。運営のみ"),
         item("投票箱", 1, 0, "個", false, "推奨", "推定", "場所決め投票カードの回収用。本戦カードは手渡し"),
         item("回収カード用の封筒", 3 + totalTurns, 0, "枚", true, "推奨", "推定", `場所決め3回＋本戦${totalTurns}ターン。集計の見直し用に分けて保管`),
+        item("プロジェクター", 1, 0, "台", false, "必須", "ツール", "発表ツールの表示用。大型モニターがある会場では不要"),
+        item("プロジェクタースクリーン", 1, 0, "台", false, "必須", "ツール", "発表ツールの投影用。会場備品を確認"),
+        item("テーブルクロス", 1, 0, "枚", false, "必須", "推定", "集計用テーブル1台につき1枚"),
       ],
     },
     {
       title: "機材・会場",
       items: [
         item("ノートPC", 1, 1, "台", false, "必須", "ツール", "集計ツールと発表ツールを開く"),
-        item("プロジェクターまたは大型モニター", 1, 0, "台", false, "必須", "ツール", "発表ツールの表示用"),
         item("映像ケーブル（HDMIなど）", 1, 1, "本", false, "必須", "推定", "PCの端子に合う変換アダプタも確認"),
         item("インターネット回線", 1, 1, "回線", false, "必須", "ツール", "両ツールとも通信が必要。予備はスマホのテザリングなど"),
         item("電源タップ", 1, 1, "個", false, "必須", "推定", "PC・モニター用"),
@@ -1921,8 +1923,7 @@ function readItemConditions() {
 function renderItems() {
   const c = readItemConditions();
   document.getElementById("itemsNote").innerHTML =
-    `${c.players}人・${c.shows}公演分の数です。消耗品は公演回数を掛け、使い回す物は1組で数えています。<br>予備率はカードとボールペンに適用します。` +
-    `<br>根拠が<b>要確認</b>の場所決め投票カードは、ルールの【初期配布】では1人1枚ですが、1枚に書ける希望は1か所で投票は最大3回のため、3枚を初期値にしています。`;
+    `${c.players}人・${c.shows}公演分の数です。消耗品は公演回数を掛け、使い回す物は1組で数えています。<br>予備率はカードとボールペンに適用します。`;
   document.getElementById("itemsArea").innerHTML = buildItemList(c)
     .map(
       (g) => `<div class=card><div class=card-title>${g.title}</div><div style="overflow-x:auto"><table class="tbl" style="min-width:600px;table-layout:fixed">
@@ -1933,7 +1934,7 @@ function renderItems() {
           <td style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums"><b style="font-size:15px">${i.total}</b> ${i.unit}</td>
           <td style="color:var(--text1)">${i.spare ? `使用${i.use}＋予備${i.spare}` : `使用${i.use}`}</td>
           <td>${i.once ? "消耗品" : "使い回し"}</td>
-          <td>${"要確認" === i.basis ? '<span class="badge badge-gold">要確認</span>' : i.basis}</td>
+          <td>${i.basis}</td>
           <td style="color:var(--text1);font-size:11px">${i.note}</td></tr>`,
         )
         .join("")}</tbody></table></div></div>`,
