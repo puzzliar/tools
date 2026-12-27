@@ -28,12 +28,16 @@
 .ts-timer-row{flex-wrap:wrap}
 .fr-title{font-size:max(12px,1.9*var(--u))}
 body:not(.is-fullscreen):not(.no-fullscreen) .fr-wrap{padding-bottom:58px}
-@media (min-aspect-ratio:5/4){.amida-wrap{justify-content:flex-start}.amida-turn-label{position:static;transform:none;flex:0 0 27vw;margin-left:3vw;white-space:normal;text-align:center;padding:.5em .4em}.amida-svg-wrap{flex:1;min-width:0;width:auto}.ts-amida-wrap{flex-direction:row;padding:0}.ts-amida-top{flex:0 0 27vw;width:auto;margin-left:3vw;padding:0;gap:2vh}.ts-round-row{flex-wrap:wrap;justify-content:center;margin:0;column-gap:.5em}.ts-timer-row .ts-timer{order:-1;flex:0 0 100%;text-align:center;padding:0}.ts-amida-bottom{height:100%;padding:0;min-width:0}.ts-amida-bottom svg{width:100%;height:100%}}
+@media (min-aspect-ratio:5/4){.amida-wrap{justify-content:flex-start}.amida-side{flex:0 0 27vw;margin-left:3vw;flex-direction:column;align-items:stretch}.amida-turn-label{position:static;transform:none;white-space:normal;text-align:center;padding:.5em .4em}.amida-svg-wrap{flex:1;min-width:0;width:auto}.ts-amida-wrap{flex-direction:row;padding:0}.ts-amida-top{flex:0 0 27vw;width:auto;margin-left:3vw;padding:0;gap:2vh}.ts-round-row{flex-wrap:wrap;justify-content:center;margin:0;column-gap:.5em}.ts-timer-row .ts-timer{order:-1;flex:0 0 100%;text-align:center;padding:0}.ts-amida-bottom{height:100%;padding:0;min-width:0}.ts-amida-bottom svg{width:100%;height:100%}}
 
 /* アミダの構造: 横線の番号が読めるよう、図を右側いっぱいに出す */
 .rule-wrap:has(.struct-board){--art:min(92vh,55vw);position:relative;padding-right:calc(var(--art) + 3vw);gap:2.5vh}
 .rule-wrap:has(.struct-board) .rule-art{position:absolute;right:1.6vw;top:calc(50% - var(--art)/2);width:var(--art);height:var(--art)}
 .fr-medal{color:var(--gold);font-weight:700}
+
+/* 盤面の横（縦長の画面では上）に出す、見出しと最終生存者の順位 */
+.amida-side{display:flex;gap:1.6vh}.amida-side .surv-row{flex-wrap:wrap;gap:.1em .6em;padding:.45em .7em;border-width:2.5px;font-size:max(12px,2*var(--u))}.amida-side:has(.surv-row) .amida-turn-label{font-size:max(15px,2.5*var(--u))}.surv-name{flex:1 0 100%;font-size:1.55em;font-weight:700;color:var(--text0);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+@media not all and (min-aspect-ratio:5/4){.amida-wrap:has(.surv-row){flex-direction:column}.amida-side:has(.surv-row){flex-wrap:wrap;justify-content:center;padding-top:2vh}.amida-side:has(.surv-row) .amida-turn-label{position:static;transform:none;flex-basis:80%;text-align:center}.amida-wrap:has(.surv-row) .amida-svg-wrap{width:100%;min-height:0}}
 </style> </head> <body> <button id=fsBtn type=button onclick="toggleFullscreen(),this.blur()" title="Fキーでも切り替えできます">⛶ 全画面表示（F）</button> <div id=stage> <div id=slideContent> <div style=text-align:center;color:var(--text2);font-size:15px>セッションを読み込んでください</div> </div> </div> <div id=progressDots></div> <div id=pageFrame> <div class=pf-border-outer></div> <div class=pf-border-inner></div> <svg class="pf-corner tl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner tr" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner bl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner br" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-cap top" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> <svg class="pf-cap bottom" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> </div> <div id=sessionOverlay> <div id=sessionBox style=position:relative> <button onclick=closeSessionPicker() title="閉じる（Esc）" style="position:absolute;top:10px;right:12px;background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text2);font-size:13px;padding:2px 9px;cursor:pointer">✕</button> <div class=sb-title>発表するセッションを選択</div> <div class=sb-sub>集計ツールで作成したセッションを読み込みます</div> <div class=sb-conn> <input id=poUrl placeholder=https://xxxx.supabase.co> <input type=password id=poKey placeholder="anon key (eyJ...)" autocomplete=off> <button onclick=connectAndLoad()>接続</button> <span id=sbStatusBadge>未接続</span> </div> <div style=margin-bottom:12px> <label style=display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase>セッション</label> <div style=display:flex;gap:8px;align-items:center> <select id=sessSelect style="flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:8px 10px;font-size:13px;font-family:inherit;outline:0;cursor:pointer"> <option value="">-- 接続してセッションを取得 --</option> </select> <button onclick=fetchSessions() style="white-space:nowrap;font-size:11px;padding:8px 12px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text1);cursor:pointer">更新</button> </div> <div id=sessPreview style="margin-top:8px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2);display:none"></div> </div> <div style=display:flex;gap:8px;justify-content:flex-end;margin-top:4px> <button onclick=loadSelectedSession() style="padding:9px 22px;border-radius:5px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-size:13px;cursor:pointer;font-family:inherit">読み込む ▶</button> </div> <div id=sessErrMsg></div> </div> </div> <div id=loadingOverlay> <div class=loading-inner> <div class=loading-title>セッション読み込み中</div> <div class=spinner></div> </div> </div> <div id=startPickerModal style=position:fixed;inset:0;background:rgba(10,10,9,.92);display:none;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(8px)> <div style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:32px 44px;min-width:420px;max-width:90vw;text-align:center;box-shadow:0 0 56px rgba(239,159,39,.35)"> <div style=font-size:16px;color:var(--text2);margin-bottom:8px;letter-spacing:.06em>セッション読み込み完了</div> <div style=font-size:22px;font-weight:700;color:var(--gold);margin-bottom:24px;letter-spacing:.05em>どこから開始しますか？</div> <div style=display:flex;flex-direction:column;gap:10px> <button onclick='startFrom("rule")' class=sp-btn>① ルール説明から開始</button> <button onclick='startFrom("place")' class=sp-btn>② 場所決め投票から開始</button> <button onclick='startFrom("main")' class=sp-btn>③ 本投票から開始</button> </div> </div> </div> <style>.sp-btn{padding:14px 28px;border-radius:8px;border:1.5px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.2s;text-align:left}.sp-btn:hover{background:rgba(239,159,39,.18);transform:translateX(4px)}#reloadIndicator{position:fixed;left:32px;bottom:32px;max-width:min(400px,80vw);line-height:1.5;background:rgba(20,20,18,.85);border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--gold);z-index:7000;display:none;letter-spacing:.05em;backdrop-filter:blur(4px)}#reloadIndicator.show{display:block;animation:reloadFade .6s ease}@keyframes reloadFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}</style> <div id=reloadIndicator></div> <div id=authGate style=position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px> <div class=auth-box style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)"> <h1 style=font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em>読み込み中…</h1> <p style=font-size:13px;color:var(--text1)>承認状態を確認しています</p> </div> </div> <style>.auth-box h1{font-size:24px!important;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border,#3a3a37);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{transform:translateY(-1px);background:var(--bg3,#2e2e2b)}.auth-btn.primary{background:rgba(93,202,165,.18);border-color:#5dcaa5;color:#5dcaa5}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none!important}#fsBtn{position:fixed;right:18px;bottom:18px;z-index:50;padding:8px 14px;border-radius:6px;border:1px solid rgba(184,138,62,.6);background:rgba(10,10,9,.8);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}#fsBtn:hover{color:var(--text0);border-color:var(--gold)}body.is-fullscreen #fsBtn,body.no-fullscreen #fsBtn{display:none}body.cursor-idle,body.cursor-idle *{cursor:none!important}</style> <script src="common.js?v=2"></script> <script>
 let SB_URL = _LS.get("pres_sb_url") || "https://wiqnmebudaadwqdaxwko.supabase.co",
   SB_KEY =
@@ -471,35 +475,34 @@ function traceRouteStatic(barStates, start, seats) {
   walk(seat, segment, 2 * rows + 1);
   return { bars: usedBars, spokes: spokes };
 }
-const SURVIVOR_PALETTE = [
-  "#ef9f27",
-  "#ff5a3a",
-  "#5aa0ff",
-  "#5dcaa5",
-  "#9f8fef",
-  "#ffd24a",
-  "#ff8ec4",
-  "#7adee6",
-];
-// 最終生存者（ルート数が最小のプレイヤー。同率なら全員）のルートと表示色
+// 最終生存者の順位の色（1位=金・2位=銀・3位=銅）
+const RANK_COLORS = ["#ffd24a", "#d3e2f5", "#e8955a"];
+// 最終生存者（ルートの短い順。同率は始点がAに近い方を優先）のうち、換金対象の順位までのルートと表示色
 function computeFinalHighlight(barStates, seats) {
-  if (!players.length) return null;
-  const routes = players.map((p, i) => (isPhantom(p) ? null : traceRouteStatic(barStates, i, seats))),
-    minLen = Math.min(...routes.map((r) => (r ? r.bars.size : 1 / 0))),
-    survivors = [];
-  routes.forEach((route, i) => {
-    if (route && route.bars.size === minLen)
-      survivors.push({ playerIdx: i, bars: route.bars, spokes: route.spokes });
-  });
-  survivors.forEach((s, i) => {
-    s.color = survivors.length > 1 ? SURVIVOR_PALETTE[i % SURVIVOR_PALETTE.length] : "#ef9f27";
-  });
-  return { survivors: survivors };
+  return {
+    dim: !0,
+    survivors: players
+      .map((_, i) => ({ playerIdx: i, ...traceRouteStatic(barStates, i, seats) }))
+      .filter((s) => !isPhantom(players[s.playerIdx]))
+      .sort((a, b) => a.bars.size - b.bars.size || a.playerIdx - b.playerIdx)
+      .slice(0, "A" === rulesConfig.prizeMode ? 1 : 3)
+      .map((s, i) => ({ ...s, rank: i + 1, color: RANK_COLORS[i] })),
+  };
 }
-function amidaWrap(label, svg, viewBox = AMIDA_VIEWBOX) {
+// 盤面の横に出す、最終生存者の順位の一覧
+function survivorList(survivors, names, hideSeat = rulesConfig.hidePlaceResults && !names) {
+  return survivors
+    .map(({ playerIdx, rank, color, bars }) => {
+      const seat = hideSeat ? "?" : ALPHA[playerIdx],
+        name = names ? `<span class="surv-name">${esc(players[playerIdx].name)}</span>` : "";
+      return `<div class="surv-row" style="--c:${color}"><span class="surv-rank">${rank}位</span><span class="surv-seat">${seat}</span><span class="surv-len">残り横線 <b>${bars.size}</b>本</span>${name}</div>`;
+    })
+    .join("");
+}
+function amidaWrap(label, svg, viewBox = AMIDA_VIEWBOX, list = "") {
   // 「 — 」「（」とラウンド番号のあとで行を分け、盤面の左に大きく出す
   const lines = label.split(/\s*—\s*|(?=（)|(?<=ラウンド \d+)\s+/).map((e) => `<span${"（" === e[0] ? ' class="sub"' : ""}>${e}</span>`);
-  return `<div class="amida-wrap">\n<div class="amida-turn-label">${lines.join("")}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${svg}</svg>\n</div>\n</div>`;
+  return `<div class="amida-wrap">\n<div class="amida-side">\n<div class="amida-turn-label">${lines.join("")}</div>${list}\n</div>\n<div class="amida-svg-wrap">\n<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${svg}</svg>\n</div>\n</div>`;
 }
 // アミダ図の半径（中心側の端・外側の端・名札の位置）
 const AMIDA_R = { inner: 110, outer: 308, label: 368 };
@@ -617,7 +620,7 @@ function survivorLine(g, colors, width) {
     )
     .join("");
 }
-// 本戦の盤面。highlight.survivors: ルートを強調する席（1人だけなら固定色）、highlight.dim: 横線を暗くする
+// 本戦の盤面。highlight.survivors: ルートと順位を強調する席、highlight.dim: 横線を暗くする
 // turn: この盤面が何ラウンド終了時点のものか（0番の横線とロックの表示判定に使う。-1 は説明用の例）
 // names: true なら、各位置にプレイヤー名も出す（振り返り用）
 function buildAmidaSVG(barStates, highlight, turn, names = !1) {
@@ -626,8 +629,7 @@ function buildAmidaSVG(barStates, highlight, turn, names = !1) {
     survivors = (highlight && highlight.survivors) || [],
     barColor = highlight && highlight.dim ? "#7a3230" : "#ff5a58",
     // 線 key（kind が "bars" なら横線、"spokes" なら縦線の区間）を通る生存者の色
-    colorsOn = (kind, key) =>
-      survivors.filter((s) => s[kind].has(key)).map((s) => (survivors.length > 1 ? s.color : "#ef9f27")),
+    colorsOn = (kind, key) => survivors.filter((s) => s[kind].has(key)).map((s) => s.color),
     routes = Array.from({ length: seats }, (_, seat) => traceRouteStatic(barStates, seat, seats)),
     spokeGeo = {},
     barGeo = barStates.map((_, idx) => barGeometry(idx, seats, rows));
@@ -674,9 +676,10 @@ function buildAmidaSVG(barStates, highlight, turn, names = !1) {
     svg += hoverRoute(route, seat, spokeGeo, barGeo, (idx) => barLabel(idx, seats));
   });
   routes.forEach((route, seat) => {
-    const survivor = survivors.length > 1 && survivors.find((s) => s.playerIdx === seat);
+    const survivor = survivors.find((s) => s.playerIdx === seat);
     svg += seatLabel(seat, seats, route.bars.size, survivor ? survivor.color : null, names);
-    if (names) svg += seatName(seat, seats, survivors.find((s) => s.playerIdx === seat));
+    if (names) svg += seatName(seat, seats, survivor);
+    else if (survivor) svg += rankBadge(seat, seats, survivor);
   });
   return svg + AMIDA_CENTER;
 }
@@ -731,10 +734,15 @@ function seatLabel(seat, seats, routeLen, color, named) {
     `<text x="${(badgeX + badgeW / 2).toFixed(1)}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="${badgeFont}" font-weight="700" fill="#ef9f27">${badge}</text></g>`
   );
 }
+// 位置ラベルの外側に付ける、最終生存者の順位
+function rankBadge(seat, seats, { rank, color }) {
+  const { x2: x, y2: y } = spokeSegment(seat, seats, 0, AMIDA_R.label);
+  return `<g class="rank-badge" transform="translate(${x.toFixed(1)},${(y + (y > 1 ? 46 : -46)).toFixed(1)})"><rect x="-36" y="-19" width="72" height="38" rx="19" fill="${color}"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#14110b">${rank}位</text></g>`;
+}
 // 位置ラベルの外側（上半分は上、下半分は下）に出すプレイヤー名。左右の位置は外へ向かって伸ばす
 function seatName(seat, seats, survivor) {
   const { x2: x, y2: y } = spokeSegment(seat, seats, 0, AMIDA_R.label),
-    name = isPhantom(players[seat]) ? "" : (players[seat] || {}).name || "",
+    name = (survivor ? survivor.rank + "位 " : "") + (isPhantom(players[seat]) ? "" : (players[seat] || {}).name || ""),
     // 全角1文字を1、半角を0.6として幅を見積もる
     chars = [...name].reduce((sum, c) => sum + (/[ -~｡-ﾟ]/.test(c) ? 0.6 : 1), 0),
     middle = Math.abs(x) < 60,
@@ -1147,7 +1155,6 @@ function _verticalAmidaSVG(masked) {
 function _bgFigure(svg, label, sub, cls) {
   return `<div class="bg-fig ${cls || ""}"><div class="bg-fig-art">${svg}</div><div class="bg-fig-label">${label}</div>${sub ? `<div class="bg-fig-sub">${sub}</div>` : ""}</div>`;
 }
-const RANK_COLORS = ["#ffd24a", "#d3e2f5", "#e8955a"];
 // 順位メダル（1位=金・2位=銀・3位=銅）
 function _rankMedalSVG(rank) {
   const c = RANK_COLORS[rank - 1];
@@ -1183,32 +1190,9 @@ function finalExample(rankCount) {
   return (_finalExampleCache = best);
 }
 function renderFinalExample(rankCount) {
-  const n = seatCount(),
-    ex = finalExample(rankCount),
-    hl = {
-      dim: !0,
-      survivors: ex.ranked.map((e, t) => ({
-        playerIdx: e.idx,
-        bars: e.route.bars,
-        spokes: e.route.spokes,
-        color: RANK_COLORS[t],
-      })),
-    },
-    badges = ex.ranked
-      .map((e, t) => {
-        const a = ((e.idx * (360 / n) - 90) * Math.PI) / 180,
-          x = AMIDA_R.label * Math.cos(a),
-          y = AMIDA_R.label * Math.sin(a) + (Math.sin(a) > 0.01 ? 46 : -46);
-        return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-36" y="-19" width="72" height="38" rx="19" fill="${RANK_COLORS[t]}"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#14110b">${t + 1}位</text></g>`;
-      })
-      .join(""),
-    list = ex.ranked
-      .map(
-        (e, t) =>
-          `<div class="surv-row" style="--c:${RANK_COLORS[t]}"><span class="surv-rank">${t + 1}位</span><span class="surv-seat">${ALPHA[e.idx]}</span><span class="surv-len">残り横線 <b>${e.route.bars.size}</b>本</span></div>`,
-      )
-      .join("");
-  return `<div class="surv-wrap"><svg class="surv-board" viewBox="-450 -438 900 876" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(ex.bars, hl, -1)}${badges}</svg><div class="surv-list"><div class="surv-cap">最終結果のイメージ</div>${list}</div></div>`;
+  const ex = finalExample(rankCount),
+    survivors = ex.ranked.map((e, t) => ({ playerIdx: e.idx, ...e.route, rank: t + 1, color: RANK_COLORS[t] }));
+  return `<div class="surv-wrap"><svg class="surv-board" viewBox="-450 -438 900 876" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${buildAmidaSVG(ex.bars, { dim: !0, survivors: survivors }, -1)}</svg><div class="surv-list"><div class="surv-cap">最終結果のイメージ</div>${survivorList(survivors, !1, !1)}</div></div>`;
 }
 function renderPrizeShare() {
   const n = N || 6,
@@ -1647,7 +1631,12 @@ function renderSlide() {
       const i = e.turn === totalTurns,
         s = i ? computeFinalHighlight(e.bars, seatCount()) : null,
         a = i ? " — 最終生存者ルート" : "";
-      t.innerHTML = amidaWrap(`ラウンド ${e.turn} 集計後${a}`, buildAmidaSVG(e.bars, s, e.turn));
+      t.innerHTML = amidaWrap(
+        `ラウンド ${e.turn} 集計後${a}`,
+        buildAmidaSVG(e.bars, s, e.turn),
+        AMIDA_VIEWBOX,
+        s ? survivorList(s.survivors, !1) : "",
+      );
       break;
     }
     case "final-tally":
@@ -1662,13 +1651,15 @@ function renderSlide() {
         renderFinalReveal(t));
       break;
     case "final-recap": {
-      const bars = turnSnapshots[totalTurns];
+      const bars = turnSnapshots[totalTurns],
+        highlight = computeFinalHighlight(bars, seatCount());
       n.style.background = "var(--bg0)";
       t.style.padding = "0";
       t.innerHTML = amidaWrap(
         "振り返り — 最終盤面",
-        buildAmidaSVG(bars, computeFinalHighlight(bars, seatCount()), totalTurns, !0),
+        buildAmidaSVG(bars, highlight, totalTurns, !0),
         AMIDA_VIEWBOX_NAMES,
+        survivorList(highlight.survivors, !0),
       );
     }
   }
