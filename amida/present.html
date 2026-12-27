@@ -513,8 +513,11 @@ function buildSlides() {
   const t = players.some((e) => e && e.alpha),
     n = rulesConfig.hidePlaceResults;
   if (placeHistory.length > 0 || t) {
+    // 集計済みのラウンドに加えて、未確定の人が残っていれば次のラウンド（最大3回）も用意する。
+    // 全員確定したラウンドで下のループは終わる。ランダム割当のあとに投票はない
     const e = placeHistory.filter((e) => "random" !== e.round).length,
-      t = Math.max(1, Math.min(3, e || 1));
+      r = placeHistory.some((e) => "random" === e.round),
+      t = Math.max(1, Math.min(3, r ? e : e + 1));
     let i = !1;
     for (let e = 1; e <= t && !i; e++) {
       (slides.push({ type: "place-init", round: e }),
@@ -2012,7 +2015,13 @@ function slideKey(e) {
 // 再構築でスライド枚数が変わっても現在位置を見失わないよう、同一キーのスライドを探し直す
 function resyncCurSlide(e) {
   const t = slides.findIndex((t) => slideKey(t) === e);
-  (t >= 0 && (curSlide = t), curSlide >= slides.length && (curSlide = slides.length - 1));
+  if (t >= 0) curSlide = t;
+  else if (e.startsWith("place-")) {
+    // 用意していたラウンドがランダム割当に変わったときは、その発表の手前に戻す
+    const n = slides.findIndex((t) => "place-pre-result:random" === slideKey(t) || "place-amida" === t.type);
+    n > 0 && (curSlide = n - 1);
+  }
+  curSlide >= slides.length && (curSlide = slides.length - 1);
 }
 async function nextSlide() {
   if (_navBusy || !slides.length || curSlide >= slides.length - 1) return;
