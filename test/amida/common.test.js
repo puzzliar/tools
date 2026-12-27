@@ -132,3 +132,17 @@ test('重複した集計ログは最後に保存したものだけを使う', ()
   assert.equal(JSON.stringify(got), '[{"period":1,"v":2},{"period":2,"v":3}]');
   assert.equal(latestLogs(null).length, 0);
 });
+
+test('別の画面の新しい鍵が遅れて届いても、ログイン切れにしない', async () => {
+  const s = newServer(), store = { amida_at: (s.valid = jwt(3600)), amida_rt: 'old' };
+  s.rt = 'r1';
+  const t = openTab(store, async (url, opts) => {
+    const reply = await s.handle(url, opts);
+    if (url.includes('/token')) store.amida_rt = s.rt; // 拒否されたあとに、別の画面の鍵が届く
+    return reply;
+  });
+  await t.auth.init();
+  s.valid = 'expired';
+  assert.equal((await t.request('amida_sessions')).res.status, 200);
+  assert.equal(t.auth.needsLogin, false);
+});
