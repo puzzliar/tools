@@ -720,7 +720,7 @@ function seatLabel(seat, seats, routeLen, color, named) {
 // 位置ラベルの外側（上半分は上、下半分は下）に出すプレイヤー名。左右の位置は外へ向かって伸ばす
 function seatName(seat, seats, survivor) {
   const { x2: x, y2: y } = spokeSegment(seat, seats, 0, AMIDA_R.label),
-    name = isPhantom(players[seat]) ? "（空席）" : (players[seat] || {}).name || "",
+    name = isPhantom(players[seat]) ? "" : (players[seat] || {}).name || "",
     // 全角1文字を1、半角を0.6として幅を見積もる
     chars = [...name].reduce((sum, c) => sum + (/[ -~｡-ﾟ]/.test(c) ? 0.6 : 1), 0),
     middle = Math.abs(x) < 60,
@@ -1376,7 +1376,7 @@ function renderRuleSlide(e) {
       return a(
         0,
         "奇数人参加時 ― 空席",
-        "奇数人参加時は構造的公平性のため <em>空席を1つ自動追加</em>。<br>場所決め投票で誰も選ばなかった位置が空席となり、投票・賞金分配の対象外となります。",
+        "奇数人参加時は構造的公平性のため <em>空席を1つ自動追加</em>。<br>場所決め投票で誰も選ばなかった位置が空席となり、賞金分配の対象外となります。",
         `<svg viewBox="-206 -58 376 130" xmlns="http://www.w3.org/2000/svg" style="max-height:45vh">\n${Array.from(
           { length: Math.min((N || 7) + 1, 16) },
           (e, t) => {
