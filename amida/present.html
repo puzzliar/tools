@@ -1764,7 +1764,8 @@ function slideLabel(s) {
 function postRemoteState() {
   if (!_remoteCh) return;
   const blocked = remoteBlocked(),
-    hidden = !blocked && "final-reveal" === slides[curSlide].type ? pendingReveals().length : 0;
+    pending = !blocked && "final-reveal" === slides[curSlide].type ? pendingReveals() : [],
+    hidden = pending.flat().length;
   _remoteCh.postMessage({
     type: "state",
     blocked: blocked,
@@ -1776,7 +1777,7 @@ function postRemoteState() {
           index: curSlide,
           total: slides.length,
           label: slideLabel(slides[curSlide]),
-          nextLabel: hidden ? `1人を開示（残り${hidden}人）` : slideLabel(slides[curSlide + 1]),
+          nextLabel: hidden ? `${pending[0][0].rank}位の${pending[0].length}人を開示（残り${hidden}人）` : slideLabel(slides[curSlide + 1]),
           // 最終結果のスライドでだけ、まだ開示していない人数を送る
           hidden: "final-reveal" === slides[curSlide].type ? hidden : null,
           hasTimer: !!document.getElementById("centerTimer"),
@@ -1928,12 +1929,14 @@ function fitFinalRow(row, inline) {
   }
   return { k: k, inline: inline };
 }
-// 最終結果でまだ開示していない人を、開示する順に並べる（プラス収支の下位 → 1位 → マイナス収支の上位 → 下位）
+// 最終結果でまだ開示していない人を、開示する順に同率ごとにまとめて並べる（プラス収支の下位 → 1位 → マイナス収支の上位 → 下位）
 function pendingReveals() {
   const results = computeFinalResults();
-  return [...results.filter((e) => e.net >= 0).reverse(), ...results.filter((e) => e.net < 0)].filter(
-    (e) => !revealState[e.i],
-  );
+  const groups = new Map();
+  [...results.filter((e) => e.net >= 0).reverse(), ...results.filter((e) => e.net < 0)]
+    .filter((e) => !revealState[e.i])
+    .forEach((e) => groups.set(e.net, [...(groups.get(e.net) || []), e]));
+  return [...groups.values()];
 }
 function startFrom(e) {
   enterFullscreen();
@@ -1970,10 +1973,10 @@ function resyncCurSlide(e) {
 async function nextSlide() {
   if (_navBusy || !slides.length || curSlide >= slides.length - 1) return;
   "eyecatch" === slides[curSlide].type && enterFullscreen();
-  // 最終結果は、押すごとに1人ずつ開示する。全員を開示し終えたら次へ進む
+  // 最終結果は、押すごとに1つの順位ずつ、同率の人は同時に開示する。全員を開示し終えたら次へ進む
   const [reveal] = "final-reveal" === slides[curSlide].type ? pendingReveals() : [];
   if (reveal) {
-    revealState[reveal.i] = !0;
+    reveal.forEach((e) => (revealState[e.i] = !0));
     renderSlide();
     return postRemoteState();
   }
