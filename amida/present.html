@@ -13,6 +13,9 @@
 .tl-row{gap:1.2vw;max-width:94vw;margin-top:0;row-gap:3vh}.tl-break{flex-basis:100%;height:0}.tl-block{padding:calc(1.1*var(--u)) calc(1.3*var(--u));min-width:0}.tl-block .tlb-label{font-size:max(9px,1.35*var(--u));letter-spacing:.08em}.tl-block .tlb-name{font-size:max(13px,2.5*var(--u))}.tl-arrow{font-size:calc(2.4*var(--u))}
 .loan-col{display:flex;flex-direction:column;align-items:center;gap:3vh}.loan-wrap{gap:calc(3*var(--u));flex-wrap:nowrap}.loan-bill{font-size:calc(14*var(--u))}.loan-arrow{font-size:calc(6*var(--u))}.loan-medals{max-width:calc(32*var(--u));gap:calc(.7*var(--u))}.loan-medal{width:calc(5.4*var(--u));height:calc(5.4*var(--u));font-size:calc(2.4*var(--u))}.loan-note{font-size:max(13px,2.2*var(--u));color:var(--text1)}
 .collide-list{display:flex;flex-direction:column;gap:2cqh;align-items:center}.collide-row{gap:1.2vw;margin-top:0}.collide-icon{width:14cqh;height:21cqh;font-size:12cqh}.collide-eq{font-size:9cqh}.collide-result{font-size:9cqh;font-weight:700;color:var(--red)}
+.multi{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:2cqh 1.6vw}.multi-cards{display:flex;gap:1.2vw;justify-content:flex-end}
+.multi .collide-icon{width:min(14cqh,11vw);height:min(21cqh,16.5vw);font-size:min(12cqh,9vw)}.multi .collide-icon.dead{opacity:.55;transform:none}
+.multi .collide-eq{font-size:min(9cqh,6vw)}.multi-result{font-size:min(8cqh,5vw);font-weight:700;color:var(--text0);text-align:left}
 .winner-podium{margin-top:14cqh;gap:2vw}.podium-step{width:22vw}.podium-step.s1{height:74cqh}.podium-step.s2{height:54cqh}.podium-step.s3{height:40cqh}.podium-rank{font-size:calc(5.5*var(--u))}.podium-trophy{font-size:20cqh;top:-15cqh;line-height:1}
 .podium-step.s1 .podium-rank{margin-top:6cqh}
 .proh-list{max-width:92vw;gap:1.2cqh}.proh-item,.proh-item.key{padding:1.4cqh 1.6vw;gap:1.2vw}.proh-icon{font-size:min(5cqh,2.6vw)}.proh-text{font-size:min(4.7cqh,2.5vw);line-height:1.35}.proh-item.key .proh-text{font-size:min(5.8cqh,3vw)}
@@ -74,16 +77,12 @@ const DEFAULT_RULES_CONFIG = {
   prizeB2: 3e7,
   prizeB3: 1e7,
   hiddenLines: !1,
-  permaLock: !1,
   flow: !1,
   placeReVoteOnce: !1,
   hidePlaceResults: !1,
 };
 let rulesConfig = { ...DEFAULT_RULES_CONFIG },
-  barsHidden = [],
-  barsLocked = [],
-  // 横線番号 → 永久ロックされたラウンド
-  lockTurns = {};
+  barsHidden = [];
 // アミダの縦線の本数。奇数人参加では空席が1席加わるため、人数 N ではなく席数を使う
 function seatCount() {
   return players.length || N;
@@ -110,10 +109,6 @@ function zeroActivated(e, turn) {
 }
 function isHidden(e) {
   return barsHidden && barsHidden.includes(e);
-}
-// turn ラウンド終了時点で永久ロックされているか（ログに記録がない横線は、最初からロック扱い）
-function isLockedAt(e, turn) {
-  return barsLocked.includes(e) && (lockTurns[e] || 0) <= turn;
 }
 document.addEventListener("DOMContentLoaded", async () => {
   (await _AUTH.init(),
@@ -164,26 +159,18 @@ function applySessionData({ row, logs }) {
   placeHistory = list(n.placeHistory);
   rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {});
   barsHidden = list(n.barsHidden);
-  barsLocked = list(n.barsLocked);
   initBars = makeInitBars();
   applyPeriodLogs(logs);
 }
-// 集計ログから、各ラウンド終了時点の盤面と、横線が永久ロックされたラウンドを組み立てる
+// 集計ログから、各ラウンド終了時点の盤面を組み立てる
 function applyPeriodLogs(logs) {
   talliedTurns = new Set(logs.map((e) => e.period));
-  lockTurns = {};
   turnSnapshots = { 0: [...initBars] };
   logs.forEach((e) => {
     // 以前の不具合で短く保存された盤面は、開始時の状態で補う
     e.bars_after && (turnSnapshots[e.period] = [...e.bars_after, ...initBars.slice(e.bars_after.length)]);
-    (e.barChanges || []).forEach((t) => {
-      String(t.action).startsWith("永久ロック") && (lockTurns[t.num - 1] = e.period);
-    });
   });
-  for (let e = 0; e <= totalTurns; e++) {
-    turnSnapshots[e] = turnSnapshots[e] || [...turnSnapshots[e - 1]];
-    barsLocked.forEach((t) => isLockedAt(t, e) && (turnSnapshots[e][t] = !1));
-  }
+  for (let e = 0; e <= totalTurns; e++) turnSnapshots[e] = turnSnapshots[e] || [...turnSnapshots[e - 1]];
 }
 // ─── 最新データの取得 ───
 // スライドは読み込み済みの内容で動かし、通信を待つのは結果を発表するときだけにする
@@ -349,6 +336,10 @@ function openSessionPicker() {
 function closeSessionPicker() {
   session && (document.getElementById("sessionOverlay").style.display = "none");
 }
+// 場所決め投票の制限時間（秒）。1回目は5分、2・3回目は8分
+function placeRoundSec(round) {
+  return 60 * (1 === round ? 5 : 8);
+}
 function buildSlides() {
   slides = [];
   const e = [
@@ -367,6 +358,7 @@ function buildSlides() {
     "cards",
     "minus",
     "plus",
+    "multi-cards",
     "collision",
     "vote-rights",
     "route",
@@ -392,7 +384,7 @@ function buildSlides() {
     let i = !1;
     for (let e = 1; e <= t && !i; e++) {
       (slides.push({ type: "place-init", round: e }),
-        slides.push({ type: "place-timer", round: e, durationSec: 1 === e ? 600 : 300 }),
+        slides.push({ type: "place-timer", round: e, durationSec: placeRoundSec(e) }),
         n || slides.push({ type: "place-pre-result", round: e }));
       const t = placeHistory.find((t) => t.round === e);
       if (t) {
@@ -621,7 +613,7 @@ function survivorLine(g, colors, width) {
     .join("");
 }
 // 本戦の盤面。highlight.survivors: ルートと順位を強調する席、highlight.dim: 横線を暗くする
-// turn: この盤面が何ラウンド終了時点のものか（0番の横線とロックの表示判定に使う。-1 は説明用の例）
+// turn: この盤面が何ラウンド終了時点のものか（0番の横線の表示判定に使う。-1 は説明用の例）
 // names: true なら、各位置にプレイヤー名も出す（振り返り用）
 function buildAmidaSVG(barStates, highlight, turn, names = !1) {
   const seats = seatCount(),
@@ -661,10 +653,9 @@ function buildAmidaSVG(barStates, highlight, turn, names = !1) {
     const label = barLabel(idx, seats),
       isZero = "0" === label.slice(1),
       g = barGeo[idx];
-    // 0番の横線は、プラスカードで有効化されるまで（ロック表示も含めて）一切描かない
+    // 0番の横線は、プラスカードで有効化されるまで一切描かない
     if (isHidden(idx) || (isZero && !alive && !zeroActivated(idx, turn))) return;
-    if (isLockedAt(idx, turn)) svg += lockedBar(g, label);
-    else if (alive) {
+    if (alive) {
       const colors = colorsOn("bars", idx);
       svg += colors.length
         ? survivorLine(g, colors, 6) +
@@ -682,15 +673,6 @@ function buildAmidaSVG(barStates, highlight, turn, names = !1) {
     else if (survivor) svg += rankBadge(seat, seats, survivor);
   });
   return svg + AMIDA_CENTER;
-}
-function lockedBar(g, label) {
-  const x = g.cx.toFixed(1);
-  return (
-    svgLine(g, 'stroke="#a01818" stroke-width="3.5" stroke-linecap="round" opacity="0.85"') +
-    svgLine(g, 'stroke="#0a0a08" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.9"') +
-    `<text x="${x}" y="${(g.cy - 0.8 * g.font).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${g.font.toFixed(1)}" style="pointer-events:none">🔒</text>` +
-    `<g transform="translate(${x},${(g.cy + 0.4 * g.font).toFixed(1)}) rotate(${g.tilt.toFixed(1)})" style="pointer-events:none">\n<rect x="${-g.font}" y="${(-0.55 * g.font).toFixed(1)}" width="${2 * g.font}" height="${(1.1 * g.font).toFixed(1)}" rx="3" fill="rgba(0,0,0,.8)"/>\n<text text-anchor="middle" dominant-baseline="central" font-size="${(0.85 * g.font).toFixed(1)}" font-weight="bold" fill="#fff">${label}</text>\n</g>`
-  );
 }
 function erasedBar(g, label) {
   return (
@@ -1413,6 +1395,21 @@ function renderRuleSlide(e) {
         "<em>消されている</em> 横棒の <em>アルファベットに○</em> をつけ、<em>数字を記入</em> すると、その横棒が復活します。<br>各プレイヤー1枚しかない貴重なカードです。",
         _ruleCardSVG("plus"),
       );
+    case "multi-cards": {
+      const card = (kind, dead) => `<div class="collide-icon ${kind}${dead ? " dead" : ""}">${"minus" === kind ? "−" : "+"}</div>`,
+        row = (cards, result) =>
+          `<div class="multi-cards">${cards}</div><span class="collide-eq">→</span><span class="multi-result">${result}</span>`;
+      return a(
+        0,
+        "1人で複数枚を投票したとき",
+        "同じ人が <em>同じ種類のカードを2枚以上</em> 出すと、<em>その種類は全て無効</em> です。<br>マイナスとプラスが <em>1枚ずつ</em> なら両方とも有効です。<br><em>無効票</em> は枚数に数えません。どの場合も <em>投票権は失いません</em>。",
+        `<div class="multi">${[
+          row(card("minus") + card("plus"), "両方とも有効"),
+          row(card("minus", !0) + card("minus", !0) + card("plus"), "プラスだけ有効"),
+          row(card("minus") + card("plus", !0) + card("plus", !0), "マイナスだけ有効"),
+        ].join("")}</div>`,
+      );
+    }
     case "collision":
       return a(
         0,
@@ -1521,7 +1518,7 @@ function renderSlide() {
     }
     case "place-timer": {
       const i = e.round || 1,
-        s = e.durationSec || (1 === i ? 600 : 300),
+        s = e.durationSec || placeRoundSec(i),
         a = Math.floor(s / 60);
       ((n.style.background = "var(--bg0)"),
         (t.style.padding = "0"),
