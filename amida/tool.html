@@ -1,12 +1,13 @@
 <!doctype html> <html lang=ja> <head> <meta charset=UTF-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>削減アミダクジ 運営ツール</title> <link rel=preconnect href=https://wiqnmebudaadwqdaxwko.supabase.co crossorigin> <style>:root{--bg0:#0e0e0d;--bg1:#1a1a18;--bg2:#242422;--bg3:#2e2e2b;--border:#3a3a37;--border2:#4a4a46;--text0:#f0ede6;--text1:#b8b5ae;--text2:#7a7872;--red:#e24b4a;--red-dim:#6b2424;--green:#5dcaa5;--green-dim:#0a3d2a;--gold:#ef9f27;--gold-dim:#3d2a08;--purple:#9f8fef;--purple-dim:#2a2240;font-size:14px}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg0);color:var(--text0);font-family:'Hiragino Sans',Meiryo,sans-serif;min-height:100vh;overflow-x:hidden}#authGate{position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px}.auth-box{background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)}.auth-box h1{font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{background:var(--bg3);transform:translateY(-1px)}.auth-btn.primary{background:var(--green-dim);border-color:var(--green);color:var(--green)}.auth-btn.primary:hover{background:rgba(93,202,165,.2)}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none}.auth-user-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:3px 10px}.auth-user-badge.admin{border-color:var(--gold);color:var(--gold)}.auth-user-badge button{background:0 0;border:none;color:var(--text2);cursor:pointer;font-size:10px;padding:0 2px}#topbar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--bg1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}#topbar h1{font-size:12px;letter-spacing:.12em;color:var(--text1);font-weight:400;flex-shrink:0}#topbar h1 span{color:var(--red);font-weight:700}.spacer{flex:1}#sbBadge{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:.2s;white-space:nowrap}#sbBadge.ok{border-color:var(--green);color:var(--green);background:var(--green-dim)}#sbBadge.err{border-color:var(--red);color:var(--red);background:var(--red-dim)}#sbBadge.busy{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}#shell{display:grid;grid-template-columns:192px 1fr;height:calc(100vh - 41px - var(--remote-h));height:calc(100dvh - 41px - var(--remote-h))}#sidenav{background:var(--bg1);border-right:1px solid var(--border);padding:10px 0;overflow-y:auto}#main{overflow-y:auto;padding:16px}.nav-section{font-size:10px;letter-spacing:.1em;color:var(--text2);padding:6px 14px 3px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;font-size:12px;color:var(--text1);transition:.15s;border-left:2px solid transparent}.nav-item:hover{background:var(--bg2);color:var(--text0)}.nav-item.active{background:var(--bg2);color:var(--text0);border-left-color:var(--red)}.nav-item .icon{width:14px;text-align:center;font-size:13px;flex-shrink:0}.nav-divider{border:none;border-top:1px solid var(--border);margin:6px 0}.panel{display:none}.panel.active{display:block}.card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px}.card-title{font-size:10px;letter-spacing:.1em;color:var(--text2);margin-bottom:10px;text-transform:uppercase}.btn{padding:6px 14px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text0);font-size:12px;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}.btn:hover{background:var(--bg3);border-color:var(--text2)}.btn-red{background:var(--red-dim);border-color:var(--red);color:var(--red)}.btn-red:hover{background:var(--red);color:#fff}.btn-green{background:var(--green-dim);border-color:var(--green);color:var(--green)}.btn-green:hover{background:var(--green);color:#000}.btn-gold{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}.btn-gold:hover{background:var(--gold);color:#000}.btn-sm{padding:4px 10px;font-size:11px}.btn-xs{padding:2px 7px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}input[type=number],input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:5px 8px;font-size:12px;font-family:inherit;transition:.15s;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--red)}input[type=number]{width:64px;text-align:center}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:500}.badge-red{background:var(--red-dim);color:var(--red)}.badge-green{background:var(--green-dim);color:var(--green)}.badge-gold{background:var(--gold-dim);color:var(--gold)}.badge-purple{background:var(--purple-dim);color:var(--purple)}.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{font-size:10px;color:var(--text2);padding:5px 8px;border-bottom:1px solid var(--border);text-align:left;font-weight:400;letter-spacing:.06em;text-transform:uppercase}.tbl td{padding:6px 8px;border-bottom:1px solid var(--border)}.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--bg2)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row+.row{margin-top:6px}.label{font-size:11px;color:var(--text2);white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}.metric{background:var(--bg2);border-radius:6px;padding:10px;text-align:center;border:1px solid var(--border)}.metric-label{font-size:10px;color:var(--text2);margin-bottom:3px}.metric-value{font-size:20px;font-weight:700;color:var(--text0)}.metric-sub{font-size:10px;color:var(--text2);margin-top:1px}.logbox{background:var(--bg0);border:1px solid var(--border);border-radius:5px;padding:6px 10px;max-height:160px;overflow-y:auto;font-size:11px;font-family:'Courier New',monospace}.log-row{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid var(--border)}.log-row:last-child{border:none}.log-time{color:var(--text2);min-width:52px;flex-shrink:0}.log-ok{color:var(--green)}.log-err{color:var(--red)}.log-warn{color:var(--gold)}.log-info{color:var(--text1)}.period-bar{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:.2s}.pdot:hover{border-color:var(--text1);color:var(--text0)}.pdot.done{background:var(--purple-dim);border-color:var(--purple);color:var(--purple)}.pdot.current{background:var(--red-dim);border-color:var(--red);color:var(--red)}.session-card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:10px}.session-card:hover{border-color:var(--border2);background:var(--bg2)}.session-card.active-session{border-color:var(--red);background:rgba(226,75,74,.06)}.session-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.session-dot.active{background:var(--green)}.session-dot.finished{background:var(--text2)}.session-info{flex:1;min-width:0}.session-name{font-size:13px;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.session-meta{font-size:10px;color:var(--text2);margin-top:2px}.session-actions{display:flex;gap:4px;flex-shrink:0}@media (max-width:640px){.session-card{flex-wrap:wrap}.session-info{flex-basis:calc(100% - 17px)}.session-actions{flex-wrap:wrap;flex-shrink:1}}.vote-card{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:6px 7px}.vote-card.lost{opacity:.5;border-color:var(--border)}.vote-result-inline{margin-top:4px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;font-size:10px;line-height:1.4}.vote-result-inline .vri-row{display:flex;align-items:center;gap:4px;padding:0}.vote-result-inline .vri-label{color:var(--text2);font-size:9px;min-width:48px}.vote-result-inline .vri-bar{font-family:'Courier New',monospace;color:var(--gold);font-weight:700}.vote-result-inline .vri-ok{color:var(--green)}.vote-result-inline .vri-warn{color:var(--gold)}.vote-result-inline .vri-bad{color:var(--red)}.vote-result-inline .vri-flow{color:#9f8fef;font-weight:700}.result-row-winner td{background:rgba(239,159,39,.08)}.result-row-loser td{color:var(--red)}.modal-bg{position:fixed;inset:0 0 var(--remote-h);background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(3px)}.modal{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px;width:420px;max-width:96vw;max-height:calc((100vh - var(--remote-h))*.9);overflow-y:auto}.modal-title{font-size:14px;font-weight:700;margin-bottom:14px}.modal-row{margin-bottom:10px}.modal-row label{display:block;font-size:11px;color:var(--text2);margin-bottom:3px}.modal-row input,.modal-row select{width:100%}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}#confirmBg{position:fixed;inset:0 0 var(--remote-h);background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:300;display:none}#confirmBox{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:20px;width:320px;text-align:center}#confirmMsg{font-size:13px;color:var(--text0);margin-bottom:14px;line-height:1.6}#confirmActions{display:flex;gap:8px;justify-content:center}.turn-pager{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.turn-thumb{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}.turn-thumb:hover{border-color:var(--border2);color:var(--text0)}.turn-thumb.current-turn{border-color:var(--red);background:var(--red-dim);color:var(--red)}.turn-thumb.has-log{border-color:var(--purple-dim);color:var(--purple)}:root{--remote-h:52px}#remoteBar{position:fixed;left:0;right:0;bottom:0;height:var(--remote-h);z-index:9999;display:flex;align-items:center;gap:8px 14px;padding:0 16px;background:var(--bg1);border-top:1px solid var(--gold)}#remoteInfo{flex:1;min-width:0;line-height:1.45}#remoteInfo div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#remoteNow{font-size:12px;color:var(--text0);font-weight:600}#remoteNext{font-size:10px;color:var(--text2)}#remoteNext.warn{color:var(--gold)}#remoteBar .remote-group{display:flex;align-items:center;gap:6px;flex-shrink:0}#remoteBar .remote-group[hidden]{display:none}#remoteBar .btn{height:36px}#remoteTimer{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;min-width:62px;text-align:center;color:var(--text2)}#remoteTimer.on{color:var(--green)}#remoteTimer.paused{color:var(--gold)}#remoteToggle{min-width:78px}#remotePrev,#remoteNextBtn{min-width:84px}@media (max-width:760px){:root{--remote-h:132px}#remoteBar{flex-wrap:wrap;align-content:center;padding:0 10px}#remoteInfo{flex-basis:100%}#remoteBar .remote-group{flex:1 1 100%}#remoteBar .remote-group .btn{flex:1;padding:0 4px}}#netBanner{display:none;position:fixed;left:50%;bottom:calc(var(--remote-h) + 10px);transform:translateX(-50%);width:max-content;max-width:min(680px,94vw);z-index:9000;background:var(--bg1);border:1.5px solid var(--red);border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.6;color:var(--text0);box-shadow:0 6px 24px rgba(0,0,0,.6)}#netBanner b{color:var(--red)}#netBanner .btn{margin-left:8px}.nb-detail{font-size:10px;color:var(--text2);overflow-wrap:anywhere}
 
-.vote-pick{width:100%;height:34px;border-radius:5px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:13px;font-family:inherit;cursor:pointer}.vote-pick:hover:not(:disabled){border-color:var(--gold)}.vote-pick:disabled{cursor:default}.vote-pick.set{color:var(--text0);font-size:17px;font-weight:700}.vote-pick.set.invalid{font-size:13px;color:var(--gold)}
-#votePicker .modal{width:760px}.vp-title{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}.vp-title .vp-field{color:var(--gold)}.vp-grid{display:grid;gap:10px}.vp-grid button,.vp-foot button{border-radius:8px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text0);font-family:inherit;font-weight:700;cursor:pointer}.vp-grid button{height:clamp(52px,12.5vh,120px);font-size:clamp(26px,5.5vh,50px)}.vp-foot{display:flex;gap:10px;margin-top:12px}.vp-foot button{flex:1;height:52px;font-size:17px}#votePicker button:hover{border-color:var(--gold);background:var(--gold-dim)}#votePicker button.on{border-color:var(--gold);color:var(--gold)}
+.vote-entry{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.vote-add{width:100%;height:40px;border-radius:6px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}.vote-add.minus{border:1.5px solid var(--red);background:var(--red-dim);color:#ffb3b1}.vote-add.plus{border:1.5px solid var(--green);background:var(--green-dim);color:var(--green)}.vote-add:hover:not(:disabled){filter:brightness(1.35)}.vote-add:disabled{opacity:.4;cursor:default}
+.vote-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;min-height:32px}.vote-chip{height:32px;padding:0 9px;border-radius:5px;border:1px solid var(--border2);background:var(--bg3);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}.vote-chip span{font-size:17px;font-weight:700;color:var(--text0)}.vote-chip:hover:not(:disabled){border-color:var(--red)}.vote-chip:disabled{cursor:default}.vote-chip.void span{color:var(--text2);text-decoration:line-through}.vote-void{font-size:11px;font-weight:700;color:var(--gold);margin-top:3px}.vp-title .vp-field.minus{color:#ff8a88}.vp-title .vp-field.plus{color:var(--green)}
+#votePicker .modal{width:760px}.vp-title{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}.vp-title .vp-field{color:var(--gold)}.vp-grid{display:grid;gap:10px}.vp-grid button,.vp-foot button{border-radius:8px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text0);font-family:inherit;font-weight:700;cursor:pointer}.vp-grid button{height:clamp(52px,12.5vh,120px);font-size:clamp(26px,5.5vh,50px)}.vp-foot{display:flex;gap:10px;margin-top:12px}.vp-foot button{flex:1;height:52px;font-size:17px}#votePicker button:hover{border-color:var(--gold);background:var(--gold-dim)}
 #medalBar{position:sticky;top:0;z-index:50;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;background:var(--bg0);box-shadow:0 -16px 0 var(--bg0);padding:8px 0;margin-bottom:6px}.mb-item{display:flex;align-items:center;gap:10px;background:var(--bg1);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-width:0}.mb-item b{font-size:17px;color:var(--gold)}.mb-text{min-width:0;font-size:12px;line-height:1.4}.mb-text div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip-nos{display:flex;flex-wrap:wrap;gap:8px}.chip-nos button{width:92px;height:62px;border-radius:8px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text0);font-family:inherit;cursor:pointer;overflow:hidden;padding:2px 6px}.chip-nos button:hover{border-color:var(--gold);background:var(--gold-dim)}.chip-nos b{display:block;font-size:24px;line-height:1.2}.chip-nos span{display:block;font-size:11px;color:var(--text1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip-form{border:1.5px solid var(--gold);border-radius:8px;background:var(--bg2);padding:12px}.chip-form-fields{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.chip-field{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.chip-field input{width:76px;height:46px;font-size:24px;font-weight:700;text-align:center}.chip-step{width:42px;height:46px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text0);font-size:22px;cursor:pointer}
 @media (max-width:700px){.mb-item{flex-direction:column;gap:2px;padding:4px;text-align:center}.mb-text{max-width:100%}.mb-item img{width:36px;height:36px}}
-</style> </head> <body> <div id=authGate><div class=auth-box><h1>読み込み中…</h1><p>承認状態を確認しています</p></div></div> <div id=topbar> <h1>削減アミダクジ <span>運営ツール</span></h1> <div class=spacer></div> <button class="btn btn-sm btn-gold" onclick='window.open("present.html","amidaPresent")' title="発表ツールを別ウィンドウで開く">▶ 発表ツール ↗</button> <span id=authUserBadge class=auth-user-badge style=display:none></span> <span id=sessionName style=font-size:11px;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap>セッション未選択</span> <span id=sbBadge onclick='openModal("sbModal")'>未接続</span> </div> <div id=remoteBar> <div id=remoteInfo><div id=remoteNow>発表ツール未接続</div><div id=remoteNext></div></div> <div class=remote-group id=remoteTimerGroup> <button class="btn" id=remoteMinus onclick='sendRemote("timerMinus")' disabled>−1:00</button> <span id=remoteTimer>--:--</span> <button class="btn" id=remotePlus onclick='sendRemote("timerPlus")' disabled>+1:00</button> <button class="btn btn-green" id=remoteToggle onclick=toggleRemoteTimer() disabled>▶ 開始</button> </div> <div class=remote-group id=remoteRevealGroup hidden> <button class="btn" id=remoteRevealReset onclick='sendRemote("revealReset")'>開示をリセット</button> <button class="btn" id=remoteRevealAll onclick='sendRemote("revealAll")'>全員開示</button> </div> <div class=remote-group> <button class="btn" id=remotePrev onclick='moveRemote("prev")' disabled>◀ 前へ</button> <button class="btn btn-gold" id=remoteNextBtn onclick='moveRemote("next")' disabled>次へ ▶</button> </div> </div> <div id=shell> <nav id=sidenav> <div class=nav-section>セッション</div> <div class="nav-item active" onclick='showPanel("panelSessions")' id=nav-panelSessions><span class=icon>▤</span>セッション管理</div> <div class=nav-item id=nav-userMgmt onclick='openModal("userMgmtModal"),loadUserApprovals()' style=display:none><span class=icon>👑</span>ユーザー管理</div> <hr class=nav-divider> <div class=nav-section>ゲーム運営</div> <div class=nav-item onclick='showPanel("panelSetup")' id=nav-panelSetup><span class=icon>⚙</span>セットアップ</div> <div class=nav-item onclick='showPanel("panelItems")' id=nav-panelItems><span class=icon>☑</span>物品リスト</div> <div class=nav-item onclick='showPanel("panelPlace")' id=nav-panelPlace><span class=icon>◉</span>場所決め投票</div> <div class=nav-item onclick='showPanel("panelVote")' id=nav-panelVote><span class=icon>✉</span>投票集計</div> <div class=nav-item onclick='showPanel("panelAmida")' id=nav-panelAmida><span class=icon>◎</span>アミダ管理</div> <hr class=nav-divider> <div class=nav-section>結果・記録</div> <div class=nav-item onclick='showPanel("panelResult")' id=nav-panelResult><span class=icon>★</span>最終集計</div> <div class=nav-item onclick='showPanel("panelLogs")' id=nav-panelLogs><span class=icon>≡</span>ログ</div> </nav> <div id=main> <div class="panel active" id=panelSessions> <div style=display:flex;align-items:center;gap:8px;margin-bottom:14px> <h2 style=font-size:15px;font-weight:700>セッション管理</h2> <button class="btn btn-green btn-sm" onclick='openModal("newSessionModal")'>+ 新規</button> <button class="btn btn-sm" onclick=loadSessions()>更新</button> </div> <div id=sessionList><div style=color:var(--text2);font-size:12px>読み込み中...</div></div> </div> <div class=panel id=panelSetup> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>セットアップ</h2> <div class=card> <div class=card-title>プレイヤー（名前・初期メダル）</div> <div id=playerListSetup></div> </div> <div class=card> <div class=card-title>確認</div> <div class=metrics id=setupMetrics></div> </div> </div> <div class=panel id=panelItems> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>物品リスト</h2> <div class=card> <div class=card-title>公演の条件（変えると数を計算し直します）</div> <div class=row style=gap:14px;align-items:flex-end> <div><label for=itPlayers style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>参加人数</label><input type=number id=itPlayers value=15 min=3 max=15 oninput=renderItems()></div> <div><label for=itShows style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>公演回数</label><input type=number id=itShows value=1 min=1 max=50 oninput=renderItems()></div> <div><label for=itMinus style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>マイナスカード/人</label><input type=number id=itMinus value=5 min=0 max=20 oninput=renderItems()></div> <div><label for=itPlace style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>場所決めカード/人</label><input type=number id=itPlace value=3 min=1 max=10 oninput=renderItems()></div> <div><label for=itStaff style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>運営スタッフ</label><input type=number id=itStaff value=2 min=1 max=20 oninput=renderItems()></div> <div><label for=itSpare style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>予備率（%）</label><input type=number id=itSpare value=20 min=0 max=100 oninput=renderItems()></div> <button class="btn btn-sm" onclick=itemsFromSession()>セッションを反映</button> </div> <div id=itemsNote style=font-size:11px;color:var(--text2);margin-top:10px;line-height:1.7></div> </div> <div id=itemsArea></div> </div> <div class=panel id=panelPlace> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>場所決め投票</h2> <div class=card style="padding:10px 14px"> <div style=display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px> <div class=row style=gap:10px> <span style=font-size:13px;font-weight:700>ラウンド <span id=placeRound style=color:var(--red)>1</span> / 3</span> <span id=placeTimerDisp style=font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700>05:00</span> <button class="btn btn-sm btn-green" id=placeTimerBtn onclick=togglePlaceTimer()>▶</button> <button class="btn btn-sm" onclick=resetPlaceTimer()>↺</button> </div> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=calcPlaceVotes()>集計</button> <button class="btn btn-sm btn-gold" onclick=randomAssign()>ランダム割当</button> <button class="btn btn-sm" onclick=prevPlaceRound()>◀ 前ラウンド</button> <button class="btn btn-sm" onclick=nextPlaceRound()>次ラウンド ▶</button> </div> </div> <div style=font-size:11px;color:var(--text2)> ルール：複数投票可。他プレイヤーとバッティングした位置への票は無効、単独票のうちAに近い位置が確定。確定済みプレイヤーも妨害投票可。最終ラウンドの未確定者は空席も含めてランダム割当。 </div> </div> <div class=card> <div class=card-title>希望位置を入力</div> <div id=placeVoteArea></div> </div> <div class=card> <div class=card-title>確定状況</div> <div id=placeResultArea></div> </div> <div class=card> <div class=card-title>集計ログ</div> <div class=logbox id=placeLogBox></div> </div> </div> <div class=panel id=panelVote> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>投票集計</h2> <div class=period-bar id=periodBar></div> <div class=card> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <span style=font-size:13px;font-weight:700>ターン <span id=curP style=color:var(--red)>1</span> / <span id=totalPDisp>5</span></span> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=adjPeriod(-1)>◀</button> <button class="btn btn-green btn-sm" onclick=calcVotes()>集計・保存</button> <button class="btn btn-sm" onclick=adjPeriod(1)>▶</button> </div> </div> <div id=voteArea></div> </div> <div id=voteResultArea></div> </div> <div class=panel id=panelAmida> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <h2 style=font-size:15px;font-weight:700>アミダ管理</h2> <div class=row style=gap:6px> <span id=amidaBarCount class="badge badge-gold" style=font-size:11px;padding:3px 10px>横線: -</span> <button class="btn btn-sm" onclick=saveBarState()>状態保存</button> </div> </div> <div class=card style="padding:10px 14px"> <div class=card-title style=margin-bottom:6px>ターン推移</div> <div class=turn-pager id=turnPager></div> <div id=turnChangeLog style=font-size:11px;color:var(--text2)></div> </div> <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap"> <div class=card style="padding:6px;flex:1 1 420px;min-width:320px"> <div id=amidaStageWrap style=display:flex;justify-content:center;align-items:center> <svg id=amidaSvg viewBox="-390 -390 780 780" xmlns=http://www.w3.org/2000/svg style=width:100%;max-height:560px></svg> </div> </div> <div class=card style="flex:0 1 300px;min-width:240px;max-height:600px;overflow-y:auto"> <div class=card-title>表示中ターンの投票結果ログ</div> <div id=amidaTurnLogBox style=font-size:11px><div style=color:var(--text2)>ログなし</div></div> </div> </div> <div class=card> <div class=card-title>横線一覧（クリックで消去/復活）</div> <div id=barGrid style=display:flex;flex-wrap:wrap;gap:5px></div> </div> </div> <div class=panel id=panelResult> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>最終集計</h2> <div id=medalBar></div> <div class=card id=chipInputCard> <div class=card-title>プレイヤーを1人ずつ選んで、生存者のメダルの保有枚数を入力</div> <div id=chipInputArea></div> <div style=margin-top:10px> <button class="btn btn-gold btn-sm" onclick=confirmChips()>確定して計算</button> <span id=chipConfirmed style=font-size:11px;color:var(--green);margin-left:8px;display:none>✓ 確定済み</span> </div> </div> <div id=resultContent></div> </div> <div class=panel id=panelLogs> <div style=display:flex;align-items:center;gap:8px;margin-bottom:12px> <h2 style=font-size:15px;font-weight:700>ログ</h2> <button class="btn btn-sm" onclick=exportCSV()>CSVエクスポート</button> </div> <div class=card> <div class=card-title>操作ログ</div> <div class=logbox id=opLogBox style=max-height:260px></div> </div> <div class=card> <div class=card-title>Supabase 保存済みログ</div> <div id=sbPeriodLogs style=font-size:12px;color:var(--text2)>読み込み中...</div> </div> </div> </div> </div> <div class=modal-bg id=votePicker style=display:none onclick='event.target===this&&closeModal("votePicker")'> <div class=modal></div> </div> <div class=modal-bg id=sbModal style=display:none onclick='event.target===this&&closeModal("sbModal")'> <div class=modal> <div class=modal-title>Supabase 接続設定</div> <div class=modal-row><label>Project URL</label><input id=sbUrl placeholder=https://xxxx.supabase.co></div> <div class=modal-row><label>Anon Key</label><input type=password id=sbKey placeholder=eyJ... autocomplete=off></div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("sbModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=testSb(!1)>接続テスト & 保存</button> </div> </div> </div> <div class=modal-bg id=userMgmtModal style=display:none onclick='event.target===this&&closeModal("userMgmtModal")'> <div class=modal style=max-width:680px;width:90vw> <div class=modal-title>👑 ユーザー管理（管理者専用）</div> <div id=userMgmtList style=max-height:60vh;overflow-y:auto;font-size:12px>読み込み中…</div> <div class=modal-actions> <button class="btn btn-sm" onclick=loadUserApprovals()>更新</button> <button class="btn btn-sm" onclick='closeModal("userMgmtModal")'>閉じる</button> </div> </div> </div> <div class=modal-bg id=newSessionModal style=display:none onclick='event.target===this&&closeModal("newSessionModal")'> <div class=modal> <div class=modal-title>新規セッション作成</div> <div class=modal-row><label>セッション名</label><input id=nsLabel placeholder="2026-05-03 第1回" style=width:100% oninput='document.getElementById("nsErrMsg").textContent=""'></div> <div id=nsErrMsg style=font-size:11px;color:var(--red);min-height:1.4em;margin-top:-6px;margin-bottom:6px></div> <div class=modal-row><label>公演の区分</label><select id=nsKind><option value=test selected>テスト用</option><option value=live>本番</option></select></div> <div class=modal-row><label>参加人数（3〜15人）</label><input type=number id=nsCount value=15 min=3 max=15 oninput="this.value=Math.min(15,Math.max(3,parseInt(this.value)||3))"></div> <div class=modal-row><label>横線/区間（本）</label><input type=number id=nsBarsPerSector value=6 min=1 max=20></div> <div class=modal-row><label>ターン数</label><input type=number id=nsTurnCount value=5 min=1 max=10></div> <div class=modal-row><label>1ターン（分）</label><input type=number id=nsTurnMinutes value=10 min=1 max=60></div> <div class=modal-row><label>マイナスカード/人（枚）</label><input type=number id=nsMinusCards value=5 min=0 max=20></div> <div class=modal-row><label>プラスカード/人（枚）</label><input type=number id=nsPlusCards value=0 min=0 max=10></div> <div style="margin-top:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px"> <div style=font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold);margin-bottom:6px>拡張ルール設定（裏ルール — プレイヤーには非公開）</div> <div style=font-size:11px;color:var(--text2);margin-bottom:6px>賞金（最終生存3名・1〜3位／円）</div> <div id=nsPrizeBFields style=margin-bottom:8px> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>1位（円）</label><input type=number id=nsPrizeB1 value=60000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>2位（円）</label><input type=number id=nsPrizeB2 value=30000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:0><label style=font-size:10px>3位（円）</label><input type=number id=nsPrizeB3 value=10000000 min=1 step=1000></div> <div style=font-size:10px;color:var(--text2);margin-top:4px>※ タイブレーク: ルート数同点時はAに近い始点を優先</div> </div> <div style=display:flex;flex-direction:column;gap:4px;margin-top:6px> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsHiddenLines> 裏ルール: 不可視線（A0,B0,...＝最外周）を導入 </label> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsPermaLock> ルール3: 同一線にマイナス2連投で永久無効化 </label> </div> <div style=font-size:10px;color:var(--text2);margin-top:6px>※ ルール4〈流れ〉は廃止されました</div> </div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("newSessionModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=createSession()>作成</button> </div> </div> </div> <div id=netBanner role=status></div> <div id=confirmBg> <div id=confirmBox> <div id=confirmMsg></div> <div id=confirmActions> <button class="btn btn-sm" id=confirmNo>キャンセル</button> <button class="btn btn-red btn-sm" id=confirmYes>実行</button> </div> </div> </div> <script src="common.js?v=2"></script> <script>
+</style> </head> <body> <div id=authGate><div class=auth-box><h1>読み込み中…</h1><p>承認状態を確認しています</p></div></div> <div id=topbar> <h1>削減アミダクジ <span>運営ツール</span></h1> <div class=spacer></div> <button class="btn btn-sm btn-gold" onclick='window.open("present.html","amidaPresent")' title="発表ツールを別ウィンドウで開く">▶ 発表ツール ↗</button> <span id=authUserBadge class=auth-user-badge style=display:none></span> <span id=sessionName style=font-size:11px;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap>セッション未選択</span> <span id=sbBadge onclick='openModal("sbModal")'>未接続</span> </div> <div id=remoteBar> <div id=remoteInfo><div id=remoteNow>発表ツール未接続</div><div id=remoteNext></div></div> <div class=remote-group id=remoteTimerGroup> <button class="btn" id=remoteMinus onclick='sendRemote("timerMinus")' disabled>−1:00</button> <span id=remoteTimer>--:--</span> <button class="btn" id=remotePlus onclick='sendRemote("timerPlus")' disabled>+1:00</button> <button class="btn btn-green" id=remoteToggle onclick=toggleRemoteTimer() disabled>▶ 開始</button> </div> <div class=remote-group id=remoteRevealGroup hidden> <button class="btn" id=remoteRevealReset onclick='sendRemote("revealReset")'>開示をリセット</button> <button class="btn" id=remoteRevealAll onclick='sendRemote("revealAll")'>全員開示</button> </div> <div class=remote-group> <button class="btn" id=remotePrev onclick='moveRemote("prev")' disabled>◀ 前へ</button> <button class="btn btn-gold" id=remoteNextBtn onclick='moveRemote("next")' disabled>次へ ▶</button> </div> </div> <div id=shell> <nav id=sidenav> <div class=nav-section>セッション</div> <div class="nav-item active" onclick='showPanel("panelSessions")' id=nav-panelSessions><span class=icon>▤</span>セッション管理</div> <div class=nav-item id=nav-userMgmt onclick='openModal("userMgmtModal"),loadUserApprovals()' style=display:none><span class=icon>👑</span>ユーザー管理</div> <hr class=nav-divider> <div class=nav-section>ゲーム運営</div> <div class=nav-item onclick='showPanel("panelSetup")' id=nav-panelSetup><span class=icon>⚙</span>セットアップ</div> <div class=nav-item onclick='showPanel("panelItems")' id=nav-panelItems><span class=icon>☑</span>物品リスト</div> <div class=nav-item onclick='showPanel("panelPlace")' id=nav-panelPlace><span class=icon>◉</span>場所決め投票</div> <div class=nav-item onclick='showPanel("panelVote")' id=nav-panelVote><span class=icon>✉</span>投票集計</div> <div class=nav-item onclick='showPanel("panelAmida")' id=nav-panelAmida><span class=icon>◎</span>アミダ管理</div> <hr class=nav-divider> <div class=nav-section>結果・記録</div> <div class=nav-item onclick='showPanel("panelResult")' id=nav-panelResult><span class=icon>★</span>最終集計</div> <div class=nav-item onclick='showPanel("panelLogs")' id=nav-panelLogs><span class=icon>≡</span>ログ</div> </nav> <div id=main> <div class="panel active" id=panelSessions> <div style=display:flex;align-items:center;gap:8px;margin-bottom:14px> <h2 style=font-size:15px;font-weight:700>セッション管理</h2> <button class="btn btn-green btn-sm" onclick='openModal("newSessionModal")'>+ 新規</button> <button class="btn btn-sm" onclick=loadSessions()>更新</button> </div> <div id=sessionList><div style=color:var(--text2);font-size:12px>読み込み中...</div></div> </div> <div class=panel id=panelSetup> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>セットアップ</h2> <div class=card> <div class=card-title>プレイヤー（名前・初期メダル）</div> <div id=playerListSetup></div> </div> <div class=card> <div class=card-title>確認</div> <div class=metrics id=setupMetrics></div> </div> </div> <div class=panel id=panelItems> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>物品リスト</h2> <div class=card> <div class=card-title>公演の条件（変えると数を計算し直します）</div> <div class=row style=gap:14px;align-items:flex-end> <div><label for=itPlayers style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>参加人数</label><input type=number id=itPlayers value=15 min=3 max=15 oninput=renderItems()></div> <div><label for=itShows style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>公演回数</label><input type=number id=itShows value=1 min=1 max=50 oninput=renderItems()></div> <div><label for=itMinus style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>マイナスカード/人</label><input type=number id=itMinus value=5 min=0 max=20 oninput=renderItems()></div> <div><label for=itPlace style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>場所決めカード/人</label><input type=number id=itPlace value=3 min=1 max=10 oninput=renderItems()></div> <div><label for=itStaff style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>運営スタッフ</label><input type=number id=itStaff value=2 min=1 max=20 oninput=renderItems()></div> <div><label for=itSpare style=display:block;font-size:11px;color:var(--text2);margin-bottom:3px>予備率（%）</label><input type=number id=itSpare value=20 min=0 max=100 oninput=renderItems()></div> <button class="btn btn-sm" onclick=itemsFromSession()>セッションを反映</button> </div> <div id=itemsNote style=font-size:11px;color:var(--text2);margin-top:10px;line-height:1.7></div> </div> <div id=itemsArea></div> </div> <div class=panel id=panelPlace> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>場所決め投票</h2> <div class=card style="padding:10px 14px"> <div style=display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px> <div class=row style=gap:10px> <span style=font-size:13px;font-weight:700>ラウンド <span id=placeRound style=color:var(--red)>1</span> / 3</span> <span id=placeTimerDisp style=font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700>05:00</span> <button class="btn btn-sm btn-green" id=placeTimerBtn onclick=togglePlaceTimer()>▶</button> <button class="btn btn-sm" onclick=resetPlaceTimer()>↺</button> </div> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=calcPlaceVotes()>集計</button> <button class="btn btn-sm btn-gold" onclick=randomAssign()>ランダム割当</button> <button class="btn btn-sm" onclick=prevPlaceRound()>◀ 前ラウンド</button> <button class="btn btn-sm" onclick=nextPlaceRound()>次ラウンド ▶</button> </div> </div> <div style=font-size:11px;color:var(--text2)> ルール：複数投票可。他プレイヤーとバッティングした位置への票は無効、単独票のうちAに近い位置が確定。確定済みプレイヤーも妨害投票可。最終ラウンドの未確定者は空席も含めてランダム割当。 </div> </div> <div class=card> <div class=card-title>希望位置を入力</div> <div id=placeVoteArea></div> </div> <div class=card> <div class=card-title>確定状況</div> <div id=placeResultArea></div> </div> <div class=card> <div class=card-title>集計ログ</div> <div class=logbox id=placeLogBox></div> </div> </div> <div class=panel id=panelVote> <h2 style=font-size:15px;font-weight:700;margin-bottom:10px>投票集計</h2> <div class=period-bar id=periodBar></div> <div class=card> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <span style=font-size:13px;font-weight:700>ターン <span id=curP style=color:var(--red)>1</span> / <span id=totalPDisp>5</span></span> <div class=row style=gap:6px> <button class="btn btn-sm" onclick=adjPeriod(-1)>◀</button> <button class="btn btn-green btn-sm" onclick=calcVotes()>集計・保存</button> <button class="btn btn-sm" onclick=adjPeriod(1)>▶</button> </div> </div> <div id=voteArea></div> </div> <div id=voteResultArea></div> </div> <div class=panel id=panelAmida> <div style=display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px> <h2 style=font-size:15px;font-weight:700>アミダ管理</h2> <div class=row style=gap:6px> <span id=amidaBarCount class="badge badge-gold" style=font-size:11px;padding:3px 10px>横線: -</span> <button class="btn btn-sm" onclick=saveBarState()>状態保存</button> </div> </div> <div class=card style="padding:10px 14px"> <div class=card-title style=margin-bottom:6px>ターン推移</div> <div class=turn-pager id=turnPager></div> <div id=turnChangeLog style=font-size:11px;color:var(--text2)></div> </div> <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap"> <div class=card style="padding:6px;flex:1 1 420px;min-width:320px"> <div id=amidaStageWrap style=display:flex;justify-content:center;align-items:center> <svg id=amidaSvg viewBox="-390 -390 780 780" xmlns=http://www.w3.org/2000/svg style=width:100%;max-height:560px></svg> </div> </div> <div class=card style="flex:0 1 300px;min-width:240px;max-height:600px;overflow-y:auto"> <div class=card-title>表示中ターンの投票結果ログ</div> <div id=amidaTurnLogBox style=font-size:11px><div style=color:var(--text2)>ログなし</div></div> </div> </div> <div class=card> <div class=card-title>横線一覧（クリックで消去/復活）</div> <div id=barGrid style=display:flex;flex-wrap:wrap;gap:5px></div> </div> </div> <div class=panel id=panelResult> <h2 style=font-size:15px;font-weight:700;margin-bottom:12px>最終集計</h2> <div id=medalBar></div> <div class=card id=chipInputCard> <div class=card-title>プレイヤーを1人ずつ選んで、生存者のメダルの保有枚数を入力</div> <div id=chipInputArea></div> <div style=margin-top:10px> <button class="btn btn-gold btn-sm" onclick=confirmChips()>確定して計算</button> <span id=chipConfirmed style=font-size:11px;color:var(--green);margin-left:8px;display:none>✓ 確定済み</span> </div> </div> <div id=resultContent></div> </div> <div class=panel id=panelLogs> <div style=display:flex;align-items:center;gap:8px;margin-bottom:12px> <h2 style=font-size:15px;font-weight:700>ログ</h2> <button class="btn btn-sm" onclick=exportCSV()>CSVエクスポート</button> </div> <div class=card> <div class=card-title>操作ログ</div> <div class=logbox id=opLogBox style=max-height:260px></div> </div> <div class=card> <div class=card-title>Supabase 保存済みログ</div> <div id=sbPeriodLogs style=font-size:12px;color:var(--text2)>読み込み中...</div> </div> </div> </div> </div> <div class=modal-bg id=votePicker style=display:none onclick='event.target===this&&closeModal("votePicker")'> <div class=modal></div> </div> <div class=modal-bg id=sbModal style=display:none onclick='event.target===this&&closeModal("sbModal")'> <div class=modal> <div class=modal-title>Supabase 接続設定</div> <div class=modal-row><label>Project URL</label><input id=sbUrl placeholder=https://xxxx.supabase.co></div> <div class=modal-row><label>Anon Key</label><input type=password id=sbKey placeholder=eyJ... autocomplete=off></div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("sbModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=testSb(!1)>接続テスト & 保存</button> </div> </div> </div> <div class=modal-bg id=userMgmtModal style=display:none onclick='event.target===this&&closeModal("userMgmtModal")'> <div class=modal style=max-width:680px;width:90vw> <div class=modal-title>👑 ユーザー管理（管理者専用）</div> <div id=userMgmtList style=max-height:60vh;overflow-y:auto;font-size:12px>読み込み中…</div> <div class=modal-actions> <button class="btn btn-sm" onclick=loadUserApprovals()>更新</button> <button class="btn btn-sm" onclick='closeModal("userMgmtModal")'>閉じる</button> </div> </div> </div> <div class=modal-bg id=newSessionModal style=display:none onclick='event.target===this&&closeModal("newSessionModal")'> <div class=modal> <div class=modal-title>新規セッション作成</div> <div class=modal-row><label>セッション名</label><input id=nsLabel placeholder="2026-05-03 第1回" style=width:100% oninput='document.getElementById("nsErrMsg").textContent=""'></div> <div id=nsErrMsg style=font-size:11px;color:var(--red);min-height:1.4em;margin-top:-6px;margin-bottom:6px></div> <div class=modal-row><label>公演の区分</label><select id=nsKind><option value=test selected>テスト用</option><option value=live>本番</option></select></div> <div class=modal-row><label>参加人数（3〜15人）</label><input type=number id=nsCount value=15 min=3 max=15 oninput="this.value=Math.min(15,Math.max(3,parseInt(this.value)||3))"></div> <div class=modal-row><label>横線/区間（本）</label><input type=number id=nsBarsPerSector value=6 min=1 max=20></div> <div class=modal-row><label>ターン数</label><input type=number id=nsTurnCount value=5 min=1 max=10></div> <div class=modal-row><label>1ターン（分）</label><input type=number id=nsTurnMinutes value=10 min=1 max=60></div> <div class=modal-row><label>マイナスカード/人（枚）</label><input type=number id=nsMinusCards value=5 min=0 max=20></div> <div class=modal-row><label>プラスカード/人（枚）</label><input type=number id=nsPlusCards value=0 min=0 max=10></div> <div style="margin-top:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px"> <div style=font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold);margin-bottom:6px>拡張ルール設定（裏ルール — プレイヤーには非公開）</div> <div style=font-size:11px;color:var(--text2);margin-bottom:6px>賞金（最終生存3名・1〜3位／円）</div> <div id=nsPrizeBFields style=margin-bottom:8px> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>1位（円）</label><input type=number id=nsPrizeB1 value=60000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:4px><label style=font-size:10px>2位（円）</label><input type=number id=nsPrizeB2 value=30000000 min=1 step=1000></div> <div class=modal-row style=margin-bottom:0><label style=font-size:10px>3位（円）</label><input type=number id=nsPrizeB3 value=10000000 min=1 step=1000></div> <div style=font-size:10px;color:var(--text2);margin-top:4px>※ タイブレーク: ルート数同点時はAに近い始点を優先</div> </div> <div style=display:flex;flex-direction:column;gap:4px;margin-top:6px> <label style=display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer> <input type=checkbox id=nsHiddenLines> 裏ルール: 不可視線（A0,B0,...＝最外周）を導入 </label> </div> <div style=font-size:10px;color:var(--text2);margin-top:6px>※ ルール3〈永久ロック〉とルール4〈流れ〉は廃止されました</div> </div> <div class=modal-actions> <button class="btn btn-sm" onclick='closeModal("newSessionModal")'>キャンセル</button> <button class="btn btn-green btn-sm" onclick=createSession()>作成</button> </div> </div> </div> <div id=netBanner role=status></div> <div id=confirmBg> <div id=confirmBox> <div id=confirmMsg></div> <div id=confirmActions> <button class="btn btn-sm" id=confirmNo>キャンセル</button> <button class="btn btn-red btn-sm" id=confirmYes>実行</button> </div> </div> </div> <script src="common.js?v=2"></script> <script>
 async function loadUserApprovals() {
   const e = document.getElementById("userMgmtList");
   if (e) {
@@ -159,28 +160,14 @@ const DEFAULT_RULES_CONFIG = {
   prizeB2: 3e7,
   prizeB3: 1e7,
   hiddenLines: !1,
-  permaLock: !1,
   flow: !1,
   placeReVoteOnce: !1,
   hidePlaceResults: !1,
 };
 let rulesConfig = { ...DEFAULT_RULES_CONFIG },
-  barsHidden = [],
-  barsLocked = [],
-  voterEdgeMinusCount = {};
+  barsHidden = [];
 function isHidden(e) {
   return barsHidden && barsHidden.includes(e);
-}
-// turn を渡すと、そのラウンド終了時点で永久ロックされていたかを返す（省略時は現在）
-function isLocked(e, turn = 1 / 0) {
-  return barsLocked.includes(e) && (turn === 1 / 0 || lockTurn(e) <= turn);
-}
-// 横線が永久ロックされたラウンド。集計ログに記録がなければ、最初からロック扱い
-function lockTurn(idx) {
-  const turn = Object.keys(periodLogs).find((t) =>
-    periodLogs[t].barChanges.some((c) => c.num === idx + 1 && String(c.action).startsWith("永久ロック")),
-  );
-  return Number(turn || 0);
 }
 // 最後に集計したラウンド（未集計なら 0）。現在の盤面は、このラウンド終了時点のもの
 function lastTallied() {
@@ -397,7 +384,6 @@ async function createSession() {
       prizeB2: Math.max(1, parseInt(document.getElementById("nsPrizeB2").value) || 3e7),
       prizeB3: Math.max(1, parseInt(document.getElementById("nsPrizeB3").value) || 1e7),
       hiddenLines: !!document.getElementById("nsHiddenLines").checked,
-      permaLock: !!document.getElementById("nsPermaLock").checked,
       flow: !1,
       placeReVoteOnce: "new" === d,
       hidePlaceResults: !1,
@@ -411,7 +397,6 @@ async function createSession() {
     plusCardCount: o,
     rulesConfig: c,
     barsHidden: c.hiddenLines ? Array.from({ length: l }, (e, t) => l * n + t) : [],
-    barsLocked: [],
   };
   if ((closeModal("newSessionModal"), sbOK)) {
     setSbStatus("busy");
@@ -517,9 +502,6 @@ async function selectSession(e, loaded) {
   const n = t.meta || {};
   ((rulesConfig = Object.assign({ ...DEFAULT_RULES_CONFIG }, n.rulesConfig || {})),
     (barsHidden = Array.isArray(n.barsHidden) ? [...n.barsHidden] : []),
-    (barsLocked = Array.isArray(n.barsLocked) ? [...n.barsLocked] : []),
-    (voterEdgeMinusCount =
-      "object" == typeof n.voterEdgeMinusCount && n.voterEdgeMinusCount ? { ...n.voterEdgeMinusCount } : {}),
     (barsPerSector =
       n.barsPerSector || (t.player_count > 0 ? Math.round(t.bars.length / t.player_count) : 6) || 6),
     (minusCardCount = "number" == typeof n.minusCardCount ? n.minusCardCount : 3),
@@ -550,7 +532,9 @@ async function selectSession(e, loaded) {
   periodLogs = {};
   _manualBarLogs = {};
   _amidaViewTurn = null;
-  voteInputState = n.voteInputState || {};
+  voteInputState = Object.fromEntries(
+    Object.entries(n.voteInputState || {}).map(([turn, state]) => [turn, upgradeVoteInput(state)]),
+  );
   logs.forEach(restorePeriodLog);
   updateLostRight();
   ((period = 1),
@@ -573,8 +557,6 @@ function voteMeta() {
   return {
     voteInputState: voteInputState,
     barsHidden: [...barsHidden],
-    barsLocked: [...barsLocked],
-    voterEdgeMinusCount: { ...voterEdgeMinusCount },
   };
 }
 // 保存する内容を積む。meta は変更を重ね、fields（players・bars）と一緒に saveUnsaved で送る
@@ -701,7 +683,7 @@ function renderPeriodBar() {
     (document.getElementById("totalPDisp").textContent = totalTurns),
     (document.getElementById("periodBar").innerHTML = Array.from({ length: totalTurns }, (e, t) => {
       const n = t + 1;
-      return `<div class="pdot ${n < period ? "done" : n === period ? "current" : ""}" onclick="saveVoteInputState();period=${n};renderPeriodBar();renderVote();restoreVoteInputState()">${n}</div>`;
+      return `<div class="pdot ${n < period ? "done" : n === period ? "current" : ""}" onclick="period=${n};renderVote()">${n}</div>`;
     }).join("")));
 }
 function renderVote() {
@@ -710,10 +692,7 @@ function renderVote() {
       '<div style="color:var(--text2);font-size:12px">セットアップを先に完了してください</div>');
   renderPeriodBar();
   const e = !!periodLogs[period],
-    t = players.length,
-    // 票の入力欄。値は隠し項目に持ち、ボタンからポップアップで選ぶ
-    s = (id, label, blank) =>
-      `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${label}</div>\n      <input type="hidden" id="${id}_alpha"><input type="hidden" id="${id}_num">\n      <button type="button" class="vote-pick" id="${id}_btn" data-blank="${blank}" ${e ? "disabled" : ""} onclick="openVotePicker('${id}')">${blank}</button>\n    </div>`;
+    t = players.length;
   const o = e
       ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み${isDbSession() ? (_unsavedLogs[period] ? _saving ? "・保存中…" : '・<b style="color:var(--red)">未保存</b> <button class="btn btn-sm" onclick="retryUnsavedLogs()" style="font-size:11px">保存し直す</button>' : "・保存済み") : ""}</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
       : "",
@@ -744,11 +723,10 @@ function renderVote() {
                 return `<div class="vri-row"><span class="vri-label">${e.label}</span>${n ? n + " →" : ""} <span class="${t}">${e.status}</span></div>`;
               })
               .join("")}</div>`),
-          `<div class="vote-card ${r ? "lost" : ""}${e ? " locked" : ""}">\n          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">\n            <div style="width:32px;height:32px;border-radius:4px;background:var(--bg3);border:1px solid var(--border2);color:var(--text0);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${a}</div>\n            <span style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;letter-spacing:.02em">${esc(voterName(t))}</span>\n            ${o}\n            ${r ? '<span class="badge badge-red" style="font-size:10px;padding:1px 5px">権なし</span>' : ""}\n          </div>\n          ${r ? "" : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">\n            ${s("vm_" + t, "マイナス①", "未")}\n            ${s("vm2_" + t, "マイナス②", "―")}\n            ${s("vp_" + t, "プラス", "未")}\n          </div>`}\n          ${l}\n        </div>`
+          `<div class="vote-card ${r ? "lost" : ""}${e ? " locked" : ""}">\n          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">\n            <div style="width:32px;height:32px;border-radius:4px;background:var(--bg3);border:1px solid var(--border2);color:var(--text0);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${a}</div>\n            <span style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;letter-spacing:.02em">${esc(voterName(t))}</span>\n            ${o}\n            ${r ? '<span class="badge badge-red" style="font-size:10px;padding:1px 5px">権なし</span>' : ""}\n          </div>\n          ${r || l ? "" : voteEntry(t, e)}\n          ${l}\n        </div>`
         );
       })
       .join("")}\n    </div>`),
-    restoreVoteInputState(),
     (document.getElementById("voteResultArea").innerHTML = ""));
 }
 async function unlockVote() {
@@ -758,12 +736,8 @@ async function unlockVote() {
     return void alert(`T${last} が集計済みです。盤面が食い違わないよう、T${last} から順に解除してください。`);
   if (!confirm(`T${period} の集計を解除しますか？\n横線への変更も元に戻ります。`)) return;
   const pre = periodLogs[period].preState;
-  // この集計で加わった永久ロック・可視化・累積カウントも巻き戻す
-  if (pre) {
-    barsLocked = [...(pre.barsLocked || [])];
-    barsHidden = [...(pre.barsHidden || [])];
-    voterEdgeMinusCount = { ...(pre.voterEdgeMinusCount || {}) };
-  }
+  // この集計での可視化も巻き戻す
+  if (pre) barsHidden = [...(pre.barsHidden || [])];
   delete periodLogs[period];
   updateLostRight();
   delete barsHistory[period];
@@ -791,73 +765,74 @@ function barLabelToIdx(e, t, n) {
     s = o - 1 - i;
   return r < 0 || isNaN(a) || i < 0 || s < 0 || s >= o ? null : r + s * n;
 }
-// 投票欄の入力を横線番号（1始まり）で返す。未入力や範囲外は null
-function readVote(fieldId) {
-  const alphaEl = document.getElementById(fieldId + "_alpha"),
-    numEl = document.getElementById(fieldId + "_num");
-  if (!alphaEl || !numEl || !alphaEl.value || !numEl.value) return null;
-  const idx = barLabelToIdx(alphaEl.value, numEl.value, players.length);
-  return null === idx || idx < 0 || idx >= bars.length ? null : idx + 1;
+// 票の入力は voteInputState[ターン][席] = { minus: [...], plus: [...] } に持つ。
+// 1枚のカードは "C2" のような横線の番号か、効果のない「無効票」
+const INVALID_VOTE = "x",
+  VOTE_KINDS = [
+    { key: "minus", label: "マイナス" },
+    { key: "plus", label: "プラス" },
+  ];
+function votesOf(pi) {
+  const { minus = [], plus = [] } = (voteInputState[period] || {})[pi] || {};
+  return { minus, plus };
 }
-// 投票欄のアルファベットの代わりに選ぶ「無効票」。横線には何も起きないが、投票したものとして扱う
-const INVALID_VOTE = "x";
-function isInvalidVote(fieldId) {
-  const alphaEl = document.getElementById(fieldId + "_alpha");
-  return !!alphaEl && alphaEl.value === INVALID_VOTE;
+// 効果を持ちうるカード。無効票は何枚あっても枚数に数えない
+function realCards(cards) {
+  return cards.filter((card) => card !== INVALID_VOTE);
 }
-// 無効票には横線の番号がないので、番号欄を空にして選べなくする
-function setVote(fieldId, alpha, num) {
-  const alphaEl = document.getElementById(fieldId + "_alpha"),
-    btn = document.getElementById(fieldId + "_btn");
-  if (!alphaEl) return;
-  const invalid = alpha === INVALID_VOTE;
-  alphaEl.value = alpha;
-  document.getElementById(fieldId + "_num").value = invalid ? "" : num;
-  btn.textContent = invalid ? "無効票" : alpha + num || btn.dataset.blank;
-  btn.classList.toggle("set", !!alpha);
-  btn.classList.toggle("invalid", invalid);
+// 同じ人が同じ種類のカードを2枚以上出したら、その種類は全て無効になる
+function isVoided(cards) {
+  return realCards(cards).length > 1;
 }
-const VOTE_FIELDS = [
-  { id: "vm", key: "minus1", label: "マイナス①" },
-  { id: "vm2", key: "minus2", label: "マイナス②" },
-  { id: "vp", key: "plus", label: "プラス" },
-];
-function saveVoteInputState() {
-  const state = {};
-  players.forEach((_, pi) => {
-    VOTE_FIELDS.forEach(({ id }) => {
-      const fieldId = `${id}_${pi}`,
-        alphaEl = document.getElementById(fieldId + "_alpha"),
-        numEl = document.getElementById(fieldId + "_num");
-      if (alphaEl && numEl) state[fieldId] = { alpha: alphaEl.value, num: numEl.value };
-    });
+// カードの番号を横線番号（1始まり）に直す。盤面にない番号は null
+function voteToBarNo(card) {
+  const idx = barLabelToIdx(card[0], card.slice(1), players.length);
+  return null === idx || idx >= bars.length ? null : idx + 1;
+}
+// マイナス①・マイナス②・プラスの3欄だったころの入力状態を、いまの形に直す
+function upgradeVoteInput(state) {
+  const upgraded = {};
+  Object.entries(state || {}).forEach(([key, value]) => {
+    const old = /^(vm2?|vp)_(\d+)$/.exec(key);
+    if (!old) return void (upgraded[key] = value);
+    const votes = (upgraded[old[2]] = upgraded[old[2]] || { minus: [], plus: [] }),
+      card = value.alpha === INVALID_VOTE ? INVALID_VOTE : value.alpha && value.num ? value.alpha + value.num : "";
+    if (card) votes["vp" === old[1] ? "plus" : "minus"].push(card);
   });
-  voteInputState[period] = state;
+  return upgraded;
 }
-// 保存済みの票（横線番号）から、投票欄の入力状態を作り直す
+// 保存済みの票（横線番号）から、入力状態を作り直す
 function votesToInputState(votes) {
-  const seats = players.length,
-    toInput = (barNo) => {
-      const idx = Number(barNo) - 1;
-      return null == barNo || idx < 0
-        ? { alpha: "", num: "" }
-        : // 段番号は _labelForBar と同じ規則（外側=小）で導出する
-          { alpha: ALPHA[idx % seats], num: _labelForBar(idx, seats).slice(1) };
-    },
+  const toCard = (barNo) => (barNo === INVALID_VOTE ? barNo : barLabel(Number(barNo) - 1, players.length)),
     state = {};
   votes.forEach((vote) => {
-    VOTE_FIELDS.forEach(({ id, key }) => {
-      state[`${id}_${vote.player_idx}`] = (vote.invalid || []).includes(key)
-        ? { alpha: INVALID_VOTE, num: "" }
-        : toInput(vote[key]);
-    });
+    // 以前の形式は minus1・minus2・plus に1枚ずつ入り、無効票は invalid に欄の名前が入っている
+    const old = (key) => ((vote.invalid || []).includes(key) ? INVALID_VOTE : vote[key]),
+      cards = Array.isArray(vote.minus) ? vote : { minus: [old("minus1"), old("minus2")], plus: [old("plus")] };
+    state[vote.player_idx] = {
+      minus: cards.minus.filter(Boolean).map(toCard),
+      plus: cards.plus.filter(Boolean).map(toCard),
+    };
   });
   return state;
 }
-// ─── 横線を選ぶポップアップ（アルファベット → 数字の順に選ぶと閉じる） ───
-let _pick = null; // { fieldId, alpha }
-function openVotePicker(fieldId) {
-  _pick = { fieldId, alpha: "" };
+// 1人分の入力欄。ボタンを押すたびにカードが1枚増え、カードを押すと取り消せる
+function voteEntry(pi, locked) {
+  const votes = votesOf(pi);
+  return `<div class="vote-entry">${VOTE_KINDS.map(({ key, label }) => {
+    const cards = votes[key],
+      voided = !locked && isVoided(cards),
+      chips = cards.map((card, i) => {
+        const text = card === INVALID_VOTE ? "無効票" : card;
+        return `<button type="button" class="vote-chip${voided && card !== INVALID_VOTE ? " void" : ""}" ${locked ? "disabled" : `title="取り消す" onclick="removeVote(${pi},'${key}',${i})"`}><span>${text}</span>${locked ? "" : " ×"}</button>`;
+      });
+    return `<div><button type="button" class="vote-add ${key}" ${locked ? "disabled" : ""} onclick="openVotePicker(${pi},'${key}')">${"minus" === key ? "−" : "＋"} ${label}</button><div class="vote-chips">${chips.join("")}</div>${voided ? `<div class="vote-void">${realCards(cards).length}枚のため${label}は全て無効</div>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+// ─── 票を選ぶポップアップ（アルファベット → 数字、または無効票を選ぶと閉じる） ───
+let _pick = null; // { pi, kind, alpha }
+function openVotePicker(pi, kind) {
+  _pick = { pi, kind, alpha: "" };
   renderVotePicker();
   openModal("votePicker");
 }
@@ -865,61 +840,55 @@ function pickAlpha(alpha) {
   _pick.alpha = alpha;
   renderVotePicker();
 }
-function pickVote(alpha, num) {
-  setVote(_pick.fieldId, alpha, num);
-  saveVoteInputState();
+function addVote(card) {
+  const { pi, kind } = _pick,
+    votes = votesOf(pi);
+  editVotes(pi, { ...votes, [kind]: [...votes[kind], card] });
   closeModal("votePicker");
 }
+function removeVote(pi, kind, i) {
+  const votes = votesOf(pi);
+  editVotes(pi, { ...votes, [kind]: votes[kind].filter((_, k) => k !== i) });
+}
+function editVotes(pi, votes) {
+  voteInputState[period] = { ...voteInputState[period], [pi]: votes };
+  renderVote();
+}
 function renderVotePicker() {
-  const { fieldId, alpha } = _pick,
-    [id, pi] = fieldId.split("_"),
-    now = (part) => document.getElementById(`${fieldId}_${part}`).value,
-    button = (label, action, on) => `<button type="button" class="${on ? "on" : ""}" onclick="${action}">${label}</button>`,
+  const { pi, kind, alpha } = _pick,
+    { label } = VOTE_KINDS.find(({ key }) => key === kind),
+    count = realCards(votesOf(pi)[kind]).length + 1,
+    button = (text, action) => `<button type="button" onclick="${action}">${text}</button>`,
     first = rulesConfig.hiddenLines ? 0 : 1,
-    nums = Array.from({ length: barsPerSector + 1 - first }, (_, i) => String(i + first)),
     choices = alpha
-      ? nums.map((n) => button(alpha + n, `pickVote('${alpha}','${n}')`, now("alpha") === alpha && now("num") === n))
-      : [...ALPHA.slice(0, players.length)].map((a) => button(a, `pickAlpha('${a}')`, now("alpha") === a));
+      ? Array.from({ length: barsPerSector + 1 - first }, (_, i) => alpha + (i + first)).map((card) => button(card, `addVote('${card}')`))
+      : [...ALPHA.slice(0, players.length)].map((a) => button(a, `pickAlpha('${a}')`));
   document.querySelector("#votePicker .modal").innerHTML = `
-    <div class="vp-title"><span>${voterNo(pi)}. ${esc(voterName(pi))}</span><span class="vp-field">${VOTE_FIELDS.find((f) => f.id === id).label}</span><span style="font-size:14px;color:var(--text1)">${alpha ? "数字を選択" : "アルファベットを選択"}</span></div>
+    <div class="vp-title"><span>${voterNo(pi)}. ${esc(voterName(pi))}</span><span class="vp-field ${kind}">${label}${count > 1 ? ` ${count}枚目` : ""}</span><span style="font-size:14px;color:var(--text1)">${alpha ? "数字を選択" : "アルファベットを選択"}</span></div>
     <div class="vp-grid" style="grid-template-columns:repeat(${choices.length > 16 ? 5 : 4},1fr)">${choices.join("")}</div>
-    <div class="vp-foot">${
-      alpha
-        ? button("← アルファベットに戻る", "pickAlpha('')")
-        : button("無効票", `pickVote('${INVALID_VOTE}','')`, now("alpha") === INVALID_VOTE) + button("未入力に戻す", "pickVote('','')")
-    }${button("閉じる", "closeModal('votePicker')")}</div>`;
+    <div class="vp-foot">${alpha ? button("← アルファベットに戻る", "pickAlpha('')") : button("無効票", `addVote('${INVALID_VOTE}')`)}${button("閉じる", "closeModal('votePicker')")}</div>`;
 }
 document.addEventListener("keydown", (e) => {
   "Escape" === e.key && closeModal("votePicker");
 });
-function restoreVoteInputState() {
-  const e = voteInputState[period];
-  e &&
-    Object.entries(e).forEach(([id, vote]) => setVote(id, vote.alpha || "", vote.num || ""));
-}
 function adjPeriod(e) {
-  (saveVoteInputState(),
-    (period = Math.max(1, Math.min(totalTurns, period + e))),
-    renderPeriodBar(),
-    renderVote(),
-    restoreVoteInputState());
+  period = Math.max(1, Math.min(totalTurns, period + e));
+  renderVote();
 }
 async function calcVotes() {
   if (!players.length) return;
-  // 二重集計ガード: 再集計で period_logs 重複・永久ロック誤発動が起きないようにする
+  // 二重集計ガード: 再集計で period_logs の重複が起きないようにする
   if (periodLogs[period])
     return void alert(`T${period} は集計済みです。やり直す場合は「集計解除」してから再集計してください。`);
   const last = lastTallied();
   if (last > period)
     return void alert(`T${last} が集計済みです。T${period} を集計するには、先に T${last} から順に解除してください。`);
-  const errors = findIncompleteVotes();
+  const errors = findUnknownBars();
   if (errors.length) return void alert("入力エラー:\n" + errors.join("\n"));
   // 集計解除時に巻き戻すための集計前スナップショット
   const preState = {
     bars: [...bars],
-    barsLocked: [...barsLocked],
     barsHidden: [...barsHidden],
-    voterEdgeMinusCount: { ...voterEdgeMinusCount },
   };
   const tally = collectVotes();
   resolveBars(tally);
@@ -932,7 +901,6 @@ async function calcVotes() {
     preState: preState,
     lostRight: [...Object.keys(lostRight).map(Number), ...tally.abstainers], // それまでの喪失者も含める
   };
-  saveVoteInputState();
   barsHistory[period] = [...bars];
   periodLogs[period] = result;
   updateLostRight();
@@ -955,28 +923,25 @@ async function calcVotes() {
   renderResult();
   await saved;
 }
-// アルファベットと数字の片方しか入力されていない投票欄を探す
-function findIncompleteVotes() {
-  const errors = [];
-  players.forEach((player, pi) => {
-    if (lostRight[pi]) return;
-    VOTE_FIELDS.forEach(({ id, label }) => {
-      const alphaEl = document.getElementById(`${id}_${pi}_alpha`),
-        numEl = document.getElementById(`${id}_${pi}_num`);
-      if (alphaEl && numEl && !isInvalidVote(`${id}_${pi}`) && !!alphaEl.value !== !!numEl.value)
-        errors.push(`${voterName(pi)}の${label}: アルファベットと数字の両方を入力してください`);
-    });
-  });
-  return errors;
+// 入力したあとに本数の設定が変わるなどして、盤面にない番号になった票を探す
+function findUnknownBars() {
+  return players.flatMap((_, pi) =>
+    lostRight[pi]
+      ? []
+      : VOTE_KINDS.flatMap(({ key, label }) =>
+          votesOf(pi)[key]
+            .filter((card) => card !== INVALID_VOTE && !voteToBarNo(card))
+            .map((card) => `${voterName(pi)}の${label}: ${card} は盤面にありません。取り消して選び直してください`),
+        ),
+  );
 }
-// 全員の票を読み取って横線ごとにまとめる。同一線2連投の永久ロックはここで成立させる
+// 全員の票を読み取って横線ごとにまとめる
 function collectVotes() {
   const tally = {
     votes: [], // DBに残す各自の票
     minusVotes: {}, // 横線番号 → マイナスの票数
     plusVotes: {}, // 横線番号 → プラスの票数
-    abstainers: [], // 無効票も含めて1枚も投票しなかったプレイヤー
-    lockedBy: {}, // プレイヤー → 永久ロックに使った横線番号
+    abstainers: [], // 無効になった票も含めて1枚も投票しなかったプレイヤー
     statuses: {}, // 横線番号 → 判定結果
     barChanges: [],
     log: [],
@@ -985,54 +950,29 @@ function collectVotes() {
     votes[barNo] = (votes[barNo] || 0) + 1;
   };
   players.forEach((player, pi) => {
-    if (lostRight[pi])
-      return void tally.votes.push({ player_idx: pi, minus1: null, minus2: null, plus: null });
-    const plus = readVote("vp_" + pi);
-    let minus1 = readVote("vm_" + pi),
-      minus2 = readVote("vm2_" + pi);
-    const invalid = VOTE_FIELDS.filter(({ id }) => isInvalidVote(`${id}_${pi}`)).map(({ key }) => key);
-    tally.votes.push({ player_idx: pi, minus1: minus1, minus2: minus2, plus: plus, invalid: invalid });
-    if (invalid.length) tally.log.push(`${voterName(pi)} 無効票${invalid.length}枚（投票権は維持）`);
+    if (lostRight[pi]) return void tally.votes.push({ player_idx: pi, minus: [], plus: [] });
+    const cards = votesOf(pi),
+      toBarNos = (list) => list.map((card) => (card === INVALID_VOTE ? card : voteToBarNo(card))),
+      vote = { player_idx: pi, minus: toBarNos(cards.minus), plus: toBarNos(cards.plus) },
+      // 効果を持つのは、無効票を除いて、その種類を1枚だけ出しているとき
+      [minus, plus] = [vote.minus, vote.plus].map((list) => (isVoided(list) ? null : realCards(list)[0]));
+    tally.votes.push(vote);
+    VOTE_KINDS.forEach(({ key, label }) => {
+      if (isVoided(vote[key])) tally.log.push(`${voterName(pi)} ${label}${realCards(vote[key]).length}枚のため全て無効（投票権は維持）`);
+      if (vote[key].includes(INVALID_VOTE)) tally.log.push(`${voterName(pi)} ${label} 無効票（投票権は維持）`);
+    });
     // 運営の番号は、投票しないターンがあっても投票権を失わない
-    if (!minus1 && !minus2 && !plus && !invalid.length && !isPhantom(player)) tally.abstainers.push(pi);
-    if (rulesConfig.permaLock) {
-      if (minus1 && minus1 === minus2) {
-        // 同じターンに2枚とも同じ横線へ。既にロック済みの横線でも2枚は消費される
-        if (!isLocked(minus1 - 1)) lockBar(tally, pi, minus1, "");
-        (tally.lockedBy[pi] = tally.lockedBy[pi] || []).push(minus1);
-        minus1 = minus2 = null;
-      }
-      if (minus1 && countsTowardLock(tally, pi, minus1)) minus1 = null;
-      if (minus2 && countsTowardLock(tally, pi, minus2)) minus2 = null;
-    }
-    if (minus1) count(tally.minusVotes, minus1);
-    if (minus2 && minus2 !== minus1) count(tally.minusVotes, minus2);
+    if (!vote.minus.length && !vote.plus.length && !isPhantom(player)) tally.abstainers.push(pi);
+    if (minus) count(tally.minusVotes, minus);
     if (plus) count(tally.plusVotes, plus);
   });
   return tally;
-}
-function lockBar(tally, pi, barNo, note) {
-  const idx = barNo - 1;
-  barsLocked.push(idx);
-  bars[idx] = !1;
-  tally.barChanges.push({ num: barNo, action: "永久ロック" + note });
-  tally.log.push(`🔒 P${pi + 1} ${barLabel(idx, players.length)} 同一線2連投${note}で永久ロック`);
-}
-// ターンをまたいだ同一線へのマイナスを数え、2回目なら永久ロックする。票を消費したら true
-function countsTowardLock(tally, pi, barNo) {
-  const key = `${pi}_${barNo - 1}`;
-  voterEdgeMinusCount[key] = (voterEdgeMinusCount[key] || 0) + 1;
-  if (voterEdgeMinusCount[key] < 2 || isLocked(barNo - 1)) return !1;
-  lockBar(tally, pi, barNo, "(累積)");
-  (tally.lockedBy[pi] = tally.lockedBy[pi] || []).push(barNo);
-  return !0;
 }
 // 票の入った横線を1本ずつ判定して盤面に反映し、結果を tally.statuses に残す
 function resolveBars(tally) {
   const { minusVotes, plusVotes, statuses } = tally;
   new Set([...Object.keys(minusVotes), ...Object.keys(plusVotes)].map(Number)).forEach((barNo) => {
     const idx = barNo - 1;
-    if (isLocked(idx)) return void (statuses[barNo] = "永久ロックで無効");
     const label = barLabel(idx, players.length),
       { status, changed } = resolveBar(idx, minusVotes[barNo] || 0, plusVotes[barNo] || 0);
     statuses[barNo] = status;
@@ -1062,28 +1002,24 @@ function resolveBar(idx, minusCount, plusCount) {
 }
 // 判定結果 → 投票カードでの色分け（ここにないものは bad）
 const STATUS_TONES = {
-  minus1: { 消去: "ok", 相殺: "warn" },
-  minus2: { 消去: "ok", 相殺: "warn" },
+  minus: { 消去: "ok", 相殺: "warn" },
   plus: { 復活: "ok", "可視化＋復活": "ok", 相殺: "warn" },
 };
 // 各プレイヤーの投票カードに表示する、1枚ごとの結果
 function buildPlayerResults(tally) {
   const results = {};
   tally.votes.forEach((vote) => {
-    const locked = tally.lockedBy[vote.player_idx] || [],
-      rows = [];
-    VOTE_FIELDS.forEach(({ key, label }) => {
-      if ((vote.invalid || []).includes(key))
-        return void rows.push({ label: label, barLabel: "", status: "無効票（投票権は維持）", tone: "warn" });
-      const barNo = vote[key];
-      if (!barNo) return;
-      const row = { label: label, barLabel: barLabel(barNo - 1, players.length) };
-      if ("plus" !== key && locked.includes(barNo))
-        rows.push({ ...row, status: "永久ロックに消費 🔒", tone: "flow" });
-      else {
-        const status = tally.statuses[barNo];
-        rows.push({ ...row, status: status, tone: STATUS_TONES[key][status] || "bad" });
-      }
+    const rows = [];
+    VOTE_KINDS.forEach(({ key, label }) => {
+      vote[key].forEach((barNo) => {
+        const row = { label: label, barLabel: barNo === INVALID_VOTE ? "" : barLabel(barNo - 1, players.length) };
+        if (barNo === INVALID_VOTE) rows.push({ ...row, status: "無効票（投票権は維持）", tone: "warn" });
+        else if (isVoided(vote[key])) rows.push({ ...row, status: `${realCards(vote[key]).length}枚のため無効`, tone: "warn" });
+        else {
+          const status = tally.statuses[barNo];
+          rows.push({ ...row, status: status, tone: STATUS_TONES[key][status] || "bad" });
+        }
+      });
     });
     if (!rows.length)
       rows.push(
@@ -1203,16 +1139,8 @@ function renderTurnPager() {
       (a.innerHTML = s));
   }
 }
-const SURVIVOR_PALETTE = [
-  "#ef9f27",
-  "#ff5a3a",
-  "#5aa0ff",
-  "#5dcaa5",
-  "#9f8fef",
-  "#ffd24a",
-  "#ff8ec4",
-  "#7adee6",
-];
+// 最終生存者の順位の色（1位=金・2位=銀・3位=銅）
+const RANK_COLORS = ["#ffd24a", "#d3e2f5", "#e8955a"];
 function setAttrs(el, attrs) {
   Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
 }
@@ -1249,18 +1177,16 @@ function addLabelBackdrop(label) {
   });
   label.parentNode.insertBefore(rect, label);
 }
-// ルート数が最小のプレイヤー（同率なら全員）と、そのルート・表示色
+// 最終生存者（換金対象の順位まで）のルートと表示色
 function findSurvivors(finalBars) {
-  const routes = players.map((p, i) => (isPhantom(p) ? null : traceRouteStatic(finalBars, i, players.length))),
-    minLen = Math.min(...routes.map((r) => (r ? r.bars.size : 1 / 0))),
-    survivors = [];
-  routes.forEach((route, i) => {
-    if (route && route.bars.size === minLen) survivors.push({ pi: i, route: route });
-  });
-  survivors.forEach((s, i) => {
-    s.color = survivors.length > 1 ? SURVIVOR_PALETTE[i % SURVIVOR_PALETTE.length] : "#ef9f27";
-  });
-  return survivors;
+  return survivorRanking()
+    .slice(0, chipRankCount())
+    .map(({ i, rank }) => ({
+      pi: i,
+      rank: rank,
+      route: traceRouteStatic(finalBars, i, players.length),
+      color: RANK_COLORS[rank - 1],
+    }));
 }
 function viewFinal() {
   _amidaViewTurn = totalTurns;
@@ -1296,7 +1222,20 @@ function viewFinal() {
   });
   survivors.forEach((s) => {
     const rect = svg.querySelector("#plrect_" + s.pi);
-    if (rect) setAttrs(rect, { stroke: s.color, "stroke-width": "2.5" });
+    if (!rect) return;
+    setAttrs(rect, { stroke: s.color, "stroke-width": "2.5" });
+    const [x, y, w, h] = ["x", "y", "width", "height"].map((name) => +rect.getAttribute(name)),
+      badge = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    setAttrs(badge, {
+      x: x + w / 2,
+      y: y + h / 2 > 1 ? y + h + 16 : y - 7,
+      "text-anchor": "middle",
+      "font-size": "18",
+      "font-weight": "700",
+      fill: s.color,
+    });
+    badge.textContent = s.rank + "位";
+    svg.appendChild(badge);
   });
   renderTurnPager();
 }
@@ -1324,7 +1263,7 @@ function _getAliveBarsByLevel(barStates, seats, rows) {
   return list.sort((a, b) => b.level - a.level);
 }
 // 席 start から中心へ向かうルート。通った横線と、縦線の区間（"席:区間"）を返す
-function traceRouteStatic(barStates, start, seats, turn) {
+function traceRouteStatic(barStates, start, seats) {
   const rows = Math.ceil(barStates.length / seats),
     contact = (seat, idx) => _getSpokeBars(seat, seats, rows).findIndex((b) => b.idx === idx),
     usedBars = new Set(),
@@ -1335,7 +1274,7 @@ function traceRouteStatic(barStates, start, seats, turn) {
   let seat = start,
     segment = 0;
   for (const bar of _getAliveBarsByLevel(barStates, seats, rows)) {
-    if (isHidden(bar.idx) || isLocked(bar.idx, turn)) continue;
+    if (isHidden(bar.idx)) continue;
     const left = (seat - 1 + seats) % seats;
     if (bar.sector !== seat && bar.sector !== left) continue;
     const next = bar.sector === seat ? (seat + 1) % seats : left;
@@ -1376,17 +1315,16 @@ function svgLine({ x1, y1, x2, y2 }, attrs) {
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${attrs}/>`;
 }
 // interactive: 横線のクリックや、名札へのマウス操作を有効にする
-// turn: 何ラウンド終了時点の盤面か（永久ロックの表示に使う。省略時は現在）
-function drawAmidaSVG(barStates, interactive, turn) {
+function drawAmidaSVG(barStates, interactive) {
   const seats = players.length,
     rows = Math.ceil(barStates.length / seats);
   let svg = "";
   for (let seat = 0; seat < seats; seat++) svg += drawSpoke(seat, seats, rows);
   barStates.forEach((alive, idx) => {
-    svg += drawBar(idx, alive, seats, rows, interactive, turn);
+    svg += drawBar(idx, alive, seats, rows, interactive);
   });
   for (let seat = 0; seat < seats; seat++)
-    svg += drawPlayerLabel(seat, seats, traceRouteStatic(barStates, seat, seats, turn).bars.size, interactive);
+    svg += drawPlayerLabel(seat, seats, traceRouteStatic(barStates, seat, seats).bars.size, interactive);
   svg += '<circle cx="0" cy="0" r="6" fill="#e24b4a"/>';
   if (interactive)
     svg +=
@@ -1415,11 +1353,10 @@ function drawSpoke(seat, seats, rows) {
     );
   return svg;
 }
-function drawBar(idx, alive, seats, rows, interactive, turn) {
-  const label = _labelForBar(idx, seats),
-    locked = isLocked(idx, turn);
+function drawBar(idx, alive, seats, rows, interactive) {
+  const label = _labelForBar(idx, seats);
   // 不可視線は投票（プラスカードでの可視化）があるまで描画しない。0番は消えているときも描かない
-  if (isHidden(idx) || (!alive && !locked && "0" === label.slice(1))) return "";
+  if (isHidden(idx) || (!alive && "0" === label.slice(1))) return "";
   const g = barGeometry(idx, seats, rows),
     x = g.cx.toFixed(1),
     y = g.cy.toFixed(1),
@@ -1429,16 +1366,6 @@ function drawBar(idx, alive, seats, rows, interactive, turn) {
     line = (attrs) => svgLine(g, `id="bar_${idx}" stroke-linecap="round" ${attrs} ${events}`),
     text = (textY, attrs) =>
       `<text x="${x}" y="${textY}" text-anchor="middle" dominant-baseline="central" style="pointer-events:none" id="barlbl_${idx}" ${attrs}>${label}</text>`;
-  if (locked)
-    return (
-      line('stroke="#e24b4a" stroke-width="2.5" opacity="0.85"') +
-      svgLine(
-        g,
-        'stroke="#0a0a08" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.85" pointer-events="none"',
-      ) +
-      `<text x="${x}" y="${(g.cy - 9).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" style="pointer-events:none">🔒</text>` +
-      text((g.cy + 5).toFixed(1), 'font-size="8" fill="#ffaaaa"')
-    );
   return alive
     ? line('stroke="#e24b4a" stroke-width="3"') + text(y, 'font-size="9" fill="#e24b4a"')
     : line('stroke="#5a5a56" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.6"') +
@@ -1506,7 +1433,7 @@ function renderAmidaWithBars(barStates, turn) {
   const isCurrent = turn >= lastTallied() && barStates.every((alive, idx) => alive === bars[idx]);
   lockedPlayerIdx = -1;
   document.getElementById("amidaSvg").innerHTML =
-    drawAmidaSVG(barStates, isCurrent && (turn === period || 0 === turn), turn) +
+    drawAmidaSVG(barStates, isCurrent && (turn === period || 0 === turn)) +
     `<text x="0" y="-330" text-anchor="middle" font-size="13" fill="#5a5a56" letter-spacing="2">${0 === turn ? "初期状態" : `T${turn}の状態`}</text>`;
   _updateAmidaBarCount(barStates, 0 === turn ? "初期 " : `T${turn} `);
 }
@@ -1796,12 +1723,11 @@ function renderResult() {
   n.forEach((e, t) => (e.place = !e.entered ? "—" : t && n[t - 1].net === e.net ? n[t - 1].place : t + 1));
   const r = bars.filter((e) => e).length,
     a = barsHidden.length,
-    s = barsLocked.length,
     o =
       "A" === rulesConfig.prizeMode
         ? '<span style="color:var(--gold);font-weight:700">Aモード（1位のみ換金）</span>'
         : '<span style="color:var(--gold);font-weight:700">Bモード（1〜3位換金）</span>';
-  let i = `\n    <div class="metrics">\n      <div class="metric"><div class="metric-label">残横線</div><div class="metric-value" style="color:var(--red)">${r}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">永久ロック</div><div class="metric-value" style="color:#ff8e8e">${s}</div><div class="metric-sub">🔒</div></div>\n      <div class="metric"><div class="metric-label">不可視線</div><div class="metric-value" style="color:var(--text2)">${a}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">確定</div><div class="metric-value" style="font-size:16px">${chipsConfirmed ? "済" : "未"}</div><div class="metric-sub"></div></div>\n    </div>\n    <div class="card">\n      <div class="card-title">最終集計 ${o} ${chipsConfirmed ? "（チップ確定済み）" : "（チップ未確定）"}</div>\n      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">\n        ${"A" === rulesConfig.prizeMode ? `1位のチップ: ${rulesConfig.prizeA.toLocaleString()}円/枚` : `チップ1枚あたり 1位: ${rulesConfig.prizeB1.toLocaleString()}円 / 2位: ${rulesConfig.prizeB2.toLocaleString()}円 / 3位: ${rulesConfig.prizeB3.toLocaleString()}円`}<br>損益 = 獲得額 − 1億円（貸付分）／ 勝者 = 損益が最大のプレイヤー ／ 並びは損益順（同率はルート長、番号の順）／ ※メダルの順位は、ルート数同率時はAに近い始点を優先\n      </div>\n      <table class="tbl">\n        <thead><tr><th>順位</th><th>位置</th><th>番号</th><th>名前</th><th>ルート長</th><th>保有チップ（${[1, 2, 3].slice(0, chipRankCount()).map((e) => e + "位").join("/")}）</th><th>獲得額</th><th>損益</th><th>投票権</th></tr></thead>\n        <tbody>${n.map((e) => `\n          <tr class="${chipsConfirmed && e.net === _maxNet ? "result-row-winner" : e.entered && e.net < 0 ? "result-row-loser" : ""}">\n            <td style="white-space:nowrap">${e.entered ? e.place + "位" : '<span style="color:var(--text2)">未入力</span>'}${chipsConfirmed && e.net === _maxNet ? '<span class="badge badge-gold" style="margin-left:4px">勝者</span>' : ""}</td>\n            <td>${e.p.alpha ? `<span class="badge badge-purple">${e.p.alpha}</span>` : '<span style="color:var(--text2);font-size:11px">未確定</span>'}</td>\n            <td style="color:var(--text2)">P${voterNo(e.i)}</td>\n            <td>${esc(e.p.name)}</td>\n            <td style="font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums">${e.routeLen === 1 / 0 ? "—" : e.routeLen}${e.rank <= chipRankCount() ? ` ${medalImg(e.p, e.i, 24)}<span class="badge badge-green" style="margin-left:4px">生存${e.rank}位</span>` : ""}</td>\n            <td style="font-variant-numeric:tabular-nums">${e.entered ? e.hold.join(" / ") : "—"}</td>\n            <td>${e.earned > 0 ? e.earned.toLocaleString() + "円" : '<span style="color:var(--text2)">—</span>'}</td>\n            ${e.entered ? `<td style="font-weight:700;color:${e.net >= 0 ? "var(--green)" : "var(--red)"}">${e.net >= 0 ? "+" : ""}${e.net.toLocaleString()}円</td>` : "<td>—</td>"}\n            <td>${lostRight[e.i] ? '<span class="badge badge-red">なし</span>' : '<span class="badge badge-green">あり</span>'}</td>\n          </tr>`).join("")}\n        </tbody>\n      </table>\n    </div>`;
+  let i = `\n    <div class="metrics">\n      <div class="metric"><div class="metric-label">残横線</div><div class="metric-value" style="color:var(--red)">${r}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">不可視線</div><div class="metric-value" style="color:var(--text2)">${a}</div><div class="metric-sub">本</div></div>\n      <div class="metric"><div class="metric-label">確定</div><div class="metric-value" style="font-size:16px">${chipsConfirmed ? "済" : "未"}</div><div class="metric-sub"></div></div>\n    </div>\n    <div class="card">\n      <div class="card-title">最終集計 ${o} ${chipsConfirmed ? "（チップ確定済み）" : "（チップ未確定）"}</div>\n      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">\n        ${"A" === rulesConfig.prizeMode ? `1位のチップ: ${rulesConfig.prizeA.toLocaleString()}円/枚` : `チップ1枚あたり 1位: ${rulesConfig.prizeB1.toLocaleString()}円 / 2位: ${rulesConfig.prizeB2.toLocaleString()}円 / 3位: ${rulesConfig.prizeB3.toLocaleString()}円`}<br>損益 = 獲得額 − 1億円（貸付分）／ 勝者 = 損益が最大のプレイヤー ／ 並びは損益順（同率はルート長、番号の順）／ ※メダルの順位は、ルート数同率時はAに近い始点を優先\n      </div>\n      <table class="tbl">\n        <thead><tr><th>順位</th><th>位置</th><th>番号</th><th>名前</th><th>ルート長</th><th>保有チップ（${[1, 2, 3].slice(0, chipRankCount()).map((e) => e + "位").join("/")}）</th><th>獲得額</th><th>損益</th><th>投票権</th></tr></thead>\n        <tbody>${n.map((e) => `\n          <tr class="${chipsConfirmed && e.net === _maxNet ? "result-row-winner" : e.entered && e.net < 0 ? "result-row-loser" : ""}">\n            <td style="white-space:nowrap">${e.entered ? e.place + "位" : '<span style="color:var(--text2)">未入力</span>'}${chipsConfirmed && e.net === _maxNet ? '<span class="badge badge-gold" style="margin-left:4px">勝者</span>' : ""}</td>\n            <td>${e.p.alpha ? `<span class="badge badge-purple">${e.p.alpha}</span>` : '<span style="color:var(--text2);font-size:11px">未確定</span>'}</td>\n            <td style="color:var(--text2)">P${voterNo(e.i)}</td>\n            <td>${esc(e.p.name)}</td>\n            <td style="font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums">${e.routeLen === 1 / 0 ? "—" : e.routeLen}${e.rank <= chipRankCount() ? ` ${medalImg(e.p, e.i, 24)}<span class="badge badge-green" style="margin-left:4px">生存${e.rank}位</span>` : ""}</td>\n            <td style="font-variant-numeric:tabular-nums">${e.entered ? e.hold.join(" / ") : "—"}</td>\n            <td>${e.earned > 0 ? e.earned.toLocaleString() + "円" : '<span style="color:var(--text2)">—</span>'}</td>\n            ${e.entered ? `<td style="font-weight:700;color:${e.net >= 0 ? "var(--green)" : "var(--red)"}">${e.net >= 0 ? "+" : ""}${e.net.toLocaleString()}円</td>` : "<td>—</td>"}\n            <td>${lostRight[e.i] ? '<span class="badge badge-red">なし</span>' : '<span class="badge badge-green">あり</span>'}</td>\n          </tr>`).join("")}\n        </tbody>\n      </table>\n    </div>`;
   document.getElementById("resultContent").innerHTML = i;
 }
 function ts() {
