@@ -131,6 +131,9 @@ const _AUTH = {
     }
     // 混雑やサーバーの不調なら、あとでもう一度試す
     if (429 === res.status || res.status >= 500) return "offline";
+    // 別の画面が延長した直後は、新しい鍵がこの画面に届くまで少し遅れることがある
+    await _wait(500);
+    if (_LS.get("amida_rt") !== refreshToken) return this._refresh();
     return (this._setNeedsLogin(!0), "denied");
   },
   _setNeedsLogin(needs) {

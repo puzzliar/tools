@@ -29,7 +29,7 @@
 .fr-title{font-size:max(12px,1.9*var(--u))}
 body:not(.is-fullscreen):not(.no-fullscreen) .fr-wrap{padding-bottom:58px}
 @media (min-aspect-ratio:5/4){.amida-wrap{justify-content:flex-start}.amida-turn-label{position:static;transform:none;flex:0 0 27vw;margin-left:3vw;white-space:normal;text-align:center;padding:.5em .4em}.amida-svg-wrap{flex:1;min-width:0;width:auto}.ts-amida-wrap{flex-direction:row;padding:0}.ts-amida-top{flex:0 0 27vw;width:auto;margin-left:3vw;padding:0;gap:2vh}.ts-round-row{flex-wrap:wrap;justify-content:center;margin:0;column-gap:.5em}.ts-timer-row .ts-timer{order:-1;flex:0 0 100%;text-align:center;padding:0}.ts-amida-bottom{height:100%;padding:0;min-width:0}.ts-amida-bottom svg{width:100%;height:100%}}
-</style> </head> <body> <button id=fsBtn type=button onclick="toggleFullscreen(),this.blur()" title="Fキーでも切り替えできます">⛶ 全画面表示（F）</button> <div id=stage> <div id=slideContent> <div style=text-align:center;color:var(--text2);font-size:15px>セッションを読み込んでください</div> </div> </div> <div id=progressDots></div> <div id=pageFrame> <div class=pf-border-outer></div> <div class=pf-border-inner></div> <svg class="pf-corner tl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner tr" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner bl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner br" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-cap top" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> <svg class="pf-cap bottom" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> </div> <div id=sessionOverlay> <div id=sessionBox style=position:relative> <button onclick=closeSessionPicker() title="閉じる（Esc）" style="position:absolute;top:10px;right:12px;background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text2);font-size:13px;padding:2px 9px;cursor:pointer">✕</button> <div class=sb-title>発表するセッションを選択</div> <div class=sb-sub>集計ツールで作成したセッションを読み込みます</div> <div class=sb-conn> <input id=poUrl placeholder=https://xxxx.supabase.co> <input type=password id=poKey placeholder="anon key (eyJ...)" autocomplete=off> <button onclick=connectAndLoad()>接続</button> <span id=sbStatusBadge>未接続</span> </div> <div style=margin-bottom:12px> <label style=display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase>セッション</label> <div style=display:flex;gap:8px;align-items:center> <select id=sessSelect style="flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:8px 10px;font-size:13px;font-family:inherit;outline:0;cursor:pointer"> <option value="">-- 接続してセッションを取得 --</option> </select> <button onclick=fetchSessions() style="white-space:nowrap;font-size:11px;padding:8px 12px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text1);cursor:pointer">更新</button> </div> <div id=sessPreview style="margin-top:8px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2);display:none"></div> </div> <div style=display:flex;gap:8px;justify-content:flex-end;margin-top:4px> <button onclick=loadSelectedSession() style="padding:9px 22px;border-radius:5px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-size:13px;cursor:pointer;font-family:inherit">読み込む ▶</button> </div> <div id=sessErrMsg></div> </div> </div> <div id=loadingOverlay> <div class=loading-inner> <div class=loading-title>セッション読み込み中</div> <div class=spinner></div> </div> </div> <div id=startPickerModal style=position:fixed;inset:0;background:rgba(10,10,9,.92);display:none;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(8px)> <div style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:32px 44px;min-width:420px;max-width:90vw;text-align:center;box-shadow:0 0 56px rgba(239,159,39,.35)"> <div style=font-size:16px;color:var(--text2);margin-bottom:8px;letter-spacing:.06em>セッション読み込み完了</div> <div style=font-size:22px;font-weight:700;color:var(--gold);margin-bottom:24px;letter-spacing:.05em>どこから開始しますか？</div> <div style=display:flex;flex-direction:column;gap:10px> <button onclick='startFrom("rule")' class=sp-btn>① ルール説明から開始</button> <button onclick='startFrom("place")' class=sp-btn>② 場所決め投票から開始</button> <button onclick='startFrom("main")' class=sp-btn>③ 本投票から開始</button> </div> </div> </div> <style>.sp-btn{padding:14px 28px;border-radius:8px;border:1.5px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.2s;text-align:left}.sp-btn:hover{background:rgba(239,159,39,.18);transform:translateX(4px)}#reloadIndicator{position:fixed;left:32px;bottom:32px;max-width:min(400px,80vw);line-height:1.5;background:rgba(20,20,18,.85);border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--gold);z-index:7000;display:none;letter-spacing:.05em;backdrop-filter:blur(4px)}#reloadIndicator.show{display:block;animation:reloadFade .6s ease}@keyframes reloadFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}</style> <div id=reloadIndicator></div> <div id=authGate style=position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px> <div class=auth-box style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)"> <h1 style=font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em>読み込み中…</h1> <p style=font-size:13px;color:var(--text1)>承認状態を確認しています</p> </div> </div> <style>.auth-box h1{font-size:24px!important;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border,#3a3a37);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{transform:translateY(-1px);background:var(--bg3,#2e2e2b)}.auth-btn.primary{background:rgba(93,202,165,.18);border-color:#5dcaa5;color:#5dcaa5}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none!important}#fsBtn{position:fixed;right:18px;bottom:18px;z-index:50;padding:8px 14px;border-radius:6px;border:1px solid rgba(184,138,62,.6);background:rgba(10,10,9,.8);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}#fsBtn:hover{color:var(--text0);border-color:var(--gold)}body.is-fullscreen #fsBtn,body.no-fullscreen #fsBtn{display:none}body.cursor-idle,body.cursor-idle *{cursor:none!important}</style> <script src="common.js?v=1"></script> <script>
+</style> </head> <body> <button id=fsBtn type=button onclick="toggleFullscreen(),this.blur()" title="Fキーでも切り替えできます">⛶ 全画面表示（F）</button> <div id=stage> <div id=slideContent> <div style=text-align:center;color:var(--text2);font-size:15px>セッションを読み込んでください</div> </div> </div> <div id=progressDots></div> <div id=pageFrame> <div class=pf-border-outer></div> <div class=pf-border-inner></div> <svg class="pf-corner tl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner tr" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner bl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner br" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-cap top" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> <svg class="pf-cap bottom" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> </div> <div id=sessionOverlay> <div id=sessionBox style=position:relative> <button onclick=closeSessionPicker() title="閉じる（Esc）" style="position:absolute;top:10px;right:12px;background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text2);font-size:13px;padding:2px 9px;cursor:pointer">✕</button> <div class=sb-title>発表するセッションを選択</div> <div class=sb-sub>集計ツールで作成したセッションを読み込みます</div> <div class=sb-conn> <input id=poUrl placeholder=https://xxxx.supabase.co> <input type=password id=poKey placeholder="anon key (eyJ...)" autocomplete=off> <button onclick=connectAndLoad()>接続</button> <span id=sbStatusBadge>未接続</span> </div> <div style=margin-bottom:12px> <label style=display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase>セッション</label> <div style=display:flex;gap:8px;align-items:center> <select id=sessSelect style="flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:8px 10px;font-size:13px;font-family:inherit;outline:0;cursor:pointer"> <option value="">-- 接続してセッションを取得 --</option> </select> <button onclick=fetchSessions() style="white-space:nowrap;font-size:11px;padding:8px 12px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text1);cursor:pointer">更新</button> </div> <div id=sessPreview style="margin-top:8px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2);display:none"></div> </div> <div style=display:flex;gap:8px;justify-content:flex-end;margin-top:4px> <button onclick=loadSelectedSession() style="padding:9px 22px;border-radius:5px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-size:13px;cursor:pointer;font-family:inherit">読み込む ▶</button> </div> <div id=sessErrMsg></div> </div> </div> <div id=loadingOverlay> <div class=loading-inner> <div class=loading-title>セッション読み込み中</div> <div class=spinner></div> </div> </div> <div id=startPickerModal style=position:fixed;inset:0;background:rgba(10,10,9,.92);display:none;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(8px)> <div style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:32px 44px;min-width:420px;max-width:90vw;text-align:center;box-shadow:0 0 56px rgba(239,159,39,.35)"> <div style=font-size:16px;color:var(--text2);margin-bottom:8px;letter-spacing:.06em>セッション読み込み完了</div> <div style=font-size:22px;font-weight:700;color:var(--gold);margin-bottom:24px;letter-spacing:.05em>どこから開始しますか？</div> <div style=display:flex;flex-direction:column;gap:10px> <button onclick='startFrom("rule")' class=sp-btn>① ルール説明から開始</button> <button onclick='startFrom("place")' class=sp-btn>② 場所決め投票から開始</button> <button onclick='startFrom("main")' class=sp-btn>③ 本投票から開始</button> </div> </div> </div> <style>.sp-btn{padding:14px 28px;border-radius:8px;border:1.5px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.2s;text-align:left}.sp-btn:hover{background:rgba(239,159,39,.18);transform:translateX(4px)}#reloadIndicator{position:fixed;left:32px;bottom:32px;max-width:min(400px,80vw);line-height:1.5;background:rgba(20,20,18,.85);border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--gold);z-index:7000;display:none;letter-spacing:.05em;backdrop-filter:blur(4px)}#reloadIndicator.show{display:block;animation:reloadFade .6s ease}@keyframes reloadFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}</style> <div id=reloadIndicator></div> <div id=authGate style=position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px> <div class=auth-box style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)"> <h1 style=font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em>読み込み中…</h1> <p style=font-size:13px;color:var(--text1)>承認状態を確認しています</p> </div> </div> <style>.auth-box h1{font-size:24px!important;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border,#3a3a37);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{transform:translateY(-1px);background:var(--bg3,#2e2e2b)}.auth-btn.primary{background:rgba(93,202,165,.18);border-color:#5dcaa5;color:#5dcaa5}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none!important}#fsBtn{position:fixed;right:18px;bottom:18px;z-index:50;padding:8px 14px;border-radius:6px;border:1px solid rgba(184,138,62,.6);background:rgba(10,10,9,.8);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}#fsBtn:hover{color:var(--text0);border-color:var(--gold)}body.is-fullscreen #fsBtn,body.no-fullscreen #fsBtn{display:none}body.cursor-idle,body.cursor-idle *{cursor:none!important}</style> <script src="common.js?v=2"></script> <script>
 let SB_URL = _LS.get("pres_sb_url") || "https://wiqnmebudaadwqdaxwko.supabase.co",
   SB_KEY =
     _LS.get("pres_sb_key") ||
@@ -407,7 +407,7 @@ function buildSlides() {
       slides.push({ type: "result-announce", turn: e }),
       slides.push({ type: "amida-before-result", turn: e, bars: [...turnSnapshots[e - 1]] }),
       slides.push({ type: "amida-result", turn: e, bars: [...turnSnapshots[e]] }));
-  (slides.push({ type: "final-tally" }), slides.push({ type: "final-reveal" }));
+  (slides.push({ type: "final-tally" }), slides.push({ type: "final-reveal" }), slides.push({ type: "final-recap" }));
 }
 function barLabel(e, t) {
   // ナンバリングは外側が小さい: 最外周=0（不可視線あり時）/ 1、内側にいくほど大きい番号
@@ -491,14 +491,17 @@ function computeFinalHighlight(barStates, seats) {
   });
   return { survivors: survivors };
 }
-function amidaWrap(label, svg) {
+function amidaWrap(label, svg, viewBox = AMIDA_VIEWBOX) {
   // 「 — 」「（」とラウンド番号のあとで行を分け、盤面の左に大きく出す
   const lines = label.split(/\s*—\s*|(?=（)|(?<=ラウンド \d+)\s+/).map((e) => `<span${"（" === e[0] ? ' class="sub"' : ""}>${e}</span>`);
-  return `<div class="amida-wrap">\n<div class="amida-turn-label">${lines.join("")}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="${AMIDA_VIEWBOX}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${svg}</svg>\n</div>\n</div>`;
+  return `<div class="amida-wrap">\n<div class="amida-turn-label">${lines.join("")}</div>\n<div class="amida-svg-wrap">\n<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${svg}</svg>\n</div>\n</div>`;
 }
 // アミダ図の半径（中心側の端・外側の端・名札の位置）
 const AMIDA_R = { inner: 110, outer: 308, label: 368 };
 const AMIDA_VIEWBOX = "-480 -436 960 872";
+// プレイヤー名を出すときは、名前の分だけ外側を広げる
+const AMIDA_NAME_X = 600,
+  AMIDA_VIEWBOX_NAMES = `-${AMIDA_NAME_X + 10} -446 ${2 * AMIDA_NAME_X + 20} 892`;
 // 席の方向。真上から時計回り
 function seatAngle(seat, seats) {
   return ((seat * (360 / seats) - 90) * Math.PI) / 180;
@@ -599,7 +602,8 @@ function survivorLine(g, colors, width) {
 }
 // 本戦の盤面。highlight.survivors: ルートを強調する席（1人だけなら固定色）、highlight.dim: 横線を暗くする
 // turn: この盤面が何ラウンド終了時点のものか（0番の横線とロックの表示判定に使う。-1 は説明用の例）
-function buildAmidaSVG(barStates, highlight, turn) {
+// names: true なら、各位置にプレイヤー名も出す（振り返り用）
+function buildAmidaSVG(barStates, highlight, turn, names = !1) {
   const seats = seatCount(),
     rows = Math.ceil(barStates.length / seats),
     survivors = (highlight && highlight.survivors) || [],
@@ -657,7 +661,8 @@ function buildAmidaSVG(barStates, highlight, turn) {
   });
   routes.forEach((route, seat) => {
     const survivor = survivors.length > 1 && survivors.find((s) => s.playerIdx === seat);
-    svg += seatLabel(seat, seats, route.bars.size, survivor ? survivor.color : null);
+    svg += seatLabel(seat, seats, route.bars.size, survivor ? survivor.color : null, names);
+    if (names) svg += seatName(seat, seats, survivors.find((s) => s.playerIdx === seat));
   });
   return svg + AMIDA_CENTER;
 }
@@ -687,9 +692,9 @@ function hoverRoute(route, seat, spokeGeo, barGeo, labelOf) {
   return `<g class="route-hl" data-start="${seat}" style="display:none;pointer-events:none">${spokes.join("")}${lines.join("")}</g>`;
 }
 // 名札（位置のアルファベットと、残りルート数のバッジ）。color があれば枠線を付ける
-function seatLabel(seat, seats, routeLen, color) {
+function seatLabel(seat, seats, routeLen, color, named) {
   const { x2: x, y2: y } = spokeSegment(seat, seats, 0, AMIDA_R.label),
-    hidden = rulesConfig.hidePlaceResults,
+    hidden = rulesConfig.hidePlaceResults && !named, // 名前を出す振り返りでは隠さない
     alphaFont = seats <= 8 ? 38 : seats <= 12 ? 34 : 30,
     badgeFont = seats <= 8 ? 31 : seats <= 12 ? 28 : 25,
     alpha = hidden ? "?" : ALPHA[seat],
@@ -711,6 +716,21 @@ function seatLabel(seat, seats, routeLen, color) {
     `<rect x="${badgeX.toFixed(1)}" y="${(y - 0.78 * badgeFont).toFixed(1)}" width="${badgeW.toFixed(1)}" height="${(1.56 * badgeFont).toFixed(1)}" rx="3" fill="rgba(239,159,39,.18)" stroke="#ef9f27" stroke-width="0.7"/>` +
     `<text x="${(badgeX + badgeW / 2).toFixed(1)}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="${badgeFont}" font-weight="700" fill="#ef9f27">${badge}</text></g>`
   );
+}
+// 位置ラベルの外側（上半分は上、下半分は下）に出すプレイヤー名。左右の位置は外へ向かって伸ばす
+function seatName(seat, seats, survivor) {
+  const { x2: x, y2: y } = spokeSegment(seat, seats, 0, AMIDA_R.label),
+    name = isPhantom(players[seat]) ? "（空席）" : (players[seat] || {}).name || "",
+    // 全角1文字を1、半角を0.6として幅を見積もる
+    chars = [...name].reduce((sum, c) => sum + (/[ -~｡-ﾟ]/.test(c) ? 0.6 : 1), 0),
+    middle = Math.abs(x) < 60,
+    half = seats <= 8 ? 66 : 58,
+    // 上下の中央は隣の名前とぶつからない幅、左右は画面の端までに収める
+    room = middle ? 2 * half : AMIDA_NAME_X - (Math.abs(x) - half),
+    size = Math.min(seats <= 12 ? 34 : 30, room / Math.max(chars, 1)),
+    tx = middle ? x : x - Math.sign(x) * half,
+    ty = y + (y > 1 ? 1 : -1) * (seats <= 12 ? 48 : 40);
+  return `<text class="seat-name" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${middle ? "middle" : x > 0 ? "start" : "end"}" dominant-baseline="central" font-size="${size.toFixed(1)}" font-weight="700" fill="${survivor ? survivor.color : "#f1efe8"}">${esc(name)}</text>`;
 }
 function hlRoute(e, t) {
   const n = e.ownerSVGElement;
@@ -1405,9 +1425,9 @@ function renderRuleSlide(e) {
     case "vote-rights":
       return a(
         0,
-        "投票権 ― 1ラウンド休むと喪失・無効票なら維持",
-        "マイナスカードを投票しなかった次ラウンドから <em>投票権を失います</em>。投票権を失った場合、<em>マイナスカードもプラスカードも投票できなくなります</em>。最終生存者になればメダル換金は可能。<br><em>無効票</em> を投じた場合は、効果は発揮しませんが <em>投票権は失いません</em>。",
-        '<svg viewBox="-170 -72 380 146" xmlns="http://www.w3.org/2000/svg"><text x="-104" y="-52" text-anchor="middle" font-size="18" fill="var(--text1)">ROUND N</text><text x="106" y="-52" text-anchor="middle" font-size="18" fill="var(--text1)">ROUND N+1</text><text x="-104" y="-20" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#a8a49c">棄権</text><rect x="-164" y="-40" width="120" height="40" rx="5" fill="none" stroke="#a8a49c"/><text x="-18" y="-20" text-anchor="middle" dominant-baseline="central" font-size="26" fill="var(--gold)">→</text><rect x="8" y="-40" width="196" height="40" rx="5" fill="rgba(60,15,15,.4)" stroke="var(--red)"/><text x="106" y="-20" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="var(--red)">±カード両方喪失</text><text x="-104" y="40" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#c8bcff">無効票</text><rect x="-164" y="20" width="120" height="40" rx="5" fill="none" stroke="#c8bcff"/><text x="-18" y="40" text-anchor="middle" dominant-baseline="central" font-size="26" fill="var(--gold)">→</text><rect x="8" y="20" width="196" height="40" rx="5" fill="rgba(10,48,32,.4)" stroke="#5dcaa5"/><text x="106" y="40" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#5dcaa5">投票できる</text></svg>',
+        "投票権 ― 一度でも休むと終了まで喪失",
+        "マイナスカードを投票しなかった人は、次ラウンドから <em>ゲーム終了まで投票権を失い</em>、<em>マイナスカードもプラスカードも投票できなくなります</em>。最終生存者になればメダル換金は可能。<br><em>無効票</em> を投じた場合は、効果は発揮しませんが <em>投票権は失いません</em>。",
+        '<svg viewBox="-170 -72 380 146" xmlns="http://www.w3.org/2000/svg"><text x="-104" y="-52" text-anchor="middle" font-size="18" fill="var(--text1)">ROUND N</text><text x="106" y="-52" text-anchor="middle" font-size="18" fill="var(--text1)">ROUND N+1 以降</text><text x="-104" y="-20" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#a8a49c">棄権</text><rect x="-164" y="-40" width="120" height="40" rx="5" fill="none" stroke="#a8a49c"/><text x="-18" y="-20" text-anchor="middle" dominant-baseline="central" font-size="26" fill="var(--gold)">→</text><rect x="8" y="-40" width="196" height="40" rx="5" fill="rgba(60,15,15,.4)" stroke="var(--red)"/><text x="106" y="-20" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="var(--red)">終了まで投票不可</text><text x="-104" y="40" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#c8bcff">無効票</text><rect x="-164" y="20" width="120" height="40" rx="5" fill="none" stroke="#c8bcff"/><text x="-18" y="40" text-anchor="middle" dominant-baseline="central" font-size="26" fill="var(--gold)">→</text><rect x="8" y="20" width="196" height="40" rx="5" fill="rgba(10,48,32,.4)" stroke="#5dcaa5"/><text x="106" y="40" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#5dcaa5">投票できる</text></svg>',
       );
     case "route": {
       const e = N || 6;
@@ -1626,6 +1646,17 @@ function renderSlide() {
       ((n.style.background = "radial-gradient(ellipse at center, #1a1200 0%, var(--bg0) 70%)"),
         (t.style.padding = "0"),
         renderFinalReveal(t));
+      break;
+    case "final-recap": {
+      const bars = turnSnapshots[totalTurns];
+      n.style.background = "var(--bg0)";
+      t.style.padding = "0";
+      t.innerHTML = amidaWrap(
+        "振り返り — 最終盤面",
+        buildAmidaSVG(bars, computeFinalHighlight(bars, seatCount()), totalTurns, !0),
+        AMIDA_VIEWBOX_NAMES,
+      );
+    }
   }
   // タイマーのないスライドへ移ったら止める（裏で進んで残り時間の読み上げが流れるのを防ぐ）
   timerRunning && !document.getElementById("centerTimer") && pauseTurnTimer();
@@ -1710,6 +1741,8 @@ function slideLabel(s) {
       return "最終集計中";
     case "final-reveal":
       return "最終結果";
+    case "final-recap":
+      return "振り返り（最終盤面と名前）";
     default:
       return s.type;
   }
@@ -1874,6 +1907,8 @@ function fitFinalRow(row, inline) {
   return { k: k, inline: inline };
 }
 function revealCard(e) {
+  _navNotice = "";
+  showNavNotice("");
   const t = _finalResults.length ? _finalResults : computeFinalResults(),
     n = t.find((t) => t.i === e);
   (n
@@ -1918,6 +1953,11 @@ function resyncCurSlide(e) {
 async function nextSlide() {
   if (_navBusy || !slides.length || curSlide >= slides.length - 1) return;
   "eyecatch" === slides[curSlide].type && enterFullscreen();
+  // 開示の途中で押し間違えて、振り返りの名前が先に出てしまわないよう、一度止まって知らせる
+  if ("final-reveal" === slides[curSlide].type && !_navNotice && players.some((p, i) => !isPhantom(p) && !revealState[i])) {
+    _navNotice = "まだ開示していない人がいます。もう一度「次へ」で、全員の名前が出る振り返りに進みます";
+    return showNavNotice(_navNotice);
+  }
   if (needsLatest(slides[curSlide], slides[curSlide + 1]) && !(await loadLatestResult(slides[curSlide + 1]))) return;
   moveSlide(1);
 }
@@ -1932,7 +1972,8 @@ function moveSlide(dir) {
     _navNotice = "";
     showNavNotice("");
   }
-  "final-reveal" !== slides[curSlide].type && (revealState = Array(seatCount()).fill(!1));
+  // 振り返りから戻ったときに、開示をやり直さなくてよいようにする
+  ["final-reveal", "final-recap"].includes(slides[curSlide].type) || (revealState = Array(seatCount()).fill(!1));
   renderSlide();
   updateDots();
   // 設定や集計の修正があったときのために、区切りのスライドで裏から取り直しておく
