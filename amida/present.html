@@ -870,44 +870,74 @@ function ensureAudio() {
     } catch (e) {}
   return audioCtx;
 }
-function playTick() {
-  const e = ensureAudio();
-  if (!e) return;
-  const t = e.createOscillator(),
-    n = e.createGain();
-  (t.connect(n), n.connect(e.destination), (t.frequency.value = 1100), (t.type = "square"));
-  const i = e.currentTime;
-  (n.gain.setValueAtTime(1e-4, i),
-    n.gain.exponentialRampToValueAtTime(0.25, i + 0.005),
-    n.gain.exponentialRampToValueAtTime(1e-4, i + 0.07),
-    t.start(i),
-    t.stop(i + 0.08));
+// カウントダウンの1打。低い太鼓のような音で、次の1秒と重ならないよう SOUND_LIMIT 秒までに必ず消える
+const SOUND_LIMIT = 0.85;
+function strike(ctx, { pitch, length, volume, drone = 0 }) {
+  const t = ctx.currentTime,
+    end = t + Math.min(length, SOUND_LIMIT),
+    out = ctx.createDynamicsCompressor(),
+    // 時間 sec で消えていく音量。from は立ち上がりの大きさ
+    fade = (from, sec) => {
+      const g = ctx.createGain(),
+        stop = Math.min(t + sec, end);
+      g.gain.setValueAtTime(1e-4, t);
+      g.gain.exponentialRampToValueAtTime(from * volume, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(1e-4, stop - 0.02);
+      g.gain.linearRampToValueAtTime(0, stop);
+      g.connect(out);
+      return { g, stop };
+    },
+    tone = (type, from, to, vol, sec, cutoff) => {
+      const o = ctx.createOscillator(),
+        f = ctx.createBiquadFilter(),
+        { g, stop } = fade(vol, sec);
+      o.type = type;
+      o.frequency.setValueAtTime(from, t);
+      o.frequency.exponentialRampToValueAtTime(to, t + 0.12);
+      f.type = "lowpass";
+      f.frequency.value = cutoff;
+      o.connect(f);
+      f.connect(g);
+      o.start(t);
+      o.stop(stop);
+    };
+  out.connect(ctx.destination);
+  tone("sine", 2.6 * pitch, pitch, 0.9, length, 2e3); // 胴の低音
+  tone("triangle", 5 * pitch, 2 * pitch, 0.5, 0.6 * length, 900); // 低音の出ない小さなスピーカーでも聞こえる成分
+  if (drone) [2, 2.02, 3].forEach((k) => tone("sawtooth", k * pitch, k * pitch, drone, length, 420)); // うなる余韻
+  // 打った瞬間の「ドッ」という雑音
+  const noise = ctx.createBufferSource(),
+    buf = ctx.createBuffer(1, Math.ceil(0.06 * ctx.sampleRate), ctx.sampleRate),
+    data = buf.getChannelData(0),
+    low = ctx.createBiquadFilter(),
+    hit = fade(0.5, 0.06);
+  for (let n = 0; n < data.length; n++) data[n] = 2 * Math.random() - 1;
+  noise.buffer = buf;
+  low.type = "lowpass";
+  low.frequency.value = 700;
+  noise.connect(low);
+  low.connect(hit.g);
+  noise.start(t);
 }
-function playAlarm() {
-  const e = ensureAudio();
-  if (!e) return;
-  const t = e.currentTime,
-    n = e.createOscillator(),
-    i = e.createGain();
-  (n.connect(i),
-    i.connect(e.destination),
-    (n.type = "sawtooth"),
-    n.frequency.setValueAtTime(800, t),
-    n.frequency.linearRampToValueAtTime(1400, t + 0.18),
-    n.frequency.linearRampToValueAtTime(800, t + 0.36),
-    i.gain.setValueAtTime(1e-4, t),
-    i.gain.exponentialRampToValueAtTime(0.22, t + 0.01),
-    i.gain.setValueAtTime(0.22, t + 0.34),
-    i.gain.exponentialRampToValueAtTime(1e-4, t + 0.42),
-    n.start(t),
-    n.stop(t + 0.45));
+// 残り sec 秒の音。30秒前から低く刻み、10秒前からは余韻を付けて、0に近づくほど重くする
+function countdownSound(ctx, sec) {
+  if (sec > 10) strike(ctx, { pitch: 62, length: 0.4, volume: 0.6 });
+  else strike(ctx, { pitch: sec > 3 ? 55 : 46, length: 0.85, volume: sec > 3 ? 0.8 : 1, drone: 0.12 + 0.02 * (10 - sec) });
 }
-function speak(e) {
+function playCountdown(sec) {
+  const ctx = ensureAudio();
+  ctx && countdownSound(ctx, sec);
+}
+let _speechCut = null;
+// brief: 秒読み用。早口で読み、読み終わらなくても次の1秒の前に打ち切る
+function speak(e, brief = !1) {
+  clearTimeout(_speechCut);
   if ("speechSynthesis" in window)
     try {
       speechSynthesis.cancel();
       const t = new SpeechSynthesisUtterance(e);
-      ((t.lang = "ja-JP"), (t.rate = 1.1), (t.pitch = 1.05), (t.volume = 1), speechSynthesis.speak(t));
+      ((t.lang = "ja-JP"), (t.rate = brief ? 1.4 : 1), (t.pitch = 0.5), (t.volume = 1), speechSynthesis.speak(t));
+      if (brief) _speechCut = setTimeout(stopSpeech, 1e3 * SOUND_LIMIT);
     } catch (e) {}
 }
 function stopSpeech() {
@@ -926,8 +956,8 @@ function handleTimerTick() {
       ? 60 !== timerSec || timerAnnounced.has("m1") || (timerAnnounced.add("m1"), speak("1分前、1分前"))
       : (timerAnnounced.add("m3"), speak("3分前、3分前"))
     : (timerAnnounced.add("m5"), speak("5分前、5分前")),
-    timerSec <= 30 && timerSec >= 11 && playTick(),
-    timerSec <= 10 && timerSec >= 1 && (playAlarm(), speak(String(timerSec))),
+    timerSec <= 30 && playCountdown(timerSec),
+    timerSec <= 10 && timerSec >= 1 && speak(String(timerSec), !0),
     0 !== timerSec || timerAnnounced.has("end") || (timerAnnounced.add("end"), speak("投票終了です")));
 }
 function startTurnTimer() {
