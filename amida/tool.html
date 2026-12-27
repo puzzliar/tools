@@ -870,7 +870,7 @@ function renderVote() {
     }).join("");
   function s(t, r, s) {
     const o = e ? "disabled" : "";
-    return `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${r}</div>\n      <div style="display:flex;gap:2px;align-items:center">\n        <select id="${t}_alpha" ${o} style="flex:1;min-width:0;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">${s ? "―" : "未"}</option>${n}\n        </select>\n        <select id="${t}_num" ${o} style="width:36px;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">-</option>${a}\n        </select>\n      </div>\n    </div>`;
+    return `<div style="min-width:0">\n      <div style="font-size:9px;color:var(--text2);margin-bottom:2px">${r}</div>\n      <div style="display:flex;gap:2px;align-items:center">\n        <select id="${t}_alpha" ${o} onchange="syncInvalidVote('${t}')" style="flex:1;min-width:0;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">${s ? "―" : "未"}</option><option value="${INVALID_VOTE}">無効票</option>${n}\n        </select>\n        <select id="${t}_num" ${o} style="width:36px;font-size:11px;padding:2px 2px${e ? ";background:var(--bg3);color:var(--text0);opacity:1" : ""}">\n          <option value="">-</option>${a}\n        </select>\n      </div>\n    </div>`;
   }
   const o = e
       ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み${isDbSession() ? (_unsavedLogs[period] ? '・<b style="color:var(--red)">未保存</b> <button class="btn btn-sm" onclick="retryUnsavedLogs()" style="font-size:11px">保存し直す</button>' : "・保存済み") : ""}</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
@@ -962,6 +962,20 @@ function readVote(fieldId) {
   const idx = barLabelToIdx(alphaEl.value, numEl.value, players.length);
   return null === idx || idx < 0 || idx >= bars.length ? null : idx + 1;
 }
+// 投票欄のアルファベットの代わりに選ぶ「無効票」。横線には何も起きないが、投票したものとして扱う
+const INVALID_VOTE = "x";
+function isInvalidVote(fieldId) {
+  const alphaEl = document.getElementById(fieldId + "_alpha");
+  return !!alphaEl && alphaEl.value === INVALID_VOTE;
+}
+// 無効票には横線の番号がないので、番号欄を空にして選べなくする
+function syncInvalidVote(fieldId) {
+  const alphaEl = document.getElementById(fieldId + "_alpha"),
+    numEl = document.getElementById(fieldId + "_num"),
+    invalid = isInvalidVote(fieldId);
+  if (invalid) numEl.value = "";
+  numEl.disabled = alphaEl.disabled || invalid;
+}
 let voteInputState = {},
   _manualBarLogs = {},
   _amidaViewTurn = null;
@@ -996,7 +1010,9 @@ function votesToInputState(votes) {
     state = {};
   votes.forEach((vote) => {
     VOTE_FIELDS.forEach(({ id, key }) => {
-      state[`${id}_${vote.player_idx}`] = toInput(vote[key]);
+      state[`${id}_${vote.player_idx}`] = (vote.invalid || []).includes(key)
+        ? { alpha: INVALID_VOTE, num: "" }
+        : toInput(vote[key]);
     });
   });
   return state;
@@ -1008,6 +1024,7 @@ function restoreVoteInputState() {
       const n = document.getElementById(e + "_alpha"),
         r = document.getElementById(e + "_num");
       (n && (n.value = t.alpha || ""), r && (r.value = t.num || ""));
+      n && r && syncInvalidVote(e);
     });
 }
 function adjPeriod(e) {
@@ -1077,7 +1094,7 @@ function findIncompleteVotes() {
     VOTE_FIELDS.forEach(({ id, label }) => {
       const alphaEl = document.getElementById(`${id}_${pi}_alpha`),
         numEl = document.getElementById(`${id}_${pi}_num`);
-      if (alphaEl && numEl && !!alphaEl.value !== !!numEl.value)
+      if (alphaEl && numEl && !isInvalidVote(`${id}_${pi}`) && !!alphaEl.value !== !!numEl.value)
         errors.push(`${player.name}の${label}: アルファベットと数字の両方を入力してください`);
     });
   });
@@ -1089,7 +1106,7 @@ function collectVotes() {
     votes: [], // DBに残す各自の票
     minusVotes: {}, // 横線番号 → マイナスの票数
     plusVotes: {}, // 横線番号 → プラスの票数
-    abstainers: [], // 1枚も投票しなかったプレイヤー
+    abstainers: [], // 無効票も含めて1枚も投票しなかったプレイヤー
     lockedBy: {}, // プレイヤー → 永久ロックに使った横線番号
     statuses: {}, // 横線番号 → 判定結果
     barChanges: [],
@@ -1106,8 +1123,10 @@ function collectVotes() {
     const plus = readVote("vp_" + pi);
     let minus1 = readVote("vm_" + pi),
       minus2 = readVote("vm2_" + pi);
-    tally.votes.push({ player_idx: pi, minus1: minus1, minus2: minus2, plus: plus });
-    if (!minus1 && !minus2 && !plus) tally.abstainers.push(pi);
+    const invalid = VOTE_FIELDS.filter(({ id }) => isInvalidVote(`${id}_${pi}`)).map(({ key }) => key);
+    tally.votes.push({ player_idx: pi, minus1: minus1, minus2: minus2, plus: plus, invalid: invalid });
+    if (invalid.length) tally.log.push(`${player.name} 無効票${invalid.length}枚（投票権は維持）`);
+    if (!minus1 && !minus2 && !plus && !invalid.length) tally.abstainers.push(pi);
     if (rulesConfig.permaLock) {
       if (minus1 && minus1 === minus2) {
         // 同じターンに2枚とも同じ横線へ。既にロック済みの横線でも2枚は消費される
@@ -1186,6 +1205,8 @@ function buildPlayerResults(tally) {
     const locked = tally.lockedBy[vote.player_idx] || [],
       rows = [];
     VOTE_FIELDS.forEach(({ key, label }) => {
+      if ((vote.invalid || []).includes(key))
+        return void rows.push({ label: label, barLabel: "", status: "無効票（投票権は維持）", tone: "warn" });
       const barNo = vote[key];
       if (!barNo) return;
       const row = { label: label, barLabel: barLabel(barNo - 1, players.length) };
