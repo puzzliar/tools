@@ -29,145 +29,12 @@
 .fr-title{font-size:max(12px,1.9*var(--u))}
 body:not(.is-fullscreen):not(.no-fullscreen) .fr-wrap{padding-bottom:58px}
 @media (min-aspect-ratio:5/4){.amida-wrap{justify-content:flex-start}.amida-turn-label{position:static;transform:none;flex:0 0 27vw;margin-left:3vw;white-space:normal;text-align:center;padding:.5em .4em}.amida-svg-wrap{flex:1;min-width:0;width:auto}.ts-amida-wrap{flex-direction:row;padding:0}.ts-amida-top{flex:0 0 27vw;width:auto;margin-left:3vw;padding:0;gap:2vh}.ts-round-row{flex-wrap:wrap;justify-content:center;margin:0;column-gap:.5em}.ts-timer-row .ts-timer{order:-1;flex:0 0 100%;text-align:center;padding:0}.ts-amida-bottom{height:100%;padding:0;min-width:0}.ts-amida-bottom svg{width:100%;height:100%}}
-</style> </head> <body> <button id=fsBtn type=button onclick="toggleFullscreen(),this.blur()" title="Fキーでも切り替えできます">⛶ 全画面表示（F）</button> <div id=stage> <div id=slideContent> <div style=text-align:center;color:var(--text2);font-size:15px>セッションを読み込んでください</div> </div> </div> <div id=progressDots></div> <div id=pageFrame> <div class=pf-border-outer></div> <div class=pf-border-inner></div> <svg class="pf-corner tl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner tr" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner bl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner br" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-cap top" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> <svg class="pf-cap bottom" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> </div> <div id=sessionOverlay> <div id=sessionBox style=position:relative> <button onclick=closeSessionPicker() title="閉じる（Esc）" style="position:absolute;top:10px;right:12px;background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text2);font-size:13px;padding:2px 9px;cursor:pointer">✕</button> <div class=sb-title>発表するセッションを選択</div> <div class=sb-sub>集計ツールで作成したセッションを読み込みます</div> <div class=sb-conn> <input id=poUrl placeholder=https://xxxx.supabase.co> <input type=password id=poKey placeholder="anon key (eyJ...)" autocomplete=off> <button onclick=connectAndLoad()>接続</button> <span id=sbStatusBadge>未接続</span> </div> <div style=margin-bottom:12px> <label style=display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase>セッション</label> <div style=display:flex;gap:8px;align-items:center> <select id=sessSelect style="flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:8px 10px;font-size:13px;font-family:inherit;outline:0;cursor:pointer"> <option value="">-- 接続してセッションを取得 --</option> </select> <button onclick=fetchSessions() style="white-space:nowrap;font-size:11px;padding:8px 12px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text1);cursor:pointer">更新</button> </div> <div id=sessPreview style="margin-top:8px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2);display:none"></div> </div> <div style=display:flex;gap:8px;justify-content:flex-end;margin-top:4px> <button onclick=loadSelectedSession() style="padding:9px 22px;border-radius:5px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-size:13px;cursor:pointer;font-family:inherit">読み込む ▶</button> </div> <div id=sessErrMsg></div> </div> </div> <div id=loadingOverlay> <div class=loading-inner> <div class=loading-title>セッション読み込み中</div> <div class=spinner></div> </div> </div> <div id=startPickerModal style=position:fixed;inset:0;background:rgba(10,10,9,.92);display:none;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(8px)> <div style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:32px 44px;min-width:420px;max-width:90vw;text-align:center;box-shadow:0 0 56px rgba(239,159,39,.35)"> <div style=font-size:16px;color:var(--text2);margin-bottom:8px;letter-spacing:.06em>セッション読み込み完了</div> <div style=font-size:22px;font-weight:700;color:var(--gold);margin-bottom:24px;letter-spacing:.05em>どこから開始しますか？</div> <div style=display:flex;flex-direction:column;gap:10px> <button onclick='startFrom("rule")' class=sp-btn>① ルール説明から開始</button> <button onclick='startFrom("place")' class=sp-btn>② 場所決め投票から開始</button> <button onclick='startFrom("main")' class=sp-btn>③ 本投票から開始</button> </div> </div> </div> <style>.sp-btn{padding:14px 28px;border-radius:8px;border:1.5px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.2s;text-align:left}.sp-btn:hover{background:rgba(239,159,39,.18);transform:translateX(4px)}#reloadIndicator{position:fixed;left:32px;bottom:32px;max-width:min(400px,80vw);line-height:1.5;background:rgba(20,20,18,.85);border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--gold);z-index:7000;display:none;letter-spacing:.05em;backdrop-filter:blur(4px)}#reloadIndicator.show{display:block;animation:reloadFade .6s ease}@keyframes reloadFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}</style> <div id=reloadIndicator></div> <div id=authGate style=position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px> <div class=auth-box style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)"> <h1 style=font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em>読み込み中…</h1> <p style=font-size:13px;color:var(--text1)>承認状態を確認しています</p> </div> </div> <style>.auth-box h1{font-size:24px!important;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border,#3a3a37);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{transform:translateY(-1px);background:var(--bg3,#2e2e2b)}.auth-btn.primary{background:rgba(93,202,165,.18);border-color:#5dcaa5;color:#5dcaa5}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none!important}#fsBtn{position:fixed;right:18px;bottom:18px;z-index:50;padding:8px 14px;border-radius:6px;border:1px solid rgba(184,138,62,.6);background:rgba(10,10,9,.8);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}#fsBtn:hover{color:var(--text0);border-color:var(--gold)}body.is-fullscreen #fsBtn,body.no-fullscreen #fsBtn{display:none}body.cursor-idle,body.cursor-idle *{cursor:none!important}</style> <script>
-const ALPHA = "ABCDEFGHIJKLMNOP",
-  _LS = {
-    get: (e) => {
-      try {
-        return localStorage.getItem(e);
-      } catch (e) {
-        return null;
-      }
-    },
-    set: (e, t) => {
-      try {
-        localStorage.setItem(e, t);
-      } catch (e) {}
-    },
-    remove: (e) => {
-      try {
-        localStorage.removeItem(e);
-      } catch (e) {}
-    },
-  };
-const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+</style> </head> <body> <button id=fsBtn type=button onclick="toggleFullscreen(),this.blur()" title="Fキーでも切り替えできます">⛶ 全画面表示（F）</button> <div id=stage> <div id=slideContent> <div style=text-align:center;color:var(--text2);font-size:15px>セッションを読み込んでください</div> </div> </div> <div id=progressDots></div> <div id=pageFrame> <div class=pf-border-outer></div> <div class=pf-border-inner></div> <svg class="pf-corner tl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner tr" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner bl" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-corner br" viewBox="0 0 40 40" xmlns=http://www.w3.org/2000/svg fill=none stroke=currentColor stroke-width=0.9> <path d="M 2 14 Q 2 2 14 2"/> <path d="M 6 10 Q 10 6 14 6"/> <circle cx=10 cy=10 r=1.6 fill=currentColor stroke=none /> <path d="M 2 18 L 2 24 M 18 2 L 24 2"/> <path d="M 16 8 L 28 8 M 8 16 L 8 28" stroke-width=0.5 opacity=.6 /> </svg> <svg class="pf-cap top" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> <svg class="pf-cap bottom" viewBox="0 0 46 18" xmlns=http://www.w3.org/2000/svg> <path d="M 0 9 L 14 9" stroke=currentColor stroke-width=0.7 /> <path d="M 32 9 L 46 9" stroke=currentColor stroke-width=0.7 /> <path d="M 23 3 L 30 9 L 23 15 L 16 9 Z" fill=none stroke=currentColor stroke-width=0.9 /> <circle cx=23 cy=9 r=1.8 fill=#c43e3a /> </svg> </div> <div id=sessionOverlay> <div id=sessionBox style=position:relative> <button onclick=closeSessionPicker() title="閉じる（Esc）" style="position:absolute;top:10px;right:12px;background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text2);font-size:13px;padding:2px 9px;cursor:pointer">✕</button> <div class=sb-title>発表するセッションを選択</div> <div class=sb-sub>集計ツールで作成したセッションを読み込みます</div> <div class=sb-conn> <input id=poUrl placeholder=https://xxxx.supabase.co> <input type=password id=poKey placeholder="anon key (eyJ...)" autocomplete=off> <button onclick=connectAndLoad()>接続</button> <span id=sbStatusBadge>未接続</span> </div> <div style=margin-bottom:12px> <label style=display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase>セッション</label> <div style=display:flex;gap:8px;align-items:center> <select id=sessSelect style="flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text0);border-radius:5px;padding:8px 10px;font-size:13px;font-family:inherit;outline:0;cursor:pointer"> <option value="">-- 接続してセッションを取得 --</option> </select> <button onclick=fetchSessions() style="white-space:nowrap;font-size:11px;padding:8px 12px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);color:var(--text1);cursor:pointer">更新</button> </div> <div id=sessPreview style="margin-top:8px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2);display:none"></div> </div> <div style=display:flex;gap:8px;justify-content:flex-end;margin-top:4px> <button onclick=loadSelectedSession() style="padding:9px 22px;border-radius:5px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-size:13px;cursor:pointer;font-family:inherit">読み込む ▶</button> </div> <div id=sessErrMsg></div> </div> </div> <div id=loadingOverlay> <div class=loading-inner> <div class=loading-title>セッション読み込み中</div> <div class=spinner></div> </div> </div> <div id=startPickerModal style=position:fixed;inset:0;background:rgba(10,10,9,.92);display:none;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(8px)> <div style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:32px 44px;min-width:420px;max-width:90vw;text-align:center;box-shadow:0 0 56px rgba(239,159,39,.35)"> <div style=font-size:16px;color:var(--text2);margin-bottom:8px;letter-spacing:.06em>セッション読み込み完了</div> <div style=font-size:22px;font-weight:700;color:var(--gold);margin-bottom:24px;letter-spacing:.05em>どこから開始しますか？</div> <div style=display:flex;flex-direction:column;gap:10px> <button onclick='startFrom("rule")' class=sp-btn>① ルール説明から開始</button> <button onclick='startFrom("place")' class=sp-btn>② 場所決め投票から開始</button> <button onclick='startFrom("main")' class=sp-btn>③ 本投票から開始</button> </div> </div> </div> <style>.sp-btn{padding:14px 28px;border-radius:8px;border:1.5px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.2s;text-align:left}.sp-btn:hover{background:rgba(239,159,39,.18);transform:translateX(4px)}#reloadIndicator{position:fixed;left:32px;bottom:32px;max-width:min(400px,80vw);line-height:1.5;background:rgba(20,20,18,.85);border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--gold);z-index:7000;display:none;letter-spacing:.05em;backdrop-filter:blur(4px)}#reloadIndicator.show{display:block;animation:reloadFade .6s ease}@keyframes reloadFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}</style> <div id=reloadIndicator></div> <div id=authGate style=position:fixed;inset:0;background:var(--bg0);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px> <div class=auth-box style="background:var(--bg1);border:2px solid var(--gold);border-radius:14px;padding:36px 42px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 48px rgba(239,159,39,.25)"> <h1 style=font-size:24px;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em>読み込み中…</h1> <p style=font-size:13px;color:var(--text1)>承認状態を確認しています</p> </div> </div> <style>.auth-box h1{font-size:24px!important;font-weight:700;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}.auth-box p{font-size:13px;color:var(--text1);line-height:1.7;margin-bottom:14px}.auth-box p.email{color:var(--gold);font-weight:600;font-size:14px;margin:8px 0 16px;font-family:monospace}.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1.5px solid var(--border,#3a3a37);background:var(--bg2);color:var(--text1);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:.15s}.auth-btn:hover{transform:translateY(-1px);background:var(--bg3,#2e2e2b)}.auth-btn.primary{background:rgba(93,202,165,.18);border-color:#5dcaa5;color:#5dcaa5}.auth-gicon{display:inline-block;width:16px;height:16px;background:#fff;border-radius:50%;position:relative}.auth-gicon::before{content:'G';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#4285f4;font-family:sans-serif}body.auth-ok #authGate{display:none!important}#fsBtn{position:fixed;right:18px;bottom:18px;z-index:50;padding:8px 14px;border-radius:6px;border:1px solid rgba(184,138,62,.6);background:rgba(10,10,9,.8);color:var(--text1);font-size:13px;font-family:inherit;cursor:pointer}#fsBtn:hover{color:var(--text0);border-color:var(--gold)}body.is-fullscreen #fsBtn,body.no-fullscreen #fsBtn{display:none}body.cursor-idle,body.cursor-idle *{cursor:none!important}</style> <script src="common.js?v=1"></script> <script>
 let SB_URL = _LS.get("pres_sb_url") || "https://wiqnmebudaadwqdaxwko.supabase.co",
   SB_KEY =
     _LS.get("pres_sb_key") ||
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpcW5tZWJ1ZGFhZHdxZGF4d2tvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NjE5MTQsImV4cCI6MjA5MzAzNzkxNH0.4pueIyzvCnFiIocZHJ8w-9-ViK9_x3T1HCOnGUzfAF8",
   sbConnected = !1;
-const _AUTH = {
-  token: null,
-  email: null,
-  approved: !1,
-  isAdmin: !1,
-  pending: !1,
-  rejected: !1,
-  ready: !1,
-  async init() {
-    if (location.hash && location.hash.indexOf("access_token=") >= 0) {
-      const e = new URLSearchParams(location.hash.slice(1)),
-        t = e.get("access_token"),
-        n = e.get("refresh_token");
-      t &&
-        (_LS.set("amida_at", t),
-        n && _LS.set("amida_rt", n),
-        history.replaceState(null, "", location.pathname + location.search));
-    }
-    if (((this.token = _LS.get("amida_at")), this.token))
-      try {
-        const e = JSON.parse(atob(this.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-        ((this.email = e.email || ""), e.exp && 1e3 * e.exp < Date.now() && this._clear());
-      } catch (e) {
-        this._clear();
-      }
-    // 前回この端末で承認を確認できていれば、通信を待たずに始めて裏で確認し直す
-    const ok = this.email && this._cachedApproval();
-    if (ok) ((this.approved = !0), (this.isAdmin = ok.admin), this.checkApproval().then(_renderAuthGate));
-    else this.email && (await this.checkApproval());
-    this.ready = !0;
-  },
-  _clear() {
-    (_LS.remove("amida_at"), _LS.remove("amida_rt"), _LS.remove("amida_ok"), (this.token = null), (this.email = null));
-  },
-  _cachedApproval() {
-    try {
-      const e = JSON.parse(_LS.get("amida_ok"));
-      return e && e.email === this.email ? e : null;
-    } catch (e) {
-      return null;
-    }
-  },
-  async checkApproval() {
-    if (this.email && this.token)
-      try {
-        const e = await fetch(
-          `${SB_URL}/rest/v1/user_approvals?email=eq.${encodeURIComponent(this.email.toLowerCase())}&select=*`,
-          { headers: { apikey: SB_KEY, Authorization: "Bearer " + this.token } },
-        );
-        if (!e.ok) return void (e.status < 500 && ((this.approved = !1), _LS.remove("amida_ok")));
-        const t = await e.json();
-        if (!t.length) ((this.approved = !1), _LS.remove("amida_ok"));
-        else {
-          const e = t[0];
-          ((this.approved = "approved" === e.status),
-            (this.pending = "pending" === e.status),
-            (this.rejected = "rejected" === e.status),
-            (this.isAdmin = !!e.is_admin && this.approved),
-          this.approved
-            ? _LS.set("amida_ok", JSON.stringify({ email: this.email, admin: this.isAdmin }))
-            : _LS.remove("amida_ok"));
-        }
-      } catch (e) {}
-  },
-  signIn() {
-    const e = location.origin + location.pathname;
-    location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(e)}`;
-  },
-  signOut() {
-    (this._clear(), location.reload());
-  },
-  async apply() {
-    if (this.email && this.token)
-      try {
-        const e = await fetch(`${SB_URL}/rest/v1/user_approvals`, {
-          method: "POST",
-          headers: {
-            apikey: SB_KEY,
-            Authorization: "Bearer " + this.token,
-            "Content-Type": "application/json",
-            Prefer: "return=representation",
-          },
-          body: JSON.stringify({ email: this.email.toLowerCase(), status: "pending" }),
-        });
-        if (e.ok || 409 === e.status) ((this.pending = !0), _renderAuthGate());
-        else {
-          const t = await e.text();
-          alert("申請に失敗しました: " + e.status + " " + t);
-        }
-      } catch (e) {
-        alert("申請失敗: " + e.message);
-      }
-    else alert("先にログインしてください");
-  },
-};
-function _renderAuthGate() {
-  const e = document.getElementById("authGate");
-  if (!e) return;
-  if (_AUTH.approved) return void document.body.classList.add("auth-ok");
-  document.body.classList.remove("auth-ok");
-  const t = e.querySelector(".auth-box") || e;
-  let n = "";
-  ((n = _AUTH.email
-    ? _AUTH.rejected
-      ? `<h1>承認が却下されました</h1>\n      <p class="email">${esc(_AUTH.email)}</p>\n      <p>管理者により申請が却下されています。</p>\n      <button class="auth-btn" onclick="_AUTH.signOut()">別アカウントでログイン</button>`
-      : _AUTH.pending
-        ? `<h1>承認待ち</h1>\n      <p class="email">${esc(_AUTH.email)}</p>\n      <p>申請を受け付けました。管理者の承認をお待ちください。</p>\n      <button class="auth-btn" onclick="location.reload()">再読み込み</button>\n      <button class="auth-btn" onclick="_AUTH.signOut()">別アカウントでログイン</button>`
-        : `<h1>アクセス申請</h1>\n      <p>ログイン中:</p>\n      <p class="email">${esc(_AUTH.email)}</p>\n      <p>このツールを使用するには管理者の承認が必要です。</p>\n      <button class="auth-btn primary" onclick="_AUTH.apply()">承認を申請する</button>\n      <button class="auth-btn" onclick="_AUTH.signOut()">別アカウントでログイン</button>`
-    : '<h1>削減アミダクジ 発表ツール</h1>\n      <p>このツールを使用するには<br><b>承認された Google アカウント</b>でログインしてください。</p>\n      <button class="auth-btn primary" onclick="_AUTH.signIn()"><span class="auth-gicon"></span>Google でログイン</button>\n      <p style="font-size:11px;color:var(--text2);margin-top:14px">初回はログイン後に承認申請が必要です</p>'),
-    (t.innerHTML = n));
-}
 let session = null,
   players = [],
   N = 0,
@@ -248,21 +115,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       SB_URL && SB_KEY && connectAndLoad(!0)));
 });
 async function sbFetch(path) {
-  const token = _AUTH.token || SB_KEY,
-    // 電波の悪い場所で、返事のないまま待ち続けないようにする
-    abort = new AbortController(),
-    timer = setTimeout(() => abort.abort(), 15e3);
-  try {
-    const res = await fetch(SB_URL + "/rest/v1/" + path, {
-      headers: { apikey: SB_KEY, Authorization: "Bearer " + token },
-      signal: abort.signal,
-    });
-    if (!res.ok) throw new Error(res.status + ": " + (await res.text()));
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const { res, body } = await sbRequest(path);
+  if (!res.ok) throw new Error(res.status + ": " + body);
+  return JSON.parse(body);
 }
+// ログインし直したら、読み込みに失敗していた一覧を取り直す
+window.addEventListener("amida:login", () => {
+  if (!sbConnected) fetchSessions();
+});
 // セッション本体と集計ログをまとめて取得する（見つからなければ null）
 async function fetchSessionData(id) {
   const [e, t] = await Promise.all([
@@ -270,10 +130,10 @@ async function fetchSessionData(id) {
     sbFetch(
       "amida_period_logs?session_id=eq." +
         id +
-        "&select=period,bars_after,barChanges:results->barChanges&order=period.asc",
+        "&select=period,bars_after,barChanges:results->barChanges&order=period.asc,created_at.asc",
     ),
   ]);
-  return e && e.length ? { row: e[0], logs: t || [] } : null;
+  return e && e.length ? { row: e[0], logs: latestLogs(t) } : null;
 }
 // 取得した内容を画面の状態に反映する（初回読み込みと再読み込みで共通）
 function applySessionData({ row, logs }) {
@@ -301,6 +161,7 @@ function applySessionData({ row, logs }) {
 }
 // 集計ログから、各ラウンド終了時点の盤面と、横線が永久ロックされたラウンドを組み立てる
 function applyPeriodLogs(logs) {
+  talliedTurns = new Set(logs.map((e) => e.period));
   lockTurns = {};
   turnSnapshots = { 0: [...initBars] };
   logs.forEach((e) => {
@@ -319,6 +180,7 @@ function applyPeriodLogs(logs) {
 // スライドは読み込み済みの内容で動かし、通信を待つのは結果を発表するときだけにする
 let _navBusy = !1, // 結果の取得を待っている間
   _navNotice = "", // 結果を取得できなかったときの案内
+  talliedTurns = new Set(), // 集計結果が届いているラウンド
   _loadSeq = 0,
   _appliedSeq = 0,
   _loadedData = "";
@@ -357,25 +219,25 @@ function needsLatest(from, to) {
     ("place-timer" === from.type && rulesConfig.hidePlaceResults)
   );
 }
-// 最新の結果を取得する。取得できなければその場にとどまり、もう一度進む操作をしたときだけ手元の内容で進む
-async function loadLatestResult() {
+// 次のスライド to を出す前に最新の結果を取得する。取得できない・まだ届いていないときはその場にとどまり、
+// もう一度進む操作をしたときだけ手元の内容で進む
+async function loadLatestResult(to) {
   const retried = !!_navNotice;
+  let problem = "";
   _navBusy = !0;
   _navNotice = "";
   showNavNotice("⟳ 最新の結果を読み込み中…");
   try {
     await reloadSessionLatest();
-    showNavNotice("");
-    return !0;
+    if ("amida-result" === to.type && !talliedTurns.has(to.turn))
+      problem = `ラウンド ${to.turn} の集計結果がまだ届いていません。集計ツールで保存できているか確認してください。`;
   } catch (e) {
-    if (!retried)
-      _navNotice = "結果を読み込めませんでした。もう一度「次へ」で再試行します（取得できないときは手元の内容で進みます）";
-    showNavNotice(_navNotice);
-    return retried;
-  } finally {
-    _navBusy = !1;
-    postRemoteState();
+    problem = e.login ? "ログインが切れていて、結果を読み込めませんでした。" : "結果を読み込めませんでした。";
   }
+  if (problem && !retried) _navNotice = problem + "もう一度「次へ」で再試行します（取得できないときは手元の内容で進みます）";
+  _navBusy = !1;
+  showNavNotice(_navNotice);
+  return !_navNotice;
 }
 function showNavNotice(text) {
   const e = document.getElementById("reloadIndicator");
@@ -936,7 +798,7 @@ function speak(e, brief = !1) {
     try {
       speechSynthesis.cancel();
       const t = new SpeechSynthesisUtterance(e);
-      ((t.lang = "ja-JP"), (t.rate = brief ? 1.4 : 1), (t.pitch = 0.5), (t.volume = 1), speechSynthesis.speak(t));
+      ((t.lang = "ja-JP"), (t.rate = brief ? 1.4 : 1), (t.pitch = 0.9), (t.volume = 1), speechSynthesis.speak(t));
       if (brief) _speechCut = setTimeout(stopSpeech, 1e3 * SOUND_LIMIT);
     } catch (e) {}
 }
@@ -953,9 +815,9 @@ function resetTimerAnnouncements() {
 function handleTimerTick() {
   (300 !== timerSec || timerAnnounced.has("m5")
     ? 180 !== timerSec || timerAnnounced.has("m3")
-      ? 60 !== timerSec || timerAnnounced.has("m1") || (timerAnnounced.add("m1"), speak("1分前、1分前"))
-      : (timerAnnounced.add("m3"), speak("3分前、3分前"))
-    : (timerAnnounced.add("m5"), speak("5分前、5分前")),
+      ? 60 !== timerSec || timerAnnounced.has("m1") || (timerAnnounced.add("m1"), speak("1分前です"))
+      : (timerAnnounced.add("m3"), speak("3分前です"))
+    : (timerAnnounced.add("m5"), speak("5分前です")),
     timerSec <= 30 && playCountdown(timerSec),
     timerSec <= 10 && timerSec >= 1 && speak(String(timerSec), !0),
     0 !== timerSec || timerAnnounced.has("end") || (timerAnnounced.add("end"), speak("投票終了です")));
@@ -2056,7 +1918,7 @@ function resyncCurSlide(e) {
 async function nextSlide() {
   if (_navBusy || !slides.length || curSlide >= slides.length - 1) return;
   "eyecatch" === slides[curSlide].type && enterFullscreen();
-  if (needsLatest(slides[curSlide], slides[curSlide + 1]) && !(await loadLatestResult())) return;
+  if (needsLatest(slides[curSlide], slides[curSlide + 1]) && !(await loadLatestResult(slides[curSlide + 1]))) return;
   moveSlide(1);
 }
 function prevSlide() {
