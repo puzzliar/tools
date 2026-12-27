@@ -98,6 +98,14 @@ function isPhantom(e) {
 function realPlayerCount() {
   return players.filter((e) => !isPhantom(e)).length;
 }
+// 空席の票は、運営が最後の番号（15人なら16番）のプレイヤーとして入れる。発表ツールには出さない
+function voterNo(pi) {
+  const { origIdx } = players[pi];
+  return isPhantom(players[pi]) ? players.length : (origIdx ?? pi) + 1;
+}
+function voterName(pi) {
+  return isPhantom(players[pi]) ? `運営（${voterNo(pi)}番）` : players[pi].name;
+}
 function addPhantomIfNeeded() {
   if (players.some(isPhantom)) return;
   const e = realPlayerCount();
@@ -706,12 +714,7 @@ function renderVote() {
       ? `\n    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;margin-bottom:10px">\n      <span style="font-size:12px;color:var(--green)">✓ T${period} 集計済み${isDbSession() ? (_unsavedLogs[period] ? _saving ? "・保存中…" : '・<b style="color:var(--red)">未保存</b> <button class="btn btn-sm" onclick="retryUnsavedLogs()" style="font-size:11px">保存し直す</button>' : "・保存済み") : ""}</span>\n      <button class="btn btn-sm" onclick="unlockVote()" style="font-size:11px">解除</button>\n    </div>`
       : "",
     i = Array.from({ length: t }, (e, t) => t)
-      .filter((e) => !isPhantom(players[e]))
-      .sort(
-        (e, t) =>
-          (void 0 !== players[e].origIdx ? players[e].origIdx : e) -
-          (void 0 !== players[t].origIdx ? players[t].origIdx : t),
-      ),
+      .sort((e, t) => voterNo(e) - voterNo(t)),
     l = periodLogs[period],
     d = l && l.perPlayerResults ? l.perPlayerResults : {};
   ((document.getElementById("voteArea").innerHTML =
@@ -720,7 +723,7 @@ function renderVote() {
       .map((t) => {
         const n = players[t],
           r = lostRight[t],
-          a = void 0 !== n.origIdx ? n.origIdx + 1 : t + 1,
+          a = voterNo(t),
           o = n.alpha
             ? `<span class="badge badge-purple" style="font-size:15px;padding:2px 8px;font-weight:700;letter-spacing:.04em">${n.alpha}</span>`
             : "",
@@ -737,7 +740,7 @@ function renderVote() {
                 return `<div class="vri-row"><span class="vri-label">${e.label}</span>${n ? n + " →" : ""} <span class="${t}">${e.status}</span></div>`;
               })
               .join("")}</div>`),
-          `<div class="vote-card ${r ? "lost" : ""}${e ? " locked" : ""}">\n          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">\n            <div style="width:32px;height:32px;border-radius:4px;background:var(--bg3);border:1px solid var(--border2);color:var(--text0);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${a}</div>\n            <span style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;letter-spacing:.02em">${esc(n.name)}</span>\n            ${o}\n            ${r ? '<span class="badge badge-red" style="font-size:10px;padding:1px 5px">権なし</span>' : ""}\n          </div>\n          ${r ? "" : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">\n            ${s("vm_" + t, "マイナス①", !1)}\n            ${s("vm2_" + t, "マイナス②", !0)}\n            ${s("vp_" + t, "プラス", !1)}\n          </div>`}\n          ${l}\n        </div>`
+          `<div class="vote-card ${r ? "lost" : ""}${e ? " locked" : ""}">\n          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">\n            <div style="width:32px;height:32px;border-radius:4px;background:var(--bg3);border:1px solid var(--border2);color:var(--text0);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${a}</div>\n            <span style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;letter-spacing:.02em">${esc(voterName(t))}</span>\n            ${o}\n            ${r ? '<span class="badge badge-red" style="font-size:10px;padding:1px 5px">権なし</span>' : ""}\n          </div>\n          ${r ? "" : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">\n            ${s("vm_" + t, "マイナス①", !1)}\n            ${s("vm2_" + t, "マイナス②", !0)}\n            ${s("vp_" + t, "プラス", !1)}\n          </div>`}\n          ${l}\n        </div>`
         );
       })
       .join("")}\n    </div>`),
@@ -924,7 +927,7 @@ function findIncompleteVotes() {
       const alphaEl = document.getElementById(`${id}_${pi}_alpha`),
         numEl = document.getElementById(`${id}_${pi}_num`);
       if (alphaEl && numEl && !isInvalidVote(`${id}_${pi}`) && !!alphaEl.value !== !!numEl.value)
-        errors.push(`${player.name}の${label}: アルファベットと数字の両方を入力してください`);
+        errors.push(`${voterName(pi)}の${label}: アルファベットと数字の両方を入力してください`);
     });
   });
   return errors;
@@ -945,8 +948,6 @@ function collectVotes() {
     votes[barNo] = (votes[barNo] || 0) + 1;
   };
   players.forEach((player, pi) => {
-    if (isPhantom(player))
-      return void tally.votes.push({ player_idx: pi, minus1: null, minus2: null, plus: null, phantom: !0 });
     if (lostRight[pi])
       return void tally.votes.push({ player_idx: pi, minus1: null, minus2: null, plus: null });
     const plus = readVote("vp_" + pi);
@@ -954,8 +955,9 @@ function collectVotes() {
       minus2 = readVote("vm2_" + pi);
     const invalid = VOTE_FIELDS.filter(({ id }) => isInvalidVote(`${id}_${pi}`)).map(({ key }) => key);
     tally.votes.push({ player_idx: pi, minus1: minus1, minus2: minus2, plus: plus, invalid: invalid });
-    if (invalid.length) tally.log.push(`${player.name} 無効票${invalid.length}枚（投票権は維持）`);
-    if (!minus1 && !minus2 && !plus && !invalid.length) tally.abstainers.push(pi);
+    if (invalid.length) tally.log.push(`${voterName(pi)} 無効票${invalid.length}枚（投票権は維持）`);
+    // 運営の番号は、投票しないターンがあっても投票権を失わない
+    if (!minus1 && !minus2 && !plus && !invalid.length && !isPhantom(player)) tally.abstainers.push(pi);
     if (rulesConfig.permaLock) {
       if (minus1 && minus1 === minus2) {
         // 同じターンに2枚とも同じ横線へ。既にロック済みの横線でも2枚は消費される
@@ -1048,7 +1050,9 @@ function buildPlayerResults(tally) {
     });
     if (!rows.length)
       rows.push(
-        tally.abstainers.includes(vote.player_idx)
+        isPhantom(players[vote.player_idx])
+          ? { label: "未投票", barLabel: "", status: "投票権は維持", tone: "warn" }
+          : tally.abstainers.includes(vote.player_idx)
           ? { label: "未投票", barLabel: "", status: "投票権喪失（終了まで）", tone: "bad" }
           : { label: "投票権なし", barLabel: "", status: "ゲーム終了まで投票不可", tone: "bad" },
       );
