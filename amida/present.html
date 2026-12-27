@@ -1704,6 +1704,8 @@ function renderSlide() {
         (t.style.padding = "0"),
         renderFinalReveal(t));
   }
+  // タイマーのないスライドへ移ったら止める（裏で進んで残り時間の読み上げが流れるのを防ぐ）
+  timerRunning && !document.getElementById("centerTimer") && pauseTurnTimer();
   updateDots();
 }
 function toggleTurnTimer() {
@@ -1737,10 +1739,106 @@ function adjustTimer(e) {
   }
   (0 === timerSec && timerRunning && (clearInterval(timerInt), (timerRunning = !1)), updateAdjBtnDisabled());
 }
+// ─── 集計ツールからのリモコン操作（同じブラウザの別ウィンドウ同士でつながる） ───
+const _remoteCh = "BroadcastChannel" in window ? new BroadcastChannel("amida.remote") : null;
+// 発表画面そのもののキー操作と同じく、選択画面などを開いている間は操作を受け付けない
+function remoteBlocked() {
+  const shown = (id) => "none" !== document.getElementById(id).style.display;
+  if (!_AUTH.approved) return "発表ツールでログインしてください";
+  if (shown("sessionOverlay") || !slides.length) return "発表ツールでセッションを読み込んでください";
+  if (shown("startPickerModal")) return "発表ツールで開始位置を選んでください";
+  if (shown("disconnectModal")) return "発表ツールが再接続中です";
+  return "";
+}
+function slideLabel(s) {
+  if (!s) return "";
+  const round = "random" === s.round ? "ランダム割当" : `ラウンド${s.round}`;
+  switch (s.type) {
+    case "rule": {
+      if ("blank-intro" === s.ruleId) return "黒画面（開始前）";
+      if ("game-title" === s.ruleId) return "ゲームタイトル";
+      const m = /class="rule-title">([^<]+)</.exec(renderRuleSlide(s));
+      return "ルール：" + (m ? m[1] : `${s.ruleIdx} / ${s.ruleTotal}`);
+    }
+    case "eyecatch":
+      return "GAME START";
+    case "place-init":
+      return `場所決め ${round} 投票前`;
+    case "place-timer":
+      return `場所決め ${round} タイマー`;
+    case "place-pre-result":
+      return `場所決め ${round} 発表前`;
+    case "place-round":
+      return `場所決め ${"random" === s.roundData.round ? "ランダム割当" : `ラウンド${s.roundData.round}`} 結果`;
+    case "place-amida":
+      return "場所決め確定";
+    case "honsen-start":
+      return "本戦開始";
+    case "turn-start":
+      return `ROUND ${s.turn} タイマー`;
+    case "tallying":
+      return `ROUND ${s.turn} 集計中`;
+    case "result-announce":
+      return `ROUND ${s.turn} 結果発表`;
+    case "amida-before-result":
+      return `ROUND ${s.turn} 結果 反映前`;
+    case "amida-result":
+      return `ROUND ${s.turn} 結果`;
+    case "final-tally":
+      return "最終集計中";
+    case "final-reveal":
+      return "最終結果";
+    default:
+      return s.type;
+  }
+}
+function postRemoteState() {
+  if (!_remoteCh) return;
+  const blocked = remoteBlocked();
+  _remoteCh.postMessage({
+    type: "state",
+    blocked: blocked,
+    ...(blocked
+      ? {}
+      : {
+          sessionId: session && session.id,
+          sessionLabel: session && session.label,
+          index: curSlide,
+          total: slides.length,
+          label: slideLabel(slides[curSlide]),
+          nextLabel: slideLabel(slides[curSlide + 1]),
+          hasTimer: !!document.getElementById("centerTimer"),
+          timerSec: timerSec,
+          timerMax: timerMax,
+          timerRunning: timerRunning,
+        }),
+  });
+}
+async function handleRemoteCommand(cmd) {
+  if (!remoteBlocked()) {
+    const hasTimer = !!document.getElementById("centerTimer");
+    if ("next" === cmd) await nextSlide();
+    else if ("prev" === cmd) await prevSlide();
+    else if ("timerStart" === cmd) hasTimer && timerSec > 0 && startTurnTimer();
+    else if ("timerPause" === cmd) timerRunning && pauseTurnTimer();
+    else if ("timerMinus" === cmd) hasTimer && adjustTimer(-60);
+    else if ("timerPlus" === cmd) hasTimer && adjustTimer(60);
+  }
+  postRemoteState();
+}
+if (_remoteCh) {
+  _remoteCh.onmessage = (e) => {
+    const m = e.data || {};
+    if ("ping" === m.type) postRemoteState();
+    else if ("command" === m.type) handleRemoteCommand(m.cmd);
+  };
+  window.addEventListener("pagehide", () => _remoteCh.postMessage({ type: "bye" }));
+}
 function updateAdjBtnDisabled() {
   const e = document.getElementById("timerMinus"),
     t = document.getElementById("timerPlus");
   (e && (e.disabled = timerSec <= 0), t && (t.disabled = timerSec >= timerMax));
+  postRemoteState();
 }
 let _finalResults = [];
 function computeFinalResults() {
@@ -1917,6 +2015,7 @@ async function prevSlide() {
   }
 }
 function updateDots() {
+  postRemoteState();
   const e = document.getElementById("progressDots");
   if (!e || !slides.length) return;
   const t = slides.length;
